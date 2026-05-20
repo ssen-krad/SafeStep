@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Indian-specific digital threats — Aadhaar misuse, SIM swap, UPI fraud, OTP scams, deepfakes, fake police threats, and more. SafeStep India guide.">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>India-Specific Threats — SafeStep</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <button id="quick-exit" onclick="quickExit()">Quick Exit →</button>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo"><span class="logo-icon">🛡️</span> Safe<span>Step</span></a>
+                        <nav>
+                <ul>
+                    <li><a href="index.html">All Guides</a></li>
+                    <li><a href="emergency.html" style="color: #C0392B; font-weight: 700;">🆘 Emergency Help</a></li>
+                    <li><a href="risk-check.html">Risk Check ✨</a></li>
+                    <li><a href="tracker.html">My Checklist ✅</a></li>
+                </ul>
+            </nav>
+            <div class="lang-toggle">
+                <a href="india-threats.html" class="active">EN</a> | <a href="hi/india-threats.html">हिं</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <span class="page-eyebrow">🇮🇳 India-Specific Threats</span>
+                <h2>Threats that most guides ignore</h2>
+                <p>These scams and attacks are widespread in India but rarely covered in international guides. Knowing them is your first protection.</p>
+            </div>
+        </section>
+
+        <section class="accordion-section">
+            <div class="container">
+
+                <details class="accordion-item" id="aadhaar" open>
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🪪</span>
+                        Aadhaar misuse — what can go wrong and how to protect yourself
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>Your Aadhaar number is linked to your bank account, SIM card, PAN, and DigiLocker. If it falls into the wrong hands, a lot can go wrong.</p>
+                        <h4>What attackers do with your Aadhaar:</h4>
+                        <ul>
+                            <li>Duplicate SIM cards using your Aadhaar details (SIM swap — see below)</li>
+                            <li>Open fake bank accounts or take loans in your name using forged documents</li>
+                            <li>Access your DigiLocker to obtain copies of your documents</li>
+                            <li>Use your eKYC to register fake businesses or financial accounts</li>
+                        </ul>
+                        <h4>How to protect yourself:</h4>
+                        <ul>
+                            <li><strong>Lock your Aadhaar biometric:</strong> Visit <a href="https://uidai.gov.in" target="_blank" rel="noopener noreferrer">uidai.gov.in</a> → My Aadhaar → Lock/Unlock Biometrics. This prevents anyone from using your fingerprint/iris for authentication without your permission.</li>
+                            <li><strong>Use a Virtual ID (VID)</strong> instead of your actual Aadhaar number when services ask for it. Generate one on uidai.gov.in.</li>
+                            <li><strong>Check authentication history:</strong> uidai.gov.in → My Aadhaar → Aadhaar Authentication History. Look for any authentication you didn't do.</li>
+                            <li><strong>Never share your Aadhaar OTP</strong> with anyone — no government service will call and ask for it.</li>
+                            <li><strong>Use masked Aadhaar</strong> for documents — only the last 4 digits are visible. Download from uidai.gov.in.</li>
+                        </ul>
+                        <div class="tip-box">✅ <strong>UIDAI helpline:</strong> 1947 (toll-free) — report if you suspect your Aadhaar has been misused.</div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="sim-swap">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">📲</span>
+                        SIM swap fraud — how your number gets stolen
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p><strong>SIM swap fraud</strong> is when someone calls your mobile carrier (Jio, Airtel, Vi, BSNL) pretending to be you, and gets a new SIM issued for your number. Once they have your SIM, they can receive all your OTPs — and take over your bank account, email, and UPI.</p>
+                        <h4>Warning signs:</h4>
+                        <ul>
+                            <li>Your phone suddenly shows "No SIM" or "Emergency calls only" for no reason</li>
+                            <li>You stop receiving calls or SMS messages unexpectedly</li>
+                            <li>You get a message from your carrier about a SIM change you didn't initiate</li>
+                        </ul>
+                        <h4>What to do immediately:</h4>
+                        <ol class="step-list">
+                            <li>Call your carrier's emergency helpline from any other phone: Jio: 199, Airtel: 198, Vi: 199, BSNL: 1500.</li>
+                            <li>Tell them you suspect a SIM swap — ask them to block the fraudulent SIM immediately.</li>
+                            <li>Call your bank and ask them to freeze your account until your SIM is restored.</li>
+                            <li>File a complaint at cybercrime.gov.in and call 1930.</li>
+                        </ol>
+                        <h4>Prevention:</h4>
+                        <ul>
+                            <li>Never share your Aadhaar number or date of birth with unverified callers</li>
+                            <li>Use an authenticator app (Google Authenticator) for 2FA instead of SMS where possible</li>
+                            <li>Set a separate SIM PIN: Android → Settings → Security → SIM card lock → Lock SIM card</li>
+                        </ul>
+                        <div class="warning-box">⚠️ Scammers often call pretending to be from your carrier, saying your SIM needs to be "updated" or "ported". Legitimate carriers never call you to ask for OTPs or personal details.</div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="upi-fraud">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">💸</span>
+                        UPI scam safety — "collect request" and other tricks
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>UPI scams are among the most common digital frauds in India. Unlike card fraud, UPI transfers are instant and often irreversible.</p>
+                        <h4>Common UPI scams:</h4>
+                        <ul>
+                            <li><strong>"Collect Request" scam:</strong> Someone sends you a collect/payment request (not a payment). You enter your PIN to "receive" money — but you're actually <em>sending</em> it. Entering your PIN on a collect request always sends money.</li>
+                            <li><strong>Fake seller/buyer scam:</strong> You're selling something on OLX or Facebook Marketplace. The "buyer" sends a QR code or link asking you to "scan to receive payment". Scanning sends them money instead.</li>
+                            <li><strong>Screen sharing scam:</strong> A caller claiming to be from your bank asks you to install AnyDesk or TeamViewer to "fix" your account. They then see your OTPs and banking details on your screen.</li>
+                            <li><strong>Fake refund scam:</strong> Someone calls about a refund for an order and asks you to "verify" by entering your UPI PIN.</li>
+                        </ul>
+                        <h4>The one rule that prevents all UPI fraud:</h4>
+                        <div class="red-flag-box">🚨 <strong>You NEVER enter your UPI PIN to receive money.</strong> You only enter your PIN to send money. If anyone asks you to enter your PIN to receive something — it is always a scam.</div>
+                        <div class="tip-box">✅ Report UPI fraud: Call 1930 immediately. Also report on the NPCI portal and to your bank's fraud helpline.</div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="otp-fraud">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🔢</span>
+                        OTP fraud — why you should never share a code
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>An OTP (One Time Password) is the only thing standing between a scammer and your account. Once you share it, access is instant and irreversible.</p>
+                        <h4>Common OTP fraud scenarios in India:</h4>
+                        <ul>
+                            <li>Caller claims to be from SBI/HDFC/Paytm and says your account will be blocked — "just share the OTP to verify"</li>
+                            <li>Someone who has your number pretends to be a friend in trouble and asks you to forward an OTP "accidentally sent" to you</li>
+                            <li>Fake government schemes (PM Awas, PM Kisan, etc.) promising money — "just share the OTP to claim"</li>
+                            <li>KYC update calls from "your bank" asking for OTP to "complete verification"</li>
+                        </ul>
+                        <div class="red-flag-box">🚨 <strong>No bank, government body, or company ever needs your OTP.</strong> An OTP you receive is like the key to a lock — only you should ever have it. The moment you share it, they have the key.</div>
+                        <h4>What to do if you've already shared an OTP:</h4>
+                        <ol class="step-list">
+                            <li>Call your bank's fraud helpline immediately (number on the back of your card).</li>
+                            <li>Ask them to freeze transactions on your account.</li>
+                            <li>Call 1930 (Cyber Crime Helpline).</li>
+                            <li>Change your banking app login password immediately.</li>
+                        </ol>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="digilocker">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">📂</span>
+                        DigiLocker risks — keeping your documents safe
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>DigiLocker is linked to your Aadhaar and holds official documents — driving licence, class 10/12 marksheets, PAN, vehicle RC, insurance. If someone gains access, they have copies of all your official identity documents.</p>
+                        <h4>How your DigiLocker can be accessed:</h4>
+                        <ul>
+                            <li>Via your Aadhaar number + OTP — if they can receive your OTP (SIM swap or OTP sharing), they're in</li>
+                            <li>Via your mobile number if they control your SIM</li>
+                            <li>Via your username and password if you've reused a weak password</li>
+                        </ul>
+                        <h4>How to secure it:</h4>
+                        <ul>
+                            <li>Set a strong, unique password on DigiLocker (digilocker.gov.in) — don't reuse a password from another site</li>
+                            <li>Enable 2-step verification if available</li>
+                            <li>Lock your Aadhaar biometric at uidai.gov.in to prevent authentication without your involvement</li>
+                            <li>Check your DigiLocker login activity under Account Settings → Activity Log</li>
+                        </ul>
+                        <div class="warning-box">⚠️ Share DigiLocker documents only via the official in-app sharing feature — never send a screenshot of your documents to anyone over WhatsApp or email.</div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="deepfakes-morphing">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🎭</span>
+                        Deepfakes, morphing, and image-based extortion
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p><strong>Morphing</strong> is when someone takes your real photo from social media and digitally manipulates it to create explicit or embarrassing images. <strong>Deepfakes</strong> use AI to create fake videos that look real. Both are used for extortion and revenge.</p>
+                        <h4>How it typically happens:</h4>
+                        <ul>
+                            <li>Someone downloads your photos from Instagram, Facebook, or WhatsApp DP</li>
+                            <li>They use free or paid AI tools (widely available in Telegram groups) to morph/generate explicit images</li>
+                            <li>They contact you threatening to send these to your family, employer, or college unless you pay or comply</li>
+                        </ul>
+                        <h4>The critical truth about deepfakes:</h4>
+                        <div class="tip-box">✅ <strong>A deepfake or morphed image is fabricated evidence.</strong> Police and cybercrime cells know these tools exist. "It looks real" does not mean anyone will believe it — especially when you can demonstrate the original photos. Do not let this fear paralyse you.</div>
+                        <h4>What to do:</h4>
+                        <ul>
+                            <li><strong>Do not pay.</strong> Payment confirms you're a viable target and will bring more demands.</li>
+                            <li><strong>Preserve evidence:</strong> Screenshot the threat, their profile, and any messages.</li>
+                            <li>Report to <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a> — this is covered under IT Act 66E and Section 67A.</li>
+                            <li>See our full <a href="deepfake-defense.html">Deepfake Defense Toolkit</a> for detailed steps including how to detect, report, and recover.</li>
+                        </ul>
+                        <h4>Prevention:</h4>
+                        <ul>
+                            <li>Set your Instagram and Facebook accounts to Private — this limits who can download your photos</li>
+                            <li>Don't post close-up face photos with your full name visible in comments/captions on public profiles</li>
+                            <li>Regularly audit who follows you and remove accounts you don't recognise</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="fake-police">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">👮</span>
+                        Fake police and legal threats — "digital arrest" scams
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>This is one of the fastest-growing scams in India. Callers impersonate police officers, CBI agents, TRAI officials, or even judges — threatening "digital arrest" for crimes you didn't commit.</p>
+                        <h4>How the scam works:</h4>
+                        <ul>
+                            <li>You receive a video call or phone call from someone claiming to be from CBI, Customs, TRAI, or a police department</li>
+                            <li>They say a parcel in your name contained drugs, or your Aadhaar was used for fraud, or your phone number was used in a crime</li>
+                            <li>They threaten "digital arrest" — you must stay on the call and not tell anyone, while they "verify" your case</li>
+                            <li>They demand money to "settle the case" or for "bail"</li>
+                        </ul>
+                        <div class="red-flag-box">🚨 <strong>"Digital arrest" does not exist in Indian law.</strong> No police officer, CBI agent, or judge will ever arrest you over a video call or demand money to settle a case. If you receive such a call — hang up immediately.</div>
+                        <h4>What to do:</h4>
+                        <ul>
+                            <li>Hang up immediately — don't try to reason or negotiate</li>
+                            <li>Call a real police station (100) to verify if there's any actual case against you</li>
+                            <li>Report the call to 1930 (Cyber Crime Helpline) and cybercrime.gov.in</li>
+                            <li>Tell family members — scammers count on keeping victims isolated and silent</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="matrimony-catfish">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">💍</span>
+                        Fake matrimony accounts and romance scams
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>India has a massive matrimonial platform industry — and fraudsters exploit it. Romance and matrimony scams often end in financial fraud, sextortion, or emotional abuse.</p>
+                        <h4>Warning signs on matrimonial/dating platforms:</h4>
+                        <ul>
+                            <li>Profile seems too perfect — high salary, good-looking, "settled abroad", asks to move off the platform quickly</li>
+                            <li>Conversation escalates unusually fast — "I've never felt this way about anyone before" within days</li>
+                            <li>Cannot video call — always has an excuse (camera broken, not private, work travel)</li>
+                            <li>Gradually asks for money — medical emergency, visa fee, flight ticket to come meet you, customs clearance for a "gift" with gold/cash inside</li>
+                            <li>Encourages you to share intimate photos or messages early in the relationship</li>
+                        </ul>
+                        <h4>Red flags specific to Indian context:</h4>
+                        <ul>
+                            <li>Claims to be an NRI (based in US/UK/Gulf) but is vague about details when asked</li>
+                            <li>Sends you "gifts" that require customs duty payment — this is always a scam</li>
+                            <li>Proposes marriage quickly and asks for money "to sort out visa/travel"</li>
+                        </ul>
+                        <div class="tip-box">✅ Before meeting or sending money: do a reverse image search on their profile photo (Google Lens or TinEye). Scammers almost always use stolen photos. See our <a href="digital-footprint.html">Digital Footprint guide</a> for how.</div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="truecaller-stalking">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">📞</span>
+                        Stalkers using Truecaller — and how to protect yourself
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>Truecaller shows a person's name even when they call from an unknown number. This is useful — but it also works in reverse: someone can look up your phone number and find out your name, and even approximate location.</p>
+                        <h4>What Truecaller exposes:</h4>
+                        <ul>
+                            <li>Your name (as entered by contacts who have your number, or by yourself if you registered)</li>
+                            <li>Whether you use Truecaller (your activity status)</li>
+                            <li>Your "spam" or "fraudster" tag if incorrectly flagged by strangers</li>
+                        </ul>
+                        <h4>How to remove yourself from Truecaller:</h4>
+                        <ol class="step-list">
+                            <li>Go to <a href="https://www.truecaller.com/unlisting" target="_blank" rel="noopener noreferrer">truecaller.com/unlisting</a> on your phone browser.</li>
+                            <li>Enter your phone number with country code (+91).</li>
+                            <li>Select the reason and click "Unlist".</li>
+                            <li>Verify with OTP sent to your number.</li>
+                        </ol>
+                        <div class="tip-box">✅ After unlisting, uninstall Truecaller if you have it. Reinstalling the app re-adds you to the database.</div>
+                        <div class="warning-box">⚠️ If you're fleeing an abusive relationship, unlisting your number from Truecaller is an important privacy step — especially if you're using a new number.</div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="delivery-apps">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🛵</span>
+                        Unsafe delivery app info exposure — address and phone risks
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>Delivery platforms (Swiggy, Zomato, Amazon, Blinkit) store your home address and phone number — and delivery personnel can see both. While most delivery workers are professional, there have been reported cases of stalking and harassment using this information.</p>
+                        <h4>Steps to reduce exposure:</h4>
+                        <ul>
+                            <li><strong>Use a virtual/alternate number:</strong> Apps like JioSaavn, Google Voice (or a secondary SIM) can provide a number specifically for delivery services.</li>
+                            <li><strong>Use a nearby landmark as your address</strong> instead of your exact apartment number when possible.</li>
+                            <li><strong>Opt for "Leave at door" or "Contactless delivery"</strong> so the delivery person doesn't need to interact with you directly.</li>
+                            <li><strong>Report immediately:</strong> If a delivery worker contacts you outside the platform, report them through the app's safety reporting feature and call the platform's helpline.</li>
+                        </ul>
+                        <h4>If you've received unwanted contact from a delivery person:</h4>
+                        <ul>
+                            <li>Screenshot any messages or calls and report to the platform</li>
+                            <li>File a police complaint — delivery services maintain records of which delivery person handled your order</li>
+                            <li>Call 181 (Women's Helpline) for support</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="scam-patterns">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🎣</span>
+                        Scam pattern library — recognise before you react
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>Scammers use the same scripts over and over. If you can recognise the pattern, you can disengage immediately.</p>
+                        <h4>Sextortion script (example):</h4>
+                        <div class="warning-box">
+                            "I have a video of you from your webcam doing [explicit act]. I have infected your device and have access to all your contacts. If you don't send ₹[amount] in Bitcoin/UPI within 48 hours, I will send this video to everyone you know."<br><br>
+                            <strong>Reality:</strong> This is a mass-sent template. They have no video. The "48 hours" creates panic to prevent you from thinking clearly. Delete and ignore.
+                        </div>
+                        <h4>Fake copyright notice (example):</h4>
+                        <div class="warning-box">
+                            "Your Instagram account has been flagged for copyright infringement. You must verify within 24 hours or your account will be permanently disabled. Click here: [fake link]"<br><br>
+                            <strong>Reality:</strong> Instagram sends official notices through the app, not via DM or WhatsApp. The link goes to a phishing page to steal your password.
+                        </div>
+                        <h4>Telegram "paid group" scam:</h4>
+                        <div class="warning-box">
+                            "Join our VIP stock tips group — ₹500/month. 100% guaranteed returns. Our members made ₹50,000 last week."<br><br>
+                            <strong>Reality:</strong> Paid Telegram groups promising investment returns are almost always scams. They manufacture fake "wins" early, then ask you to invest larger amounts which are never returned.
+                        </div>
+                        <h4>Crypto blackmail:</h4>
+                        <div class="warning-box">
+                            "I know your password is [old password]. I have been watching you through your webcam. Send ₹[amount] in Bitcoin or I release everything."<br><br>
+                            <strong>Reality:</strong> They likely got your old password from a data breach (check haveibeenpwned.com). They have no access to your webcam. Change that password if still in use — but do not pay.
+                        </div>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>🔒 Your Privacy is Our Priority:</strong> We do not use cookies or track our visitors in any way.</p>
+            <p style="font-size: 13px; margin-top: 14px; line-height: 1.6;"><strong>Disclaimer:</strong> This website is an information resource and provides general digital safety information. The content does not constitute legal advice. If you are in immediate danger, please contact local law enforcement (100) or the Women's Helpline (181).</p>
+            <p style="margin-top: 14px;">© 2026 SafeStep — Digital Safety Kit for Women. <a href="index.html">← Back to Home</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

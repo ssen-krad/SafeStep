@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SafeStep — Free digital safety and privacy guide for women in India. Emergency help, privacy guides, your rights, India-specific threats, deepfake defense, and more. No ads, no tracking.">
+    <meta property="og:title" content="SafeStep — Digital Safety Kit for Women">
+    <meta property="og:description" content="Free, simple digital safety guide for women in India. Privacy, security, emergency help, and your rights — in plain language.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="favicon.png">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>SafeStep — Digital Safety Kit for Women</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Emergency CTA */
+        .emergency-banner {
+            background: linear-gradient(135deg, #7B1010 0%, #C0392B 100%);
+            padding: 18px 20px;
+            text-align: center;
+        }
+        .emergency-banner a {
+            color: #fff;
+            font-weight: 700;
+            font-size: 15px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 50px;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .emergency-banner a:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.8);
+        }
+        .emergency-banner p {
+            color: rgba(255,255,255,0.75);
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        /* Pillar sections */
+        .pillar-section { padding: 70px 0 20px; }
+        .pillar-section:last-of-type { padding-bottom: 70px; }
+
+        .pillar-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        .pillar-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .pillar-badge.prevent { background: #E8F5F5; color: #096066; }
+        .pillar-badge.respond { background: #FEF2F2; color: #9B2C2C; }
+        .pillar-badge.recover { background: #F0EBF8; color: #5B3E9B; }
+
+        .pillar-header h2 {
+            font-size: 26px;
+            color: var(--text-color);
+            margin: 0;
+        }
+        .pillar-divider {
+            border: 0;
+            border-top: 2px solid var(--border-color);
+            margin: 0 0 32px;
+        }
+
+        /* Emergency card — special styling */
+        .topic-card.emergency {
+            border-top: 4px solid #C0392B;
+            background: linear-gradient(135deg, #FEF2F2 0%, #fff 100%);
+        }
+        .topic-card.emergency h3 { color: #9B2C2C; }
+        .topic-card.emergency:hover { border-color: #C0392B; }
+
+        /* Risk check card */
+        .topic-card.quiz {
+            border-top: 4px solid var(--secondary-color);
+            background: linear-gradient(135deg, var(--secondary-light) 0%, #fff 100%);
+        }
+    </style>
+</head>
+<body>
+
+    <button id="quick-exit" onclick="quickExit()">Quick Exit →</button>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo"><span class="logo-icon">🛡️</span> Safe<span>Step</span></a>
+                        <nav>
+                <ul>
+                    <li><a href="index.html">सभी गाइड</a></li>
+                    <li><a href="emergency.html" style="color: #C0392B; font-weight: 700;">🆘 आपातकालीन सहायता</a></li>
+                    <li><a href="risk-check.html">रिस्क चेक ✨</a></li>
+                    <li><a href="tracker.html">मेरी चेकलिस्ट ✅</a></li>
+                </ul>
+            </nav>
+            <div class="lang-toggle">
+                <a href="../index.html">EN</a> | <a href="index.html" class="active">हिं</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Emergency banner -->
+    <div class="emergency-banner">
+        <a href="emergency.html" id="emergency-link">🆘 कोई मुझे धमकी दे रहा है, ब्लैकमेल कर रहा है या पीछा कर रहा है — मुझे अभी क्या करना चाहिए?</a>
+        <p>तेज़, शांत और चरण-दर-चरण सहायता · आपातकालीन संपर्क · सबूत कैसे सुरक्षित रखें</p>
+    </div>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <span class="hero-eyebrow">मुफ़्त · निजी · भारत की महिलाओं के लिए</span>
+                <h1>ऑनलाइन सुरक्षित रहें।<br>अपने जीवन पर नियंत्रण रखें।</h1>
+                <p class="subtitle">अपनी गोपनीयता सुरक्षित करने, अकाउंट को मज़बूत बनाने, अपने अधिकार जानने — और कुछ गलत होने पर प्रतिक्रिया देने के लिए सरल, बिना तकनीकी जानकारी के समझ में आने वाली गाइड।</p>
+                <p class="hero-tagline-hi">Stay safe. Stay informed. Stay in control.</p>
+                <div class="cta-buttons">
+                    <a href="risk-check.html" class="button primary">🔍 अपना जोखिम जांचें</a>
+                    <a href="account-security.html" class="button secondary">🔐 अकाउंट सुरक्षित करें</a>
+                    <a href="your-rights.html" class="button secondary">⚖️ अपने अधिकार जानें</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="privacy-banner">
+            <strong>🔒 आपकी गोपनीयता महत्वपूर्ण है:</strong> यह साइट कोई भी कुकी या ट्रैकर उपयोग नहीं करती और आपके बारे में कोई डेटा एकत्र नहीं करती। आपकी चेकलिस्ट केवल आपके डिवाइस पर सेव होती है।
+        </div>
+
+        <!-- PREVENT -->
+        <section class="pillar-section">
+            <div class="container">
+                <div class="pillar-header">
+                    <span class="pillar-badge prevent">🛡️ बचाव (Prevent)</span>
+                    <h2>खतरा होने से पहले अपना बचाव मजबूत करें</h2>
+                </div>
+                <hr class="pillar-divider">
+                <div class="topic-grid">
+
+                    <a href="privacy-basics.html" class="topic-card teal">
+                        <div class="card-icon">🔍</div>
+                        <h3>गोपनीयता की बुनियाद</h3>
+                        <p class="card-desc">ऐप्स वास्तव में कौन-सी अनुमतियाँ माँग रहे हैं, आपकी लोकेशन कौन देख सकता है, और आपके बारे में क्या डेटा एकत्र होता है — जानें।</p>
+                        <span class="card-link">गाइड पढ़ें →</span>
+                    </a>
+
+                    <a href="account-security.html" class="topic-card purple">
+                        <div class="card-icon">🔐</div>
+                        <h3>अकाउंट सुरक्षा</h3>
+                        <p class="card-desc">मज़बूत पासवर्ड बनाएं, टू-स्टेप लॉगिन चालू करें, फ़िशिंग पहचानें और रिकवरी ईमेल सुरक्षित करें।</p>
+                        <span class="card-link">गाइड पढ़ें →</span>
+                    </a>
+
+                    <a href="social-media-safety.html" class="topic-card teal">
+                        <div class="card-icon">📲</div>
+                        <h3>सोशल मीडिया सुरक्षा</h3>
+                        <p class="card-desc">नियंत्रण करें कि आपकी पोस्ट कौन देखे, लोगों को ब्लॉक/रिस्ट्रिक्ट करें, टैग फोटो मैनेज करें — इंस्टाग्राम, वॉट्सऐप, टेलीग्राम आदि पर।</p>
+                        <span class="card-link">गाइड पढ़ें →</span>
+                    </a>
+
+                    <a href="device-security.html" class="topic-card green">
+                        <div class="card-icon">📱</div>
+                        <h3>डिवाइस सुरक्षा</h3>
+                        <p class="card-desc">फोन को सही तरह लॉक करें, एन्क्रिप्शन समझें, और मरम्मत के लिए देने से पहले क्या करें — जानें।</p>
+                        <span class="card-link">गाइड पढ़ें →</span>
+                    </a>
+
+                    <a href="digital-footprint.html" class="topic-card teal">
+                        <div class="card-icon">👣</div>
+                        <h3>आपका डिजिटल फुटप्रिंट</h3>
+                        <p class="card-desc">रिवर्स इमेज सर्च, फोटो मेटाडेटा लीक, एक ही यूज़रनेम का इस्तेमाल — जानें कि अजनबी आपके अकाउंट्स को कैसे जोड़ते हैं।</p>
+                        <span class="card-link">गाइड पढ़ें →</span>
+                    </a>
+
+                    <a href="risk-check.html" class="topic-card quiz">
+                        <div class="card-icon">🔎</div>
+                        <h3>गोपनीयता जोखिम जांच ✨</h3>
+                        <p class="card-desc">12-सवालों वाली इंटरैक्टिव क्विज़। अपना जोखिम स्कोर और व्यक्तिगत सुझाव पाएं — कोई डेटा कहीं नहीं भेजा जाता।</p>
+                        <span class="card-link">क्विज़ शुरू करें →</span>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- RESPOND -->
+        <section class="pillar-section" style="padding-top:10px;">
+            <div class="container">
+                <div class="pillar-header">
+                    <span class="pillar-badge respond">🆘 प्रतिक्रिया (Respond)</span>
+                    <h2>जब कुछ अभी घट रहा हो</h2>
+                </div>
+                <hr class="pillar-divider">
+                <div class="topic-grid">
+
+                    <a href="emergency.html" class="topic-card emergency">
+                        <div class="card-icon">🚨</div>
+                        <h3>आपातकालीन सहायता</h3>
+                        <p class="card-desc">धमकी, लीक, पीछा करना — अभी क्या करें। अकाउंट लॉक करें, सबूत सुरक्षित करें, URL रिपोर्ट करें, आपातकालीन संपर्क।</p>
+                        <span class="card-link" style="color:#9B2C2C;">मदद पाएं →</span>
+                    </a>
+
+                    <a href="india-threats.html" class="topic-card warm">
+                        <div class="card-icon">🇮🇳</div>
+                        <h3>भारत-विशिष्ट खतरे</h3>
+                        <p class="card-desc">आधार दुरुपयोग, सिम स्वैप, UPI/OTP फ्रॉड, नकली पुलिस की धमकी, ट्रूकॉलर स्टॉकिंग — ऐसे स्कैम जिन्हें अक्सर अनदेखा किया जाता है।</p>
+                        <span class="card-link">गाइड पढ़ें →</span>
+                    </a>
+
+                    <a href="deepfake-defense.html" class="topic-card purple">
+                        <div class="card-icon">🎭</div>
+                        <h3>डीपफेक से बचाव</h3>
+                        <p class="card-desc">AI मॉर्फिंग पहचानें, अपनी फोटो पर वॉटरमार्क लगाएं, डीपफेक रिपोर्ट करें, अपने कानूनी अधिकार जानें।</p>
+                        <span class="card-link">गाइड पढ़ें →</span>
+                    </a>
+
+                    <a href="evidence-vault.html" class="topic-card green">
+                        <div class="card-icon">📁</div>
+                        <h3>सबूत सुरक्षित रखना</h3>
+                        <p class="card-desc">बिल्कुल क्या स्क्रीनशॉट लेना है, इसे कैसे स्टोर करना है, और घटना का लॉग कैसे बनाएं। ज़्यादातर पीड़ित अनजाने में सबूत खो देते हैं — आप न खोएं।</p>
+                        <span class="card-link">गाइड पढ़ें →</span>
+                    </a>
+
+                    <a href="relationship-red-flags.html" class="topic-card warm">
+                        <div class="card-icon">🚩</div>
+                        <h3>रिश्तों में खतरे के संकेत</h3>
+                        <p class="card-desc">डिजिटल नियंत्रण के संकेत, AirTag से ट्रैकिंग, स्पाईवेयर, कैटफ़िश पहचानना, डेटिंग सुरक्षा, और डिजिटल स्पेस में सहमति।</p>
+                        <span class="card-link">गाइड पढ़ें →</span>
+                    </a>
+
+                    <a href="student-safety.html" class="topic-card teal">
+                        <div class="card-icon">🎓</div>
+                        <h3>छात्र सुरक्षा</h3>
+                        <p class="card-desc">क्लास वॉट्सऐप ग्रुप के खतरे, छिपी हुई रिकॉर्डिंग, हॉस्टल स्टॉकिंग, नकली इंस्टाग्राम पेज, और गुमनाम कन्फेशन पेज।</p>
+                        <span class="card-link">गाइड पढ़ें →</span>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- RECOVER -->
+        <section class="pillar-section" style="padding-top:10px;">
+            <div class="container">
+                <div class="pillar-header">
+                    <span class="pillar-badge recover">💜 उबरना (Recover)</span>
+                    <h2>अपने अधिकार जानें, सहायता प्राप्त करें, आगे बढ़ें</h2>
+                </div>
+                <hr class="pillar-divider">
+                <div class="topic-grid">
+
+                    <a href="your-rights.html" class="topic-card teal">
+                        <div class="card-icon">⚖️</div>
+                        <h3>आपके अधिकार</h3>
+                        <p class="card-desc">IT Act की वे धाराएँ जो आपको सुरक्षित करती हैं, साइबर क्राइम शिकायत कैसे दर्ज करें, हेल्पलाइन, कानूनी सहायता और NGO।</p>
+                        <span class="card-link">गाइड पढ़ें →</span>
+                    </a>
+
+                    <a href="safe-messaging.html" class="topic-card purple">
+                        <div class="card-icon">💬</div>
+                        <h3>सुरक्षित मैसेजिंग</h3>
+                        <p class="card-desc">एंड-टू-एंड एन्क्रिप्शन क्या है, Signal vs WhatsApp, गायब होने वाले मैसेज, और भरोसेमंद लोगों से सुरक्षित बात कैसे करें।</p>
+                        <span class="card-link">गाइड पढ़ें →</span>
+                    </a>
+
+                    <a href="child-safety.html" class="topic-card green">
+                        <div class="card-icon">🌱</div>
+                        <h3>बच्चों की ऑनलाइन सुरक्षा</h3>
+                        <p class="card-desc">माताओं के लिए — पेरेंटल कंट्रोल सेट करें, ग्रूमिंग के संकेत पहचानें, और बच्चों से बिना डराए प्राइवेसी पर बात करें।</p>
+                        <span class="card-link">गाइड पढ़ें →</span>
+                    </a>
+
+                    <a href="tracker.html" class="topic-card teal">
+                        <div class="card-icon">✅</div>
+                        <h3>मेरी सुरक्षा चेकलिस्ट</h3>
+                        <p class="card-desc">सभी गाइड के ज़रिए अपनी प्रगति ट्रैक करें। काम पूरा होने पर टिक करें — यह केवल आपके डिवाइस पर सुरक्षित रहता है।</p>
+                        <span class="card-link">चेकलिस्ट खोलें →</span>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>🔒 आपकी गोपनीयता हमारी प्राथमिकता है:</strong> हम कोई कुकीज़ या ट्रैकर उपयोग नहीं करते हैं।</p>
+            <p style="font-size: 13px; margin-top: 14px; line-height: 1.6;"><strong>अस्वीकरण (Disclaimer):</strong> यह वेबसाइट केवल एक सूचना संसाधन है और सामान्य डिजिटल सुरक्षा जानकारी प्रदान करती है। इसकी सामग्री कानूनी सलाह नहीं है। यदि आप तत्काल खतरे में हैं, तो कृपया स्थानीय पुलिस (100) या महिला हेल्पलाइन (181) से संपर्क करें।</p>
+            <p style="margin-top: 14px;">© 2026 SafeStep — Digital Safety Kit for Women.<br>
+                <a href="https://github.com/ssen-krad/SafeStep" target="_blank" rel="noopener noreferrer">View Code &amp; Contribute on GitHub</a> |
+                <a href="emergency.html">🆘 Emergency Help →</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

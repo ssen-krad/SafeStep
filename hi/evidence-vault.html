@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="सबूत सुरक्षित रखना (Evidence Vault) — ऑनलाइन उत्पीड़न के सबूतों का स्क्रीनशॉट कैसे लें, कैसे सुरक्षित रखें और कैसे स्टोर करें। दृश्य चेकलिस्ट और चरण-दर-चरण मार्गदर्शिका। SafeStep भारत।">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <title>सबूत सुरक्षित रखना (Evidence Vault) — SafeStep</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Evidence checklist styles */
+        .evidence-checklist {
+            background: var(--surface-color);
+            border: 2px solid var(--primary-color);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            margin: 24px 0;
+        }
+        .evidence-checklist h3 {
+            color: var(--primary-dark);
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .ev-check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 15px;
+        }
+        .ev-check-item:last-child { border-bottom: none; }
+        .ev-check-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        .ev-check-text strong { color: var(--primary-dark); display: block; margin-bottom: 3px; }
+        .ev-check-text small { color: var(--text-muted); font-size: 13px; line-height: 1.5; display: block; }
+
+        /* DON'T box */
+        .dont-box {
+            background: #FEF2F2;
+            border: 1.5px solid #FECACA;
+            border-radius: var(--radius-md);
+            padding: 20px 24px;
+            margin: 20px 0;
+        }
+        .dont-box h4 { color: #9B2C2C; margin-bottom: 12px; font-size: 16px; }
+        .dont-box ul { padding-left: 18px; margin: 0; }
+        .dont-box li { color: #7F1D1D; margin-bottom: 8px; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <button id="quick-exit" onclick="quickExit()">तुरंत बाहर निकलें →</button>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo"><span class="logo-icon">🛡️</span> Safe<span>Step</span></a>
+                        <nav>
+                <ul>
+                    <li><a href="index.html">सभी गाइड</a></li>
+                    <li><a href="emergency.html" style="color: #C0392B; font-weight: 700;">🆘 आपातकालीन सहायता</a></li>
+                    <li><a href="risk-check.html">रिस्क चेक ✨</a></li>
+                    <li><a href="tracker.html">मेरी चेकलिस्ट ✅</a></li>
+                </ul>
+            </nav>
+            <div class="lang-toggle">
+                <a href="../evidence-vault.html">EN</a> | <a href="evidence-vault.html" class="active">हिं</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <span class="page-eyebrow">📁 सबूत सुरक्षित रखना</span>
+                <h2>उत्पीड़न के सबूत कैसे सुरक्षित रखें</h2>
+                <p>अधिकांश पीड़ित महत्वपूर्ण सबूत गलती से खो देते हैं। यहां बताया गया है कि वास्तव में क्या कैप्चर करना है, इसे कैसे स्टोर करना है, और क्या कभी नहीं हटाना है (डिलीट नहीं करना है)।</p>
+            </div>
+        </section>
+
+        <section class="accordion-section">
+            <div class="container">
+
+                <div class="warning-box" style="margin-bottom: 32px;">
+                    <strong>⚠️ अभी कुछ भी डिलीट न करें।</strong> भले ही सामग्री परेशान करने वाली, शर्मनाक या डरावनी हो — आपके द्वारा हटाए गए सबूतों को पुनर्प्राप्त (recover) नहीं किया जा सकता है। पहले दस्तावेज़ (document) बनाएं, फिर तय करें कि क्या करना है।
+                </div>
+
+                <details class="accordion-item" id="what-to-screenshot" open>
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">📸</span>
+                        किस चीज़ का स्क्रीनशॉट लें — पूरी "कैप्चर" चेकलिस्ट
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>इस क्रम में हर चीज़ का स्क्रीनशॉट लें। गति (speed) मायने रखती है — उत्पीड़क द्वारा किसी भी समय सामग्री हटाई जा सकती है।</p>
+
+                        <div class="evidence-checklist">
+                            <h3>📋 स्क्रीनशॉट चेकलिस्ट</h3>
+
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">✅</div>
+                                <div class="ev-check-text">
+                                    <strong>धमकी भरे / परेशान करने वाले संदेश</strong>
+                                    <small>सुनिश्चित करें कि प्रेषक का नाम/यूज़रनेम और तारीख/समय स्टैम्प एक ही स्क्रीनशॉट में दिखाई दें। पूरी बातचीत का संदर्भ (context) कैप्चर करने के लिए ऊपर स्क्रॉल करें।</small>
+                                </div>
+                            </div>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">✅</div>
+                                <div class="ev-check-text">
+                                    <strong>उत्पीड़क का प्रोफाइल पेज</strong>
+                                    <small>उनकी पूरी प्रोफ़ाइल का स्क्रीनशॉट लें — यूज़रनेम, बायो, प्रोफ़ाइल फ़ोटो, फ़ॉलोअर्स की संख्या और कोई भी पहचान संबंधी जानकारी। यह साबित करता है कि संदेश किसने भेजे हैं।</small>
+                                </div>
+                            </div>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">✅</div>
+                                <div class="ev-check-text">
+                                    <strong>आपके बारे में कोई भी पोस्ट या स्टोरीज़</strong>
+                                    <small>यूज़रनेम, पोस्ट की तारीख और URL दिखाई देने के साथ पूरी पोस्ट का स्क्रीनशॉट लें। स्टोरीज़ के लिए — तुरंत स्क्रीनशॉट लें क्योंकि वे 24 घंटे के बाद समाप्त (expire) हो जाती हैं।</small>
+                                </div>
+                            </div>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">✅</div>
+                                <div class="ev-check-text">
+                                    <strong>किसी भी हानिकारक सामग्री का URL (वेब पता)</strong>
+                                    <small>पोस्ट को ब्राउज़र में खोलें (केवल ऐप में नहीं), एड्रेस बार से पूरा URL कॉपी करें और उसे एक नोट में पेस्ट करें। प्लेटफ़ॉर्म टेकडाउन अनुरोधों और साइबर अपराध रिपोर्ट के लिए URL की आवश्यकता होती है।</small>
+                                </div>
+                            </div>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">✅</div>
+                                <div class="ev-check-text">
+                                    <strong>फ़ोन नंबर और ईमेल पते</strong>
+                                    <small>यदि व्यक्ति ने आपसे फोन या ईमेल द्वारा संपर्क किया है, तो उनके भी स्क्रीनशॉट लें। सटीक नंबर/पते को एक लिखित दस्तावेज़ में नोट करें।</small>
+                                </div>
+                            </div>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">✅</div>
+                                <div class="ev-check-text">
+                                    <strong>कोई भी भुगतान की मांग (UPI ID, खाता नंबर)</strong>
+                                    <small>यदि कोई पैसे ऐंठ (extorting) रहा है, तो उनके द्वारा भेजे गए किसी भी भुगतान विवरण का स्क्रीनशॉट लें — ये प्रत्यक्ष प्रमाण (direct evidence) हैं और पुलिस द्वारा इन्हें ट्रेस किया जा सकता है।</small>
+                                </div>
+                            </div>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">✅</div>
+                                <div class="ev-check-text">
+                                    <strong>उत्पीड़न के गवाह (Witnesses)</strong>
+                                    <small>यदि अन्य लोगों ने सामग्री देखी है (टैग किए गए लोग, साझा की गई पोस्ट, समूह संदेश), तो उसका भी स्क्रीनशॉट लें — यह साबित करता है कि सामग्री सार्वजनिक थी।</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="how-to-screenshot">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">📱</span>
+                        सही तरीके से स्क्रीनशॉट कैसे लें — टाइमस्टैम्प दिखाई देने के साथ
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>दिखाई देने वाली तारीख/समय के बिना एक स्क्रीनशॉट का साक्ष्य मूल्य (evidential value) कम होता है। यहां बताया गया है कि हर स्क्रीनशॉट को उपयोगी कैसे बनाया जाए।</p>
+                        <h4>टाइमस्टैम्प शामिल करें:</h4>
+                        <ul>
+                            <li>WhatsApp संदेशों पर: एक संदेश को टैप करके रखें → यह सटीक समय दिखाता है। उसका स्क्रीनशॉट लें।</li>
+                            <li>Instagram DM पर: टाइमस्टैम्प संदेश समूहों के ऊपर दिखाई देता है — सुनिश्चित करें कि यह फ़्रेम में दिखाई दे।</li>
+                            <li>आपके फ़ोन की घड़ी ऊपर स्टेटस बार में दिखाई देती है — यह सभी स्क्रीनशॉट में दिखाई देनी चाहिए।</li>
+                            <li>यदि टाइमस्टैम्प दिखाई नहीं दे रहा है, तो एक दूसरा स्क्रीनशॉट लें जो सामग्री के साथ स्टेटस बार घड़ी दिखाता हो।</li>
+                        </ul>
+                        <h4>गतिशील (dynamic) सामग्री के लिए स्क्रीन रिकॉर्डिंग का उपयोग करें:</h4>
+                        <ul>
+                            <li>Instagram/Snapchat स्टोरीज़ (जो समाप्त हो जाती हैं) के लिए, वीडियो कैप्चर करने के लिए अपने फोन की बिल्ट-इन स्क्रीन रिकॉर्डिंग का उपयोग करें</li>
+                            <li>Android: क्विक सेटिंग्स नीचे खींचें → Screen Recorder</li>
+                            <li>iPhone: Settings → Control Center → "Screen Recording" जोड़ें → फिर नीचे स्वाइप करें और रिकॉर्ड बटन पर टैप करें</li>
+                        </ul>
+                        <h4>वेब पेज आर्काइव (Archive) करें:</h4>
+                        <ul>
+                            <li>वेबसाइटों पर होस्ट की गई सामग्री के लिए (केवल ऐप्स नहीं), एक वेब आर्काइव सेव करें: <a href="https://archive.today" target="_blank" rel="noopener noreferrer">archive.today</a> पर जाएं और URL पेस्ट करें — यह पेज की टाइमस्टैम्प वाली कॉपी सेव करता है</li>
+                            <li>Wayback Machine (<a href="https://web.archive.org/save" target="_blank" rel="noopener noreferrer">web.archive.org/save</a>) भी अधिकांश सार्वजनिक URL के लिए काम करता है</li>
+                            <li>यह आपके नाम या आपके बारे में सामग्री दिखाने वाले Google खोज परिणामों के लिए विशेष रूप से उपयोगी है</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="store-evidence">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">💾</span>
+                        सबूत सुरक्षित रूप से कैसे स्टोर करें
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>आपके फोन में स्टोर किए गए सबूत खो सकते हैं यदि आपका फोन ले लिया जाता है, टूट जाता है, या कोई आपको उन्हें हटाने (डिलीट करने) के लिए मजबूर करता है। कई जगहों पर कॉपी स्टोर करें।</p>
+                        <h4>सुरक्षित भंडारण (storage) विकल्प:</h4>
+                        <ul>
+                            <li><strong>निजी क्लाउड अकाउंट जिसके बारे में उत्पीड़क को जानकारी नहीं है:</strong> विशेष रूप से सबूतों के लिए एक नया Gmail/Google अकाउंट बनाएं — यह आपके दैनिक अकाउंट से अलग है। तुरंत वहां सभी स्क्रीनशॉट अपलोड करें।</li>
+                            <li><strong>किसी भरोसेमंद दोस्त का फोन:</strong> एक भरोसेमंद व्यक्ति को स्क्रीनशॉट भेजें जो सबूतों को सुरक्षित रख सके</li>
+                            <li><strong>खुद को ईमेल करें:</strong> अपने निजी ईमेल अकाउंट पर स्क्रीनशॉट ईमेल करें — यह एक टाइमस्टैम्प वाला रिकॉर्ड भी बनाता है</li>
+                            <li><strong>मुद्रित (Printed) प्रतियां:</strong> बहुत महत्वपूर्ण सबूतों के लिए, स्क्रीनशॉट प्रिंट करें और उन्हें कहीं सुरक्षित रखें</li>
+                        </ul>
+                        <div class="dont-box">
+                            <h4>🚫 सबूतों के साथ क्या न करें:</h4>
+                            <ul>
+                                <li>सबूतों को केवल साझा डिवाइस (shared device) पर स्टोर न करें — इसे उत्पीड़क द्वारा एक्सेस या डिलीट किया जा सकता है</li>
+                                <li>इसे केवल ऐसे क्लाउड अकाउंट पर स्टोर न करें जिस तक उत्पीड़क की पहुंच हो (साझा Google ड्राइव, पारिवारिक iCloud)</li>
+                                <li>उत्पीड़क का "सामना" करने के लिए उन्हें सबूत के स्क्रीनशॉट वापस न भेजें — इससे उन्हें पता चल जाता है कि आपके पास क्या है</li>
+                                <li>शिकायत दर्ज करने से पहले सबूत सार्वजनिक रूप से पोस्ट न करें — यह आपके कानूनी मामले को जटिल बना सकता है</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="incident-log">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">📓</span>
+                        कालानुक्रमिक (Chronological) रूप से रिकॉर्ड करें — आपकी घटना लॉग (Incident log)
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>घटनाओं का एक लिखित कालानुक्रमिक रिकॉर्ड अक्सर अकेले स्क्रीनशॉट की तुलना में अधिक उपयोगी होता है — यह जांचकर्ताओं और वकीलों को उत्पीड़न के पैटर्न के बारे में संदर्भ (context) देता है.</p>
+                        <h4>अपनी घटना लॉग (incident log) में क्या लिखें:</h4>
+
+                        <div class="evidence-checklist">
+                            <h3>📝 प्रत्येक घटना के लिए, रिकॉर्ड करें:</h3>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">📅</div>
+                                <div class="ev-check-text">
+                                    <strong>तारीख और समय</strong>
+                                    <small>जितना संभव हो उतना विशिष्ट (specific) रहें — "मंगलवार 6 मई 2026, लगभग 11:30 रात"</small>
+                                </div>
+                            </div>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">🌐</div>
+                                <div class="ev-check-text">
+                                    <strong>प्लेटफ़ॉर्म / चैनल</strong>
+                                    <small>WhatsApp, Instagram DM, Facebook कमेंट, ईमेल, फोन कॉल, आदि।</small>
+                                </div>
+                            </div>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">👤</div>
+                                <div class="ev-check-text">
+                                    <strong>प्रेषक (Sender) का विवरण</strong>
+                                    <small>यूज़रनेम, फोन नंबर, ईमेल, या कोई अन्य पहचान संबंधी जानकारी</small>
+                                </div>
+                            </div>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">📝</div>
+                                <div class="ev-check-text">
+                                    <strong>क्या हुआ — अपने शब्दों में</strong>
+                                    <small>वर्णन करें कि क्या भेजा गया, कहा गया या किया गया। जहां संभव हो सटीक शब्दों को उद्धृत (quote) करें। यदि प्रासंगिक हो तो अपनी भावनात्मक प्रतिक्रिया (emotional response) नोट करें।</small>
+                                </div>
+                            </div>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">📸</div>
+                                <div class="ev-check-text">
+                                    <strong>सबूत संदर्भ (reference)</strong>
+                                    <small>नोट करें कि कौन सी स्क्रीनशॉट फ़ाइल इस घटना से मेल खाती है (उदा., "Screenshot_20260506_113022.jpg")</small>
+                                </div>
+                            </div>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">👁️</div>
+                                <div class="ev-check-text">
+                                    <strong>कोई गवाह (Witness)</strong>
+                                    <small>संदेश/पोस्ट को और किसने देखा? क्या किसी और को भी इसी तरह के संदेश मिले?</small>
+                                </div>
+                            </div>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">✅</div>
+                                <div class="ev-check-text">
+                                    <strong>की गई कार्रवाई</strong>
+                                    <small>क्या आपने इसकी रिपोर्ट की? ब्लॉक किया? शिकायत दर्ज की? प्लेटफॉर्म और cybercrime.gov.in से मिली रिपोर्ट रिफरेंस संख्या (reference numbers) नोट करें। सही प्लेटफॉर्म रिपोर्टिंग लिंक खोजने के लिए <a href="http://ssen-krad.github.io/takedown-resource-kit" target="_blank" rel="noopener">Takedown Resource Kit</a> का उपयोग करें।</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tip-box" style="margin-top: 20px;">✅ <strong>व्यावहारिक सुझाव:</strong> Google Keep, Notes (iPhone) में एक निजी नोट, या अपने निजी क्लाउड अकाउंट में एक वर्ड दस्तावेज़ का उपयोग करें। हर नई घटना के लिए एक नई प्रविष्टि (entry) शुरू करें। इसे "बाद में" करने की प्रतीक्षा न करें — जब यह ताज़ा हो तभी इसे लिख लें।</div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="evidence-mistakes">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">⚠️</span>
+                        सामान्य सबूत की गलतियाँ — और उनसे कैसे बचें
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <div class="dont-box">
+                            <h4>🚫 गलतियाँ जो मामलों (cases) को नष्ट कर देती हैं:</h4>
+                            <ul>
+                                <li><strong>"बेहतर महसूस करने के लिए" संदेश हटाना</strong> — पूरी तरह से समझ में आता है, लेकिन सबूतों के लिए विनाशकारी है। पहले ब्लॉक करें, बाद में हटाएं (यदि बिल्कुल भी हटाना हो)।</li>
+                                <li><strong>दस्तावेज़ (documenting) करने से पहले उत्पीड़क का सामना करना</strong> — अगर उन्हें पता चलता है कि आप मामला (case) बना रहे हैं, तो वे अपने स्वयं के सबूत हटा सकते हैं</li>
+                                <li><strong>स्क्रीनशॉट केवल WhatsApp में सहेजना और कहीं नहीं</strong> — WhatsApp बैकअप तक दूसरों की पहुंच हो सकती है या उसे साफ (clear) किया जा सकता है</li>
+                                <li><strong>रिपोर्ट करने के लिए प्रतीक्षा करना</strong> — सामग्री अक्सर कुछ घंटों या दिनों के भीतर हटा दी जाती है। रिपोर्ट करें और एक ही समय में सुरक्षित रखें, क्रमिक रूप से (sequentially) नहीं।</li>
+                                <li><strong>URL को न सहेजना</strong> — प्लेटफ़ॉर्म टेकडाउन अनुरोधों के लिए केवल स्क्रीनशॉट पर्याप्त नहीं हैं; उन्हें सटीक URL की आवश्यकता होती है</li>
+                                <li><strong>स्क्रीनशॉट को संपादित (edit) करना या काटना (crop)</strong> — संपादित सबूतों को अदालत में चुनौती दी जा सकती है। मूल (originals) को बिल्कुल वैसा ही रखें जैसे वे हैं।</li>
+                            </ul>
+                        </div>
+                        <div class="tip-box">✅ सबसे उपयोगी आदत: हर बार जब आप उत्पीड़न का सामना करते हैं, तो तुरंत स्क्रीनशॉट लें — इसे पूरी तरह से पढ़ने से पहले, यह तय करने से पहले कि क्या करना है। पहले कैप्चर करें, बाद में प्रोसेस करें।</div>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>🔒 आपकी गोपनीयता हमारी प्राथमिकता है:</strong> हम कोई कुकीज़ या ट्रैकर उपयोग नहीं करते हैं।</p>
+            <p style="font-size: 13px; margin-top: 14px; line-height: 1.6;"><strong>अस्वीकरण (Disclaimer):</strong> यह वेबसाइट केवल एक सूचना संसाधन है और सामान्य डिजिटल सुरक्षा जानकारी प्रदान करती है। इसकी सामग्री कानूनी सलाह नहीं है। यदि आप तत्काल खतरे में हैं, तो कृपया स्थानीय पुलिस (100) या महिला हेल्पलाइन (181) से संपर्क करें।</p>
+            <p style="margin-top: 14px;">© 2026 SafeStep — Digital Safety Kit for Women. <a href="index.html">← होम पर वापस जाएं</a></p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>

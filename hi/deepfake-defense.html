@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="डीपफेक से बचाव टूलकिट — AI मॉर्फिंग पहचानें, अपनी फोटो पर वॉटरमार्क लगाएं, डीपफेक रिपोर्ट करें, अपने कानूनी अधिकार जानें और भावनात्मक रूप से उबरें। SafeStep भारत गाइड।">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <title>डीपफेक से बचाव (Deepfake Defense) — SafeStep</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <button id="quick-exit" onclick="quickExit()">तुरंत बाहर निकलें →</button>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo"><span class="logo-icon">🛡️</span> Safe<span>Step</span></a>
+                        <nav>
+                <ul>
+                    <li><a href="index.html">सभी गाइड</a></li>
+                    <li><a href="emergency.html" style="color: #C0392B; font-weight: 700;">🆘 आपातकालीन सहायता</a></li>
+                    <li><a href="risk-check.html">रिस्क चेक ✨</a></li>
+                    <li><a href="tracker.html">मेरी चेकलिस्ट ✅</a></li>
+                </ul>
+            </nav>
+            <div class="lang-toggle">
+                <a href="../deepfake-defense.html">EN</a> | <a href="deepfake-defense.html" class="active">हिं</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <span class="page-eyebrow">🎭 डीपफेक से बचाव टूलकिट</span>
+                <h2>यदि आपकी तस्वीर नकली या मॉर्फ (Morph) की गई है</h2>
+                <p>AI-जनित (AI-generated) तस्वीरों का मतलब यह नहीं है कि "कोई भी आपकी बात पर विश्वास नहीं करेगा।" आपके पास उससे कहीं अधिक शक्ति है जितना वे आपको सोचने पर मजबूर करते हैं।</p>
+            </div>
+        </section>
+
+        <section class="accordion-section">
+            <div class="container">
+
+                <div class="red-flag-box" style="margin-bottom: 32px;">
+                    🚨 <strong>यदि आपको वर्तमान में डीपफेक/मॉर्फ्ड इमेज से धमकी दी जा रही है:</strong> तत्काल कदम उठाने के लिए पहले हमारे <a href="emergency.html">आपातकालीन सहायता (Emergency Help) पेज</a> पर जाएं। पूरी टूलकिट के लिए बाद में यहां वापस आएं।
+                </div>
+
+                <details class="accordion-item" id="what-is-deepfake" open>
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🤖</span>
+                        डीपफेक और मॉर्फ्ड इमेजेज क्या हैं?
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p><strong>मॉर्फिंग (Morphing)</strong> एक पुरानी तकनीक है — कोई आपकी असली तस्वीर लेता है और आपके चेहरे को किसी अश्लील या शर्मनाक तस्वीर पर लगाने के लिए उसे डिजिटल रूप से संपादित (edit) करता है। बुनियादी सॉफ्टवेयर के साथ यह सालों से संभव है।</p>
+                        <p><strong>डीपफेक (Deepfakes)</strong> बहुत यथार्थवादी (realistic) नकली वीडियो या चित्र बनाने के लिए AI का उपयोग करते हैं। AI को आपके चेहरे की तस्वीरों (यहां तक ​​कि कुछ सार्वजनिक तस्वीरें भी पर्याप्त हैं) पर प्रशिक्षित किया जाता है और नए चित्र या वीडियो उत्पन्न करता है जहां आपका चेहरा ऐसी स्थितियों में दिखाई देता है जिनमें आप कभी नहीं थे।</p>
+                        <h4>इसे बनाना कितना आसान है?</h4>
+                        <ul>
+                            <li>बुनियादी मॉर्फिंग टूल स्वतंत्र रूप से उपलब्ध हैं और न्यूनतम कौशल की आवश्यकता होती है</li>
+                            <li>"FaceSwap" जैसे डीपफेक ऐप टेलीग्राम समूहों में व्यापक रूप से साझा किए जाते हैं</li>
+                            <li>आपके चेहरे की 10-20 तस्वीरों और एक मुफ़्त टूल वाला कोई भी व्यक्ति मिनटों में विश्वसनीय नकली तस्वीरें बना सकता है</li>
+                        </ul>
+                        <h4>समझने के लिए सबसे महत्वपूर्ण बात:</h4>
+                        <div class="tip-box">✅ <strong>नकली तस्वीरें इस बात का सबूत नहीं हैं कि आपने क्या किया।</strong> वे इस बात का सबूत हैं कि निर्माता (creator) ने क्या किया। पुलिस, साइबर क्राइम सेल और अदालतें इन उपकरणों से तेजी से परिचित हो रही हैं। एक डीपफेक को तकनीकी रूप से 'मनगढ़ंत' (fabricated) के रूप में पहचाना जा सकता है। "यह असली लगता है" का मतलब यह नहीं है कि "कोई भी इस पर विश्वास करेगा" — खासकर जब आपके पास अपनी मूल तस्वीरें हों और आप स्पष्ट रूप से इनकार कर रहे हों।</div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="detect-deepfake">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🔬</span>
+                        AI मॉर्फिंग और डीपफेक का पता कैसे लगाएं
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>आपको स्वयं इसकी पहचान करने की आवश्यकता नहीं हो सकती है — जांचकर्ता यह कर सकते हैं। लेकिन संकेतों को जानने से आपको आत्मविश्वास के साथ जवाब देने में मदद मिल सकती है।</p>
+                        <h4>मॉर्फिंग या AI जेनरेशन के दृश्य संकेत:</h4>
+                        <ul>
+                            <li><strong>असंगत प्रकाश (Inconsistent lighting)</strong> — चेहरे पर शरीर या बैकग्राउंड की तुलना में अलग तरह से प्रकाश पड़ सकता है</li>
+                            <li><strong>हेयरलाइन के आसपास धुंधलापन</strong> — जहां चेहरा बालों से मिलता है, वह अक्सर फेस-स्वैप संपादन (edits) में सबसे कमजोर बिंदु होता है</li>
+                            <li><strong>आंखों की अप्राकृतिक हलचल</strong> — डीपफेक वीडियो में, पलक झपकना अप्राकृतिक हो सकता है या आंखें सही ढंग से ट्रैक नहीं कर सकती हैं</li>
+                            <li><strong>दांत और कान</strong> — AI अक्सर दांतों के विवरण और कान के आकार के साथ संघर्ष करता है</li>
+                            <li><strong>त्वचा की बनावट में असंगति</strong> — छवि के बाकी हिस्सों की तुलना में चेहरा अप्राकृतिक रूप से चिकना (smooth) लग सकता है</li>
+                            <li><strong>बैकग्राउंड आर्टिफैक्ट्स</strong> — चेहरे के पास की वस्तुएं विकृत (warped) या धुंधली (smeared) लग सकती हैं</li>
+                        </ul>
+                        <h4>उपकरण जिनका आप उपयोग कर सकते हैं:</h4>
+                        <ul>
+                            <li><a href="https://deepware.ai" target="_blank" rel="noopener noreferrer">Deepware.ai</a> — मुफ़्त डीपफेक वीडियो स्कैनर</li>
+                            <li><a href="https://illuminarty.ai" target="_blank" rel="noopener noreferrer">Illuminarty.ai</a> — AI-जनित छवियों का पता लगाता है</li>
+                            <li>Microsoft का <a href="https://www.microsoft.com/en-us/ai/ai-for-health" target="_blank" rel="noopener noreferrer">Video Authenticator</a> — वीडियो डीपफेक के लिए</li>
+                        </ul>
+                        <div class="tip-box">✅ कानूनी उद्देश्यों के लिए, एक फोरेंसिक डिजिटल विशेषज्ञ आधिकारिक तौर पर प्रमाणित कर सकता है कि कोई छवि मनगढ़ंत (fabricated) है। भारतीय अदालतों में यह स्वीकार्य (admissible) है। इस बारे में अपने साइबर क्राइम अधिकारी से पूछें।</div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="watermark-photos">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🔏</span>
+                        सुरक्षा के लिए अपनी तस्वीरों पर वॉटरमार्क कैसे लगाएं
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>साझा करने से पहले अपनी तस्वीरों पर वॉटरमार्क लगाने से यह साबित करने में मदद मिल सकती है कि मूल (original) फोटो आपकी है — और यह दुरुपयोग को भी रोकता है।</p>
+                        <h4>दृश्यमान (Visible) वॉटरमार्क (सामान्य दुरुपयोग को रोकता है):</h4>
+                        <ul>
+                            <li>सार्वजनिक रूप से साझा की जाने वाली तस्वीरों में अपना नाम या "@handle" को अर्ध-पारदर्शी (semi-transparent) टेक्स्ट के रूप में जोड़ें</li>
+                            <li>Android/iPhone: <strong>PhotoMarks</strong>, <strong>iWatermark</strong>, या बिल्ट-इन Snapseed टेक्स्ट टूल जैसे मुफ्त ऐप्स का उपयोग करें</li>
+                            <li>वॉटरमार्क को छवि के ऐसे हिस्से पर रखें जिसे काटना (crop out) मुश्किल हो</li>
+                        </ul>
+                        <h4>अदृश्य (Invisible) मेटाडेटा वॉटरमार्क (कानूनी सबूत के लिए):</h4>
+                        <ul>
+                            <li>हर तस्वीर का मूल, बिना संपादित संस्करण (unedited version) अपने फोन या एक निजी क्लाउड पर रखें — जिसमें मूल टाइमस्टैम्प बरकरार हो</li>
+                            <li>आपकी फोटो पर मूल EXIF मेटाडेटा (तारीख, डिवाइस, स्थान) साबित करता है कि आपने इसे पहले लिया था</li>
+                            <li>कभी भी किसी तस्वीर का उच्चतम-रिज़ॉल्यूशन (highest-resolution) संस्करण सार्वजनिक रूप से पोस्ट न करें — सर्वोत्तम गुणवत्ता वाली मूल तस्वीर अपने लिए सहेज कर रखें</li>
+                        </ul>
+                        <div class="tip-box">✅ <strong>सर्वोत्तम अभ्यास (Best practice):</strong> किसी भी ऐसी फोटो के लिए जिसे साझा करने में आपको चिंता है, प्लेटफॉर्म्स पर उसका कम-रिज़ॉल्यूशन (lower-resolution) संस्करण भेजें और पूर्ण-गुणवत्ता (full-quality) वाला मूल (original) केवल अपने निजी डिवाइस पर रखें। आवश्यकता पड़ने पर गुणवत्ता का अंतर (quality difference) उत्पत्ति (provenance) स्थापित करने में मदद कर सकता है।</div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="deepfake-response">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🆘</span>
+                        यदि आपका डीपफेक बनाया गया है तो क्या करें — चरण दर चरण
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <ol class="step-list">
+                            <li><strong>पैसे न दें या मांगों का अनुपालन न करें।</strong> पैसे देने से हमलावर को पुष्टि होती है कि आप भुगतान करेंगे, और वे और अधिक की मांग करेंगे।</li>
+                            <li><strong>सबसे पहले सबूत सुरक्षित रखें:</strong> नकली सामग्री (fake content), धमकी भरे संदेश और प्रेषक (sender) की प्रोफ़ाइल का स्क्रीनशॉट लें। URL नोट करें। अभी कुछ भी डिलीट न करें।</li>
+                            <li><strong>प्लेटफ़ॉर्म पर रिपोर्ट करें:</strong> Instagram, Facebook, X/Twitter, और YouTube सभी में गैर-सहमति वाली अंतरंग छवियों के लिए रिपोर्टिंग श्रेणियां हैं — जिनमें डीपफेक और मॉर्फ की गई छवियां शामिल हैं। सबसे तेज़ी से हटाने के लिए सीधे प्लेटफ़ॉर्म पर रिपोर्ट करें। प्रत्येक प्लेटफ़ॉर्म के लिए सीधे रिपोर्टिंग लिंक आसानी से खोजने के लिए <a href="http://ssen-krad.github.io/takedown-resource-kit" target="_blank" rel="noopener">Takedown Resource Kit</a> का उपयोग करें।</li>
+                            <li><strong>cybercrime.gov.in पर फाइल करें:</strong> राष्ट्रीय साइबर अपराध रिपोर्टिंग पोर्टल (National Cyber Crime Reporting Portal) पर जाएं और यौन सामग्री के लिए "Report Anonymous" (गुमनाम रिपोर्ट) के तहत, या धमकियों और ब्लैकमेल के लिए "Report Other Cybercrime" के तहत फाइल करें।</li>
+                            <li><strong>एक भरोसेमंद व्यक्ति को बताएं</strong> — आपको अलग-थलग (isolate) करना हमलावर का लक्ष्य है। इसे तोड़ना आपके प्रतिरोध का पहला कार्य है।</li>
+                            <li><strong>iCall (9152987821) से संपर्क करें</strong> गोपनीय मनोवैज्ञानिक सहायता के लिए।</li>
+                        </ol>
+                        <div class="tip-box">✅ आपको अकेले इसका सामना करने की आवश्यकता नहीं है और पुलिस रिपोर्ट दर्ज करने से पहले आपको किसी वकील की आवश्यकता नहीं है। कोई भी पुलिस स्टेशन साइबर क्राइम के लिए FIR दर्ज कर सकता है — वे फिर इसे साइबर सेल को भेज देंगे।</div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="deepfake-legal">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">⚖️</span>
+                        भारत में आपके कानूनी अधिकार — डीपफेक और मॉर्फिंग
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>भारतीय कानून कई प्रावधानों के तहत डीपफेक और मॉर्फ की गई छवियों को कवर करता है:</p>
+                        <ul>
+                            <li><strong>IT Act धारा 66E (गोपनीयता का उल्लंघन):</strong> सहमति के बिना निजी छवियों — जिसमें AI-जनित छवियां भी शामिल हैं — को कैप्चर करना, प्रकाशित करना या प्रसारित करना। 3 साल तक की जेल और ₹2 लाख का जुर्माना।</li>
+                            <li><strong>IT Act धारा 67A (यौन रूप से स्पष्ट सामग्री प्रकाशित करना):</strong> सहमति के बिना किसी वास्तविक व्यक्ति से जुड़ी अश्लील सामग्री (AI-जनित छवियों सहित) बनाना या साझा करना। पहली बार अपराध करने पर 5 साल तक की जेल और ₹10 लाख का जुर्माना।</li>
+                            <li><strong>IPC धारा 499/500 (मानहानि):</strong> यदि नकली सामग्री आपकी प्रतिष्ठा को नुकसान पहुंचाती है, तो आप आपराधिक शिकायत के अलावा सिविल मानहानि (defamation) का मुकदमा दायर कर सकते हैं।</li>
+                            <li><strong>IPC धारा 507 (गुमनाम संचार द्वारा आपराधिक धमकी):</strong> यदि धमकियां गुमनाम रूप से दी गई थीं, तो यह अपराधी के खिलाफ अतिरिक्त आरोप (charges) जोड़ता है।</li>
+                        </ul>
+                        <div class="tip-box">✅ 2023 में, भारत सरकार ने IT नियम 2021 के तहत प्लेटफॉर्म्स को शिकायत के 24 घंटे के भीतर डीपफेक कॉन्टेंट हटाने का स्पष्ट निर्देश दिया था। जो प्लेटफॉर्म्स इसका पालन नहीं करते हैं, वे अपनी "सेफ हार्बर" सुरक्षा खो देते हैं और उन्हें जवाबदेह ठहराया जा सकता है।</div>
+                        <div class="warning-box">⚠️ <strong>अस्वीकरण:</strong> यह जागरूकता के लिए एक सरलीकृत सारांश है। किसी वकील से परामर्श लें या साइबर अपराध के मामलों में मुफ्त कानूनी सहायता प्रदान करने वाले संगठनों के लिए <a href="your-rights.html">हमारा 'आपके अधिकार' (Your Rights) पेज देखें</a>।</div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="deepfake-emotional">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">💜</span>
+                        भावनात्मक समर्थन — "कोई मुझ पर विश्वास नहीं करेगा"
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>डीपफेक हमलावर के पास सबसे शक्तिशाली हथियार यह डर है कि लोग उस नकली (fake) तस्वीर पर विश्वास कर लेंगे। आइए सीधे इसका समाधान करें।</p>
+                        <h4>लोग डीपफेक पर कैसी प्रतिक्रिया देते हैं, इसकी सच्चाई:</h4>
+                        <ul>
+                            <li><strong>जो लोग आपको जानते हैं वे लगभग हमेशा आप पर विश्वास करेंगे</strong> जब आप कहते हैं कि यह नकली है — क्योंकि वे आपके चरित्र (character) और संदर्भ को जानते हैं</li>
+                            <li><strong>जो अजनबी कॉन्टेंट देखते हैं</strong> वे अक्सर आपकी अपेक्षा से अधिक अश्लील सामग्री के प्रति संशयवादी (sceptical) होते हैं — विशेष रूप से यह देखते हुए कि नकली सामग्री कितनी आम है</li>
+                            <li><strong>कानून प्रवर्तन (Law enforcement) और अदालतों</strong> को AI-जनित सामग्री पर तेज़ी से प्रशिक्षित किया जा रहा है और वे फोरेंसिक विश्लेषण के माध्यम से प्रामाणिकता (authenticity) को सत्यापित कर सकते हैं</li>
+                        </ul>
+                        <h4>व्यावहारिक भावनात्मक कदम:</h4>
+                        <ul>
+                            <li><strong>बाध्य होकर खोज न करें (Don't search compulsively)</strong> — हर बार जब आप नकली सामग्री खोजते हैं, तो मनोवैज्ञानिक नुकसान बढ़ता है</li>
+                            <li><strong>सबसे पहले एक भरोसेमंद व्यक्ति को बताएं</strong> — उनकी प्रतिक्रिया आमतौर पर आपको इस वास्तविकता में स्थापित करने में मदद करेगी कि जो लोग आपको जानते हैं वे आपका समर्थन करेंगे</li>
+                            <li><strong>जो हुआ उसे लिखें</strong> एक निजी जर्नल या नोट में — यह आपके विचारों को व्यवस्थित करने में मदद करता है और एक कालानुक्रमिक (chronological) रिकॉर्ड बनाता है</li>
+                            <li><strong>इस पर आप कितना समय बिताते हैं उसे सीमित करें</strong> — तय करें कि "यह मेरा सबूत इकट्ठा करने/रिपोर्ट करने का समय है" और फिर अपने मानसिक स्वास्थ्य के लिए उससे दूर हो जाएं</li>
+                        </ul>
+                        <div class="tip-box">📞 <strong>iCall (TISS):</strong> 9152987821 — मुफ़्त, गोपनीय परामर्श। सोम-शनि सुबह 8 बजे से रात 10 बजे तक। उनके पास विशेष रूप से तकनीक-सुविधा वाले यौन शोषण (technology-facilitated sexual abuse) में प्रशिक्षित परामर्शदाता (counsellors) हैं।</div>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>🔒 आपकी गोपनीयता हमारी प्राथमिकता है:</strong> हम कोई कुकीज़ या ट्रैकर उपयोग नहीं करते हैं।</p>
+            <p style="font-size: 13px; margin-top: 14px; line-height: 1.6;"><strong>अस्वीकरण (Disclaimer):</strong> यह वेबसाइट केवल एक सूचना संसाधन है और सामान्य डिजिटल सुरक्षा जानकारी प्रदान करती है। इसकी सामग्री कानूनी सलाह नहीं है। यदि आप तत्काल खतरे में हैं, तो कृपया स्थानीय पुलिस (100) या महिला हेल्पलाइन (181) से संपर्क करें।</p>
+            <p style="margin-top: 14px;">© 2026 SafeStep — Digital Safety Kit for Women. <a href="index.html">← होम पर वापस जाएं</a></p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>

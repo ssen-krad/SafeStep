@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="अकाउंट सुरक्षा (Account Security) — मज़बूत पासवर्ड, टू-फैक्टर ऑथेंटिकेशन (2FA), फ़िशिंग को पहचानना और अपने रिकवरी ईमेल की सुरक्षा करना। भारत में महिलाओं के लिए सरल भाषा में गाइड।">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <title>अकाउंट सुरक्षा (Account Security) — SafeStep</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <button id="quick-exit" onclick="quickExit()">तुरंत बाहर निकलें →</button>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo"><span class="logo-icon">🛡️</span> Safe<span>Step</span></a>
+                        <nav>
+                <ul>
+                    <li><a href="index.html">सभी गाइड</a></li>
+                    <li><a href="emergency.html" style="color: #C0392B; font-weight: 700;">🆘 आपातकालीन सहायता</a></li>
+                    <li><a href="risk-check.html">रिस्क चेक ✨</a></li>
+                    <li><a href="tracker.html">मेरी चेकलिस्ट ✅</a></li>
+                </ul>
+            </nav>
+            <div class="lang-toggle">
+                <a href="../account-security.html">EN</a> | <a href="account-security.html" class="active">हिं</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+
+                <h2>अकाउंट सुरक्षा (Account Security)</h2>
+                <p>आपका ईमेल, Instagram और बैंक अकाउंट उतने ही सुरक्षित हैं जितना कि आपका पासवर्ड। यहाँ बताया गया है कि उन्हें हैक करना (break into) और अधिक कठिन कैसे बनाया जाए।</p>
+            </div>
+        </section>
+
+        <section class="accordion-section">
+            <div class="container">
+
+                <details class="accordion-item" id="passwords">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🔑</span>
+                        मज़बूत (Strong) पासवर्ड कैसे बनाएं
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>एक मज़बूत पासवर्ड आपके बचाव की पहली पंक्ति (first line of defence) है। अधिकांश अकाउंट इसलिए हैक किए जाते हैं क्योंकि पासवर्ड का अनुमान लगाना (guess) आसान था।</p>
+                        <h4>ऐसे पासवर्ड से बचें (जिनका अनुमान लगाना बहुत आसान है):</h4>
+                        <ul>
+                            <li>आपका नाम, पति का नाम, बच्चों के नाम, या पालतू जानवर का नाम</li>
+                            <li>आपका जन्मदिन, सालगिरह (anniversary), या फोन नंबर</li>
+                            <li>सरल शब्द: <code>password</code>, <code>123456</code>, <code>india</code></li>
+                            <li>वही पासवर्ड जो आप किसी अन्य साइट पर इस्तेमाल करते हैं</li>
+                        </ul>
+                        <h4>पासवर्ड को क्या मज़बूत बनाता है?</h4>
+                        <ul>
+                            <li>कम से कम <strong>12 अक्षरों (characters)</strong> लंबा</li>
+                            <li>बड़े अक्षरों (UPPERCASE), छोटे अक्षरों (lowercase), संख्याओं और प्रतीकों (symbols) (!@#) का मिश्रण</li>
+                            <li>कुछ भी बेतरतीब (random) जिसका आपके जीवन से कोई संबंध न हो</li>
+                        </ul>
+                        <div class="tip-box">
+                            <strong>✅ आसान ट्रिक:</strong> 3 यादृच्छिक (random) शब्द लें जो आपको पसंद हों और उन्हें संख्याओं और प्रतीकों के साथ जोड़ें। उदाहरण के लिए: <strong>Mango!Rain7Bridge</strong> — यह लंबा, यादृच्छिक (random) और याद रखने में आश्चर्यजनक रूप से आसान है।
+                        </div>
+                        <div class="tip-box">
+                            <strong>✅ एक पासवर्ड मैनेजर (password manager) का उपयोग करें</strong> जैसे <a href="https://bitwarden.com" target="_blank" rel="noopener noreferrer">Bitwarden</a> (निःशुल्क) अपने सभी पासवर्ड याद रखने के लिए। आपको केवल एक मास्टर पासवर्ड याद रखने की आवश्यकता है।
+                        </div>
+                        <div class="warning-box">
+                            <strong>⚠️ अपना पासवर्ड कभी साझा न करें</strong> — अपने साथी (partner), माता-पिता या सबसे अच्छे दोस्त के साथ भी नहीं। कोई भी वैध सेवा (legitimate service) कभी भी कॉल या संदेश पर आपका पासवर्ड नहीं मांगेगी।
+                        </div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="2fa">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">📱</span>
+                        टू-फैक्टर ऑथेंटिकेशन (2FA) क्या है? इसे कैसे चालू करें।
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>टू-फैक्टर ऑथेंटिकेशन (2FA) आपके दरवाज़े पर दूसरा ताला लगाने जैसा है। भले ही कोई आपका पासवर्ड जानता हो, वे फिर भी एक दूसरे कोड के बिना प्रवेश नहीं कर सकते जो केवल आपको प्राप्त होता है।</p>
+                        <p>जब 2FA चालू होता है, तो हर बार जब आप लॉग इन करते हैं, तो आपको अपने फोन पर (SMS या ऐप द्वारा) भेजा गया वन-टाइम कोड (one-time code) मिलेगा। आप वह कोड अपने पासवर्ड के साथ दर्ज करते हैं।</p>
+                        <h4>सामान्य ऐप्स के लिए 2FA कैसे चालू करें:</h4>
+                        <ul>
+                            <li><strong>Google / Gmail:</strong> <em>myaccount.google.com → Security → 2-Step Verification → Turn On</em></li>
+                            <li><strong>Instagram:</strong> <em>Profile → Menu (☰) → Settings → Security → Two-Factor Authentication → Turn On</em></li>
+                            <li><strong>WhatsApp:</strong> <em>Settings → Account → Two-step verification → Enable</em></li>
+                            <li><strong>Facebook:</strong> <em>Settings → Security and Login → Two-Factor Authentication → Edit</em></li>
+                        </ul>
+                        <div class="tip-box">
+                            <strong>✅ सर्वोत्तम विकल्प:</strong> SMS कोड के बजाय <strong>Google Authenticator</strong> या <strong>Authy</strong> जैसे ऑथेंटिकेटर ऐप (authenticator app) का उपयोग करें। SMS कोड को बीच में रोका (intercept) जा सकता है; ऐप कोड को नहीं।
+                        </div>
+                        <div class="warning-box">
+                            <strong>⚠️ अपने बैकअप कोड (backup codes) सहेजें</strong> जब आप 2FA सेट करते हैं। यदि आप अपना फोन खो देते हैं, तो ये कोड आपके अकाउंट तक पहुंच प्राप्त करने का एकमात्र तरीका हैं। उन्हें लिख लें और कहीं ऑफ़लाइन सुरक्षित रखें।
+                        </div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="phishing">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🎣</span>
+                        फ़िशिंग (Phishing) संदेश या नकली लिंक को पहचानना
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p><strong>फ़िशिंग (Phishing)</strong> तब होती है जब कोई आपको अपना पासवर्ड या OTP देने के लिए धोखा देने के उद्देश्य से एक असली कंपनी (आपका बैंक, Instagram, सरकार) होने का दिखावा करते हुए एक नकली संदेश भेजता है।</p>
+                        <h4>संकेत कि संदेश नकली (fake) है:</h4>
+                        <ul>
+                            <li>यह <strong>अचानक तात्कालिकता (sudden urgency)</strong> पैदा करता है — "आपका अकाउंट 24 घंटे में डिलीट हो जाएगा!"</li>
+                            <li>यह आपको तुरंत <strong>एक लिंक पर क्लिक करने और लॉग इन करने</strong> के लिए कहता है</li>
+                            <li>लिंक लगभग सही दिखता है लेकिन थोड़ा गलत है — उदा., <code>instagram.com</code> के बजाय <code>instagram-support.com</code></li>
+                            <li>यह आपका <strong>OTP, पासवर्ड, या बैंक पिन</strong> मांगता है — कोई भी वैध कंपनी कभी ऐसा नहीं करती है</li>
+                            <li>यह आधिकारिक होने का दिखावा करने वाले रैंडम मोबाइल नंबर या Gmail पते से आता है</li>
+                        </ul>
+                        <div class="red-flag-box">
+                            <strong>🚨 कभी भी किसी के साथ OTP साझा न करें</strong> — यहां तक कि आपके बैंक, Instagram सपोर्ट, या सरकारी कार्यालय से होने का दावा करने वाले किसी व्यक्ति के साथ भी नहीं। OTP साझा करना उन्हें आपके अकाउंट की चाबी सौंपना है।
+                        </div>
+                        <div class="tip-box">
+                            <strong>✅ यदि अनिश्चित हैं:</strong> लिंक पर क्लिक न करें। आधिकारिक (official) ऐप या वेबसाइट को स्वयं टाइप करके खोलें। उनकी सत्यापित (verified) वेबसाइट से कंपनी के आधिकारिक हेल्पलाइन पर कॉल करें।
+                        </div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="recovery">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">📧</span>
+                        अपने रिकवरी (Recovery) ईमेल और फोन नंबर को सुरक्षित करना
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>यदि आप अपना पासवर्ड भूल जाते हैं तो आपका रिकवरी ईमेल और रिकवरी फोन नंबर आपके अकाउंट में वापस आने का तरीका है। यदि कोई और इन्हें नियंत्रित करता है, तो वे आपको हर चीज़ से बाहर (lock out) कर सकते हैं।</p>
+                        <h4>अभी क्या जाँचना है:</h4>
+                        <ol class="step-list">
+                            <li>अपना <strong>Google Account</strong> खोलें → <em>myaccount.google.com → Security → Ways we can verify it's you</em>। सुनिश्चित करें कि रिकवरी फोन और ईमेल आपके हैं — किसी पूर्व-साथी (ex-partner) या परिवार के सदस्य के नहीं जो आपके फोन को नियंत्रित करता है।</li>
+                            <li><em>Settings → Personal Information</em> के तहत अपना <strong>Instagram और Facebook</strong> रिकवरी ईमेल और फोन जांचें।</li>
+                            <li>सुनिश्चित करें कि आपके <strong>रिकवरी ईमेल अकाउंट में ही</strong> एक मज़बूत पासवर्ड है और 2FA चालू है — अन्यथा यह सबसे कमज़ोर कड़ी (weakest link) बन जाता है।</li>
+                            <li>यदि आप परिवार के किसी सदस्य के साथ फोन नंबर या ईमेल साझा करते हैं, तो <strong>अपना खुद का निजी ईमेल बनाएं</strong> (उदा., एक नया Gmail) जिसे केवल आप नियंत्रित करते हैं।</li>
+                        </ol>
+                        <div class="warning-box">
+                            <strong>⚠️ महत्वपूर्ण:</strong> यदि कोई नियंत्रित करने वाला साथी आपका रिकवरी ईमेल या फ़ोन जानता है, तो वे आपके पासवर्ड रीसेट कर सकते हैं और आपके अकाउंट पर अधिकार (take over) कर सकते हैं — आपका वर्तमान पासवर्ड जाने बिना भी।
+                        </div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="passphrases">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">💬</span>
+                        पासफ़्रेज़ (Passphrases) — पासवर्ड से ज़्यादा मज़बूत और आसान
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>एक <strong>पासफ़्रेज़ (passphrase)</strong> एक साथ जुड़े कई रैंडम शब्दों से बना पासवर्ड है। यह एक सामान्य पासवर्ड से लंबा होता है, लेकिन याद रखने में बहुत आसान होता है — और क्रैक (crack) करना बहुत कठिन होता है।</p>
+                        <h4>पासफ़्रेज़ बेहतर क्यों हैं:</h4>
+                        <ul>
+                            <li><strong>"mango train purple river"</strong> जैसा 4-शब्दों का पासफ़्रेज़ <code>P@ssw0rd!</code> जैसे जटिल 8-अक्षर वाले पासवर्ड से अधिक मज़बूत है</li>
+                            <li>उन्हें फोन कीबोर्ड पर टाइप करना आसान है</li>
+                            <li>उन्हें लिखे बिना याद रखना आसान है</li>
+                            <li>पासवर्ड का अनुमान लगाने वाले कंप्यूटर प्रोग्रामों (Computer programs) को लंबे, शब्द-आधारित वाक्यांशों (word-based phrases) को क्रैक करना बहुत मुश्किल लगता है</li>
+                        </ul>
+                        <h4>एक मज़बूत पासफ़्रेज़ कैसे बनाएँ:</h4>
+                        <ol class="step-list">
+                            <li><strong>4 यादृच्छिक (random), असंबंधित शब्द</strong> चुनें — "monsoon elephant laptop jasmine" अच्छी तरह काम करता है। उद्धरणों (quotes), गीतों के बोल, या व्यक्तिगत रूप से सार्थक (meaningful) किसी भी चीज़ का उपयोग न करें।</li>
+                            <li>वैकल्पिक रूप से शब्दों के बीच एक संख्या और प्रतीक जोड़ें: "monsoon7elephant!laptop"</li>
+                            <li>प्रत्येक महत्वपूर्ण अकाउंट के लिए एक अद्वितीय (unique) पासफ़्रेज़ का उपयोग करें</li>
+                        </ol>
+                        <div class="tip-box">✅ <strong>कई पासफ़्रेज़ याद नहीं रख सकते?</strong> <a href="https://bitwarden.com" target="_blank" rel="noopener noreferrer">Bitwarden</a> (निःशुल्क) जैसे पासवर्ड मैनेजर (password manager) के लिए अपने मास्टर पासवर्ड के रूप में एक बहुत मज़बूत पासफ़्रेज़ का उपयोग करें। यह आपके लिए अन्य सभी पासवर्ड याद रखेगा।</div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="quick-upgrade" open>
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">⚡</span>
+                        5-मिनट सुरक्षा अपग्रेड — अभी के लिए आवश्यक चीज़ें
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>यदि आपके पास केवल 5 मिनट हैं, तो ये चार काम करें। वे सबसे बड़ा अंतर लाते हैं।</p>
+                        <ol class="step-list">
+                            <li><strong>अपने Gmail पर 2FA सक्षम करें</strong> — <a href="https://myaccount.google.com/security" target="_blank" rel="noopener noreferrer">myaccount.google.com/security</a> → 2-Step Verification → Turn On पर जाएँ। यह आपके ईमेल की सुरक्षा करता है, जो बाकी हर चीज़ की कुंजी (key) है।</li>
+                            <li><strong>Instagram पर 2FA सक्षम करें</strong> — Profile → ☰ → Settings → Security → Two-Factor Authentication → Turn On।</li>
+                            <li><strong>WhatsApp टू-स्टेप वेरिफिकेशन (two-step verification) सक्षम करें</strong> — Settings → Account → Two-step verification → Enable → एक 6-अंकीय (6-digit) पिन सेट करें।</li>
+                            <li><strong>अपनी Google रिकवरी जानकारी जांचें</strong> — <a href="https://myaccount.google.com/security" target="_blank" rel="noopener noreferrer">myaccount.google.com</a> → Security → "Ways we can verify it's you" → सुनिश्चित करें कि रिकवरी फोन और ईमेल वे ही हैं जिन्हें केवल आप नियंत्रित करते हैं।</li>
+                        </ol>
+                        <div class="tip-box">✅ <strong>हो गया?</strong> यह ट्रैक करने के लिए कि आपने और क्या पूरा किया है, हमारी <a href="tracker.html">सुरक्षा चेकलिस्ट (Safety Checklist)</a> का उपयोग करें।</div>
+                        <div class="warning-box">⚠️ <strong>लॉगिन सत्र (login sessions) जांचें:</strong> अपनी Google Security सेटिंग्स में रहते हुए, "Your devices" (आपके उपकरण) और "Recent security activity" (हालिया सुरक्षा गतिविधि) भी जांचें। किसी भी ऐसे सत्र या उपकरण को हटा दें जिसे आप नहीं पहचानते हैं।</div>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>🔒 आपकी गोपनीयता हमारी प्राथमिकता है:</strong> हम कोई कुकीज़ या ट्रैकर उपयोग नहीं करते हैं।</p>
+            <p style="font-size: 13px; margin-top: 14px; line-height: 1.6;"><strong>अस्वीकरण (Disclaimer):</strong> यह वेबसाइट केवल एक सूचना संसाधन है और सामान्य डिजिटल सुरक्षा जानकारी प्रदान करती है। इसकी सामग्री कानूनी सलाह नहीं है। यदि आप तत्काल खतरे में हैं, तो कृपया स्थानीय पुलिस (100) या महिला हेल्पलाइन (181) से संपर्क करें।</p>
+            <p style="margin-top: 14px;">© 2026 SafeStep — Digital Safety Kit for Women. <a href="index.html">← होम पर वापस जाएं</a></p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>

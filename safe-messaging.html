@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Safe Messaging — What is end-to-end encryption, Signal vs WhatsApp vs SMS comparison, disappearing messages, and what happens when someone screenshots your chat.">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>Safe Messaging — SafeStep</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <button id="quick-exit" onclick="quickExit()">Quick Exit →</button>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo"><span class="logo-icon">🛡️</span> Safe<span>Step</span></a>
+                        <nav>
+                <ul>
+                    <li><a href="index.html">All Guides</a></li>
+                    <li><a href="emergency.html" style="color: #C0392B; font-weight: 700;">🆘 Emergency Help</a></li>
+                    <li><a href="risk-check.html">Risk Check ✨</a></li>
+                    <li><a href="tracker.html">My Checklist ✅</a></li>
+                </ul>
+            </nav>
+            <div class="lang-toggle">
+                <a href="safe-messaging.html">EN</a> | <a href="hi/safe-messaging.html">हिं</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+
+                <h2>Safe Messaging</h2>
+                <p>Not all messaging apps are equally private. Here's what "encryption" actually means and which apps protect you best.</p>
+            </div>
+        </section>
+
+        <section class="accordion-section">
+            <div class="container">
+
+                <details class="accordion-item" id="e2e">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🔐</span>
+                        What is end-to-end encryption? (Plain-language explainer)
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>Imagine you write a letter, lock it in a box, and only the person you're sending it to has the key to open it. Even the postal service (the app company) cannot read what's inside. That is <strong>end-to-end encryption (E2EE)</strong>.</p>
+                        <p>In a messaging app with E2EE:</p>
+                        <ul>
+                            <li>Your message is scrambled ("encrypted") the moment you send it</li>
+                            <li>It travels encrypted across the internet — no one in the middle can read it</li>
+                            <li>It is only unscrambled ("decrypted") on the recipient's device</li>
+                            <li>Even the app company (WhatsApp, Signal) cannot read your messages — they don't have the key</li>
+                        </ul>
+                        <div class="tip-box">
+                            <strong>✅ In practice:</strong> End-to-end encryption protects your messages from hackers, government surveillance, and the app company itself. But it does <strong>not</strong> protect you if the other person shows your messages to someone else, or if someone sees your unlocked screen.
+                        </div>
+                        <div class="warning-box">
+                            <strong>⚠️ Regular SMS (text messages) are NOT encrypted.</strong> Your phone carrier, the government, and anyone with the right tools can read your regular SMS messages.
+                        </div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="comparison">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">📊</span>
+                        Signal vs WhatsApp vs regular SMS — which is safest?
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>Here's a comparison of the three most common ways to message in India:</p>
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Feature</th>
+                                    <th>Signal</th>
+                                    <th>WhatsApp</th>
+                                    <th>Regular SMS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>End-to-end encrypted?</td>
+                                    <td class="check">✅ Yes (always)</td>
+                                    <td class="check">✅ Yes (by default)</td>
+                                    <td class="cross">❌ No</td>
+                                </tr>
+                                <tr>
+                                    <td>Company reads messages?</td>
+                                    <td class="check">✅ Cannot (open-source)</td>
+                                    <td class="partial">⚠️ Says it cannot, but owned by Meta/Facebook</td>
+                                    <td class="cross">❌ Carrier can read</td>
+                                </tr>
+                                <tr>
+                                    <td>Metadata collected?</td>
+                                    <td class="check">✅ Minimal (only phone number)</td>
+                                    <td class="cross">❌ Yes — who you talk to, when, how often</td>
+                                    <td class="cross">❌ Yes — full logs</td>
+                                </tr>
+                                <tr>
+                                    <td>Disappearing messages?</td>
+                                    <td class="check">✅ Yes</td>
+                                    <td class="check">✅ Yes</td>
+                                    <td class="cross">❌ No</td>
+                                </tr>
+                                <tr>
+                                    <td>Open-source (auditable)?</td>
+                                    <td class="check">✅ Yes</td>
+                                    <td class="cross">❌ No</td>
+                                    <td class="cross">❌ No</td>
+                                </tr>
+                                <tr>
+                                    <td>Screenshot detection?</td>
+                                    <td class="check">✅ Optional notification</td>
+                                    <td class="cross">❌ None for regular chats</td>
+                                    <td class="cross">❌ No</td>
+                                </tr>
+                                <tr>
+                                    <td>Works without internet?</td>
+                                    <td class="cross">❌ No</td>
+                                    <td class="cross">❌ No</td>
+                                    <td class="check">✅ Yes</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="tip-box">
+                            <strong>✅ Recommendation:</strong> Use <strong>Signal</strong> for any sensitive conversations (health, legal, financial). Use WhatsApp for everyday use — it is significantly more private than SMS. Avoid SMS for anything you wouldn't want your phone carrier to see.
+                        </div>
+                        <p><a href="https://signal.org/download/" target="_blank" rel="noopener noreferrer">Download Signal for free →</a></p>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="disappearing">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">⏳</span>
+                        Disappearing messages — when and how to use them
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>Disappearing messages are texts that automatically delete themselves after a set time period (e.g., 24 hours, 7 days). This reduces the risk of old messages being read if someone accesses your phone later.</p>
+                        <h4>How to turn on disappearing messages:</h4>
+                        <ul>
+                            <li><strong>WhatsApp:</strong> Open a chat → Tap the contact's name at the top → Disappearing Messages → Choose duration (24h / 7d / 90d)</li>
+                            <li><strong>Signal:</strong> Open a chat → Tap the contact's name → Disappearing Messages → Set timer</li>
+                        </ul>
+                        <div class="warning-box">
+                            <strong>⚠️ Important limitations:</strong> Disappearing messages only delete from your device and the recipient's device. They do <em>not</em> prevent the other person from taking a screenshot or photo of the message before it disappears. Signal will notify you if someone takes a screenshot, but WhatsApp will not.
+                        </div>
+                        <div class="tip-box">
+                            <strong>✅ When to use:</strong> Turn on disappearing messages for sensitive conversations you wouldn't want seen later — health discussions, legal matters, private feelings. For general family chats, you may not need it.
+                        </div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="screenshots">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">📸</span>
+                        What if someone screenshots your chat?
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>Once you send a message, you cannot fully control what the recipient does with it. Sharing someone's private messages without consent is a violation — and in some cases, illegal under Indian law.</p>
+                        <h4>Your rights:</h4>
+                        <ul>
+                            <li>If someone shares your private messages publicly to embarrass or harass you, this can be reported as cyberbullying or harassment under <strong>IPC Section 509</strong> (words or gestures intended to insult a woman's modesty) and the IT Act.</li>
+                            <li>If intimate photos or messages are shared without consent, <strong>IT Act Section 66E</strong> and <strong>Section 67A</strong> apply — these carry serious penalties. See <a href="your-rights.html">Your Rights</a>.</li>
+                        </ul>
+                        <h4>Practical steps:</h4>
+                        <ul>
+                            <li><strong>Before:</strong> Think about what you share digitally. Nothing sent over the internet is 100% private once the other person receives it.</li>
+                            <li><strong>If it happens:</strong> Screenshot the evidence (the post, the group, the forward) with the date visible. Report to the platform immediately. File a complaint at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a>.</li>
+                        </ul>
+                        <div class="tip-box">
+                            <strong>✅ For immediate crisis help</strong> with non-consensual image sharing, visit the <a href="https://github.com/ssen-krad/takedown-resource-kit" target="_blank" rel="noopener noreferrer">Takedown Resource Kit</a> — it has step-by-step guides for removing content from every major platform.
+                        </div>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>🔒 Your Privacy is Our Priority:</strong> We do not use cookies or track our visitors in any way.</p>
+            <p style="font-size: 13px; margin-top: 14px; line-height: 1.6;"><strong>Disclaimer:</strong> This website is an information resource and provides general digital safety information. The content does not constitute legal advice. If you are in immediate danger, please contact local law enforcement (100) or the Women's Helpline (181).</p>
+            <p style="margin-top: 14px;">© 2026 SafeStep — Digital Safety Kit for Women. <a href="index.html">← Back to Home</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Account Security — Strong passwords, two-factor authentication, spotting phishing, and protecting your recovery email. Plain-language guide for women in India.">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>Account Security — SafeStep</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <button id="quick-exit" onclick="quickExit()">Quick Exit →</button>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo"><span class="logo-icon">🛡️</span> Safe<span>Step</span></a>
+                        <nav>
+                <ul>
+                    <li><a href="index.html">All Guides</a></li>
+                    <li><a href="emergency.html" style="color: #C0392B; font-weight: 700;">🆘 Emergency Help</a></li>
+                    <li><a href="risk-check.html">Risk Check ✨</a></li>
+                    <li><a href="tracker.html">My Checklist ✅</a></li>
+                </ul>
+            </nav>
+            <div class="lang-toggle">
+                <a href="account-security.html">EN</a> | <a href="hi/account-security.html">हिं</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+
+                <h2>Account Security</h2>
+                <p>Your email, Instagram, and bank account are only as safe as your password. Here's how to make them much harder to break into.</p>
+            </div>
+        </section>
+
+        <section class="accordion-section">
+            <div class="container">
+
+                <details class="accordion-item" id="passwords">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🔑</span>
+                        How to create a strong password
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>A strong password is your first line of defence. Most accounts are broken into because the password was easy to guess.</p>
+                        <h4>Passwords to avoid (very easy to guess):</h4>
+                        <ul>
+                            <li>Your name, husband's name, children's names, or pet's name</li>
+                            <li>Your birthday, anniversary, or phone number</li>
+                            <li>Simple words: <code>password</code>, <code>123456</code>, <code>india</code></li>
+                            <li>The same password you use on another site</li>
+                        </ul>
+                        <h4>What makes a password strong?</h4>
+                        <ul>
+                            <li>At least <strong>12 characters</strong> long</li>
+                            <li>A mix of UPPERCASE letters, lowercase letters, numbers, and symbols (!@#)</li>
+                            <li>Something random that has no connection to your life</li>
+                        </ul>
+                        <div class="tip-box">
+                            <strong>✅ Easy trick:</strong> Take 3 random words you like and join them with numbers and symbols. For example: <strong>Mango!Rain7Bridge</strong> — this is long, random, and surprisingly easy to remember.
+                        </div>
+                        <div class="tip-box">
+                            <strong>✅ Use a password manager</strong> like <a href="https://bitwarden.com" target="_blank" rel="noopener noreferrer">Bitwarden</a> (free) to remember all your passwords. You only need to remember one master password.
+                        </div>
+                        <div class="warning-box">
+                            <strong>⚠️ Never share your password</strong> — not with your partner, parent, or best friend. No legitimate service will ever ask for your password over call or message.
+                        </div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="2fa">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">📱</span>
+                        What is Two-Factor Authentication (2FA)? How to turn it on.
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>Two-Factor Authentication (2FA) is like having a second lock on your door. Even if someone knows your password, they still can't get in without a second code that only you receive.</p>
+                        <p>When 2FA is on, every time you log in, you'll get a one-time code sent to your phone (by SMS or an app). You enter that code along with your password.</p>
+                        <h4>How to turn on 2FA for common apps:</h4>
+                        <ul>
+                            <li><strong>Google / Gmail:</strong> <em>myaccount.google.com → Security → 2-Step Verification → Turn On</em></li>
+                            <li><strong>Instagram:</strong> <em>Profile → Menu (☰) → Settings → Security → Two-Factor Authentication → Turn On</em></li>
+                            <li><strong>WhatsApp:</strong> <em>Settings → Account → Two-step verification → Enable</em></li>
+                            <li><strong>Facebook:</strong> <em>Settings → Security and Login → Two-Factor Authentication → Edit</em></li>
+                        </ul>
+                        <div class="tip-box">
+                            <strong>✅ Best option:</strong> Use an authenticator app like <strong>Google Authenticator</strong> or <strong>Authy</strong> instead of SMS codes. SMS codes can be intercepted; app codes cannot.
+                        </div>
+                        <div class="warning-box">
+                            <strong>⚠️ Save your backup codes</strong> when you set up 2FA. If you lose your phone, these codes are the only way to recover access to your account. Write them down and keep them somewhere safe offline.
+                        </div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="phishing">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🎣</span>
+                        Recognising a phishing message or fake link
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p><strong>Phishing</strong> is when someone sends you a fake message pretending to be a real company (your bank, Instagram, the government) to trick you into giving your password or OTP.</p>
+                        <h4>Signs that a message is fake:</h4>
+                        <ul>
+                            <li>It creates <strong>sudden urgency</strong> — "Your account will be deleted in 24 hours!"</li>
+                            <li>It asks you to <strong>click a link and log in</strong> immediately</li>
+                            <li>The link looks almost right but is slightly wrong — e.g., <code>instagram-support.com</code> instead of <code>instagram.com</code></li>
+                            <li>It asks for your <strong>OTP, password, or bank PIN</strong> — no legitimate company ever does this</li>
+                            <li>It comes from a random mobile number or a Gmail address pretending to be official</li>
+                        </ul>
+                        <div class="red-flag-box">
+                            <strong>🚨 NEVER share an OTP with anyone</strong> — not even someone claiming to be from your bank, Instagram support, or a government office. Sharing an OTP is handing them the key to your account.
+                        </div>
+                        <div class="tip-box">
+                            <strong>✅ If unsure:</strong> Don't click the link. Open the official app or website by typing it yourself. Call the company's official helpline from their verified website.
+                        </div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="recovery">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">📧</span>
+                        Securing your recovery email and phone number
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>Your recovery email and recovery phone number are how you get back into your account if you forget your password. If someone else controls these, they can lock you out of everything.</p>
+                        <h4>What to check right now:</h4>
+                        <ol class="step-list">
+                            <li>Open your <strong>Google Account</strong> → <em>myaccount.google.com → Security → Ways we can verify it's you</em>. Make sure the recovery phone and email belong to you — not to an ex-partner or family member who controls your phone.</li>
+                            <li>Check your <strong>Instagram and Facebook</strong> recovery email and phone under <em>Settings → Personal Information</em>.</li>
+                            <li>Make sure your <strong>recovery email account itself</strong> has a strong password and 2FA turned on — otherwise it becomes the weakest link.</li>
+                            <li>If you share a phone number or email with a family member, <strong>create your own private email</strong> (e.g., a new Gmail) that only you control.</li>
+                        </ol>
+                        <div class="warning-box">
+                            <strong>⚠️ Important:</strong> If a controlling partner knows your recovery email or phone, they can reset your passwords and take over your accounts — even without knowing your current password.
+                        </div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="passphrases">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">💬</span>
+                        Passphrases — stronger and easier than passwords
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>A <strong>passphrase</strong> is a password made of multiple random words strung together. It's longer than a typical password, but much easier to remember — and much harder to crack.</p>
+                        <h4>Why passphrases are better:</h4>
+                        <ul>
+                            <li>A 4-word passphrase like <strong>"mango train purple river"</strong> is stronger than a complicated 8-character password like <code>P@ssw0rd!</code></li>
+                            <li>They're easier to type on a phone keyboard</li>
+                            <li>They're easier to remember without writing down</li>
+                            <li>Computer programs that guess passwords find long, word-based phrases very hard to crack</li>
+                        </ul>
+                        <h4>How to create a strong passphrase:</h4>
+                        <ol class="step-list">
+                            <li>Choose <strong>4 random, unrelated words</strong> — "monsoon elephant laptop jasmine" works well. Don't use quotes, song lyrics, or anything personally meaningful.</li>
+                            <li>Optionally add a number and symbol between words: "monsoon7elephant!laptop"</li>
+                            <li>Use a unique passphrase for each important account</li>
+                        </ol>
+                        <div class="tip-box">✅ <strong>Can't remember many passphrases?</strong> Use one very strong passphrase as your master password for a password manager like <a href="https://bitwarden.com" target="_blank" rel="noopener noreferrer">Bitwarden</a> (free). It will remember all other passwords for you.</div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="quick-upgrade" open>
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">⚡</span>
+                        5-minute security upgrade — the essentials right now
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>If you only have 5 minutes, do these four things. They make the biggest difference.</p>
+                        <ol class="step-list">
+                            <li><strong>Enable 2FA on your Gmail</strong> — Go to <a href="https://myaccount.google.com/security" target="_blank" rel="noopener noreferrer">myaccount.google.com/security</a> → 2-Step Verification → Turn On. This protects your email, which is the key to everything else.</li>
+                            <li><strong>Enable 2FA on Instagram</strong> — Profile → ☰ → Settings → Security → Two-Factor Authentication → Turn On.</li>
+                            <li><strong>Enable WhatsApp two-step verification</strong> — Settings → Account → Two-step verification → Enable → set a 6-digit PIN.</li>
+                            <li><strong>Check your Google recovery info</strong> — <a href="https://myaccount.google.com/security" target="_blank" rel="noopener noreferrer">myaccount.google.com</a> → Security → "Ways we can verify it's you" → make sure the recovery phone and email are ones only you control.</li>
+                        </ol>
+                        <div class="tip-box">✅ <strong>Done?</strong> Use our <a href="tracker.html">Safety Checklist</a> to track what else you've completed.</div>
+                        <div class="warning-box">⚠️ <strong>Check login sessions:</strong> While in your Google Security settings, also check "Your devices" and "Recent security activity". Remove any session or device you don't recognise.</div>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>🔒 Your Privacy is Our Priority:</strong> We do not use cookies or track our visitors in any way.</p>
+            <p style="font-size: 13px; margin-top: 14px; line-height: 1.6;"><strong>Disclaimer:</strong> This website is an information resource and provides general digital safety information. The content does not constitute legal advice. If you are in immediate danger, please contact local law enforcement (100) or the Women's Helpline (181).</p>
+            <p style="margin-top: 14px;">© 2026 SafeStep — Digital Safety Kit for Women. <a href="index.html">← Back to Home</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

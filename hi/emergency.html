@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="आपातकालीन सहायता — कोई मुझे धमकी दे रहा है, ब्लैकमेल कर रहा है या पीछा कर रहा है। तुरंत क्या करें — तेज़, शांत और चरण-दर-चरण कदम।">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <title>आपातकालीन सहायता — SafeStep</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Emergency page overrides */
+        body {
+            background: #0f1117;
+            color: #f0f0f0;
+        }
+
+        #em-header {
+            background: #0f1117;
+            border-bottom: 2px solid #C0392B;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        #em-logo {
+            font-family: 'Noto Sans', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #em-logo span {
+            color: #E57373;
+        }
+
+        #em-back {
+            font-size: 13px;
+            color: #aaa;
+            text-decoration: none;
+            padding: 6px 12px;
+            border: 1px solid #444;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        #em-back:hover {
+            color: #fff;
+            border-color: #888;
+        }
+
+        /* Quick exit — always visible */
+        #quick-exit {
+            background: #C0392B;
+            font-size: 13px;
+            padding: 8px 14px;
+        }
+
+        /* Crisis banner */
+        .crisis-banner {
+            background: linear-gradient(135deg, #7B1010 0%, #C0392B 100%);
+            padding: 48px 20px 36px;
+            text-align: center;
+        }
+
+        .crisis-banner h1 {
+            font-size: 28px;
+            color: #fff;
+            font-weight: 700;
+            line-height: 1.35;
+            max-width: 680px;
+            margin: 0 auto 14px;
+        }
+
+        .crisis-banner p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 16px;
+            max-width: 560px;
+            margin: 0 auto 28px;
+        }
+
+        .crisis-hotlines {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .hotline-pill {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50px;
+            padding: 10px 22px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 16px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .hotline-pill:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        /* Calm note */
+        .calm-note {
+            background: #1a1f2e;
+            border-left: 4px solid #F6C90E;
+            padding: 18px 24px;
+            margin: 0;
+            font-size: 15px;
+            color: #E8D88A;
+            text-align: center;
+        }
+
+        /* Step sections */
+        .em-steps {
+            padding: 40px 20px 60px;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .em-step {
+            background: #1a1f2e;
+            border: 1.5px solid #2a3050;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+
+        .em-step:hover {
+            border-color: #4a6fa5;
+        }
+
+        .em-step-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 24px;
+        }
+
+        .em-step-num {
+            background: #C0392B;
+            color: #fff;
+            font-weight: 700;
+            font-size: 14px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .em-step-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #F0F0F0;
+            flex: 1;
+        }
+
+        .em-step-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .em-step-body {
+            padding: 0 24px 24px 72px;
+            font-size: 15px;
+            color: #C8C8D0;
+            line-height: 1.7;
+        }
+
+        .em-step-body ul {
+            padding-left: 18px;
+            margin: 12px 0;
+        }
+
+        .em-step-body li {
+            margin-bottom: 10px;
+            color: #C8C8D0;
+        }
+
+        .em-step-body strong {
+            color: #fff;
+        }
+
+        .em-step-body a {
+            color: #74B9FF;
+        }
+
+        .em-step-body a:hover {
+            color: #fff;
+        }
+
+        .em-tip {
+            background: rgba(13, 126, 131, 0.18);
+            border-left: 3px solid #0D7E83;
+            border-radius: 0 6px 6px 0;
+            padding: 12px 16px;
+            margin: 14px 0;
+            font-size: 14px;
+            color: #A8D8DA;
+        }
+
+        .em-warning {
+            background: rgba(246, 201, 14, 0.1);
+            border-left: 3px solid #F6C90E;
+            border-radius: 0 6px 6px 0;
+            padding: 12px 16px;
+            margin: 14px 0;
+            font-size: 14px;
+            color: #E8D88A;
+        }
+
+        .em-danger {
+            background: rgba(192, 57, 43, 0.18);
+            border-left: 3px solid #C0392B;
+            border-radius: 0 6px 6px 0;
+            padding: 12px 16px;
+            margin: 14px 0;
+            font-size: 14px;
+            color: #E8A090;
+        }
+
+        /* Emotional section */
+        .em-emotional {
+            background: #12162a;
+            border: 1.5px solid #2a3050;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 20px;
+        }
+
+        .em-emotional h2 {
+            font-size: 20px;
+            color: #A78BFA;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .em-emotional ul {
+            padding-left: 18px;
+        }
+
+        .em-emotional li {
+            color: #C8C8D0;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .em-emotional strong {
+            color: #E0D7FF;
+        }
+
+        /* Resources grid */
+        .em-resources {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .em-resource-card {
+            background: #12162a;
+            border: 1.5px solid #2a3050;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .em-resource-card h4 {
+            color: #A78BFA;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .em-resource-card p {
+            color: #aaa;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .em-resource-card .em-contact {
+            background: rgba(13, 126, 131, 0.2);
+            color: #74D4D8;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+
+        .em-resource-card .em-contact:hover {
+            background: rgba(13, 126, 131, 0.4);
+        }
+
+        /* Footer */
+        #em-footer {
+            background: #0a0d14;
+            border-top: 1px solid #1a1f2e;
+            padding: 24px 20px;
+            text-align: center;
+            font-size: 13px;
+            color: #666;
+        }
+
+        #em-footer a {
+            color: #74B9FF;
+        }
+
+        @media (max-width: 600px) {
+            .crisis-banner h1 {
+                font-size: 22px;
+            }
+
+            .em-step-body {
+                padding: 0 18px 20px 18px;
+            }
+
+            .em-step-header {
+                padding: 16px 18px;
+            }
+
+            .em-step-title {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <button id="quick-exit" onclick="quickExit()">तुरंत बाहर निकलें →</button>
+
+    <header id="em-header">
+        <a href="index.html" id="em-logo">🛡️ Safe<span>Step</span></a>
+        <a href="index.html" id="em-back">← सभी गाइड</a>
+    </header>
+
+    <section class="crisis-banner">
+        <h1>कोई मुझे धमकी दे रहा है, ब्लैकमेल कर रहा है या पीछा कर रहा है — मुझे अभी क्या करना चाहिए?</h1>
+        <p>गहरी सांस लें। आप अकेले नहीं हैं। यह पेज आपको स्पष्ट और तेज़ कदम बताता है। एक-एक करके इनका पालन करें।</p>
+        <div class="crisis-hotlines">
+            <a href="tel:181" class="hotline-pill">📞 181 — महिला हेल्पलाइन</a>
+            <a href="tel:100" class="hotline-pill">📞 100 — पुलिस</a>
+            <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" class="hotline-pill">🌐
+                cybercrime.gov.in</a>
+        </div>
+    </section>
+
+    <div class="calm-note">
+        ⚠️ <strong>जो भी हुआ वह आपकी गलती नहीं है।</strong> घबराना स्वाभाविक है। लेकिन अभी कुछ भी डिलीट न करें — सबूत
+        ज़रूरी हैं। पहले चरण 2 पढ़ें।
+    </div>
+
+    <main>
+        <div class="em-steps">
+
+            <!-- STEP 1 -->
+            <div class="em-step">
+                <div class="em-step-header">
+                    <div class="em-step-num">1</div>
+                    <div class="em-step-title">तुरंत अपने अकाउंट्स लॉक करें</div>
+                    <div class="em-step-icon">🔒</div>
+                </div>
+                <div class="em-step-body">
+                    <p>हर उस अकाउंट पर यह करें जो महत्वपूर्ण है — सबसे पहले उन पर जो सबसे ज़्यादा खतरे में हैं।</p>
+                    <ul>
+                        <li><strong>पासवर्ड बदलें:</strong> ईमेल, Instagram, WhatsApp, Facebook, Snapchat, और किसी भी
+                            अन्य अकाउंट का पासवर्ड बदलें। एक नया पासवर्ड इस्तेमाल करें जो आपने पहले कभी न इस्तेमाल किया
+                            हो।</li>
+                        <li><strong>2-स्टेप वेरिफिकेशन (2FA) चालू करें:</strong> सभी अकाउंट्स पर (नीचे चरण 4 देखें)। यह
+                            उन लोगों को लॉग-इन करने से रोकेगा जिनके पास आपका पासवर्ड पहले से है।</li>
+                        <li><strong>अनजान रिकवरी जानकारी हटाएं:</strong> Google → myaccount.google.com → Security →
+                            "Ways we can verify it's you"। कोई भी फोन नंबर या ईमेल हटाएं जिसे आप नहीं पहचानते।</li>
+                        <li><strong>सभी सक्रिय सेशन रद्द करें:</strong> दूसरों को अपने अकाउंट से बाहर निकालने के लिए
+                            नीचे चरण 3 देखें।</li>
+                    </ul>
+                    <div class="em-tip">✅ प्राथमिकता क्रम: सबसे पहले ईमेल अकाउंट (क्योंकि ईमेल से सब कुछ रीसेट किया जा
+                        सकता है), फिर Instagram, फिर WhatsApp, फिर बैंकिंग ऐप्स।</div>
+                </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="em-step">
+                <div class="em-step-header">
+                    <div class="em-step-num">2</div>
+                    <div class="em-step-title">सबूत सुरक्षित रखें — सबसे पहले</div>
+                    <div class="em-step-icon">📸</div>
+                </div>
+                <div class="em-step-body">
+                    <div class="em-danger">🚨 <strong>मैसेज, पोस्ट या फोटो अभी डिलीट न करें।</strong> एक बार डिलीट होने
+                        पर सबूत खत्म हो जाते हैं — और आपको पुलिस रिपोर्ट या प्लेटफ़ॉर्म पर शिकायत के लिए इनकी आवश्यकता
+                        होती है।</div>
+                    <p>सबसे पहले सब कुछ रिकॉर्ड करें:</p>
+                    <ul>
+                        <li><strong>हर धमकी भरे मैसेज का स्क्रीनशॉट लें:</strong> सुनिश्चित करें कि भेजने वाले का नाम और
+                            तारीख/समय स्क्रीनशॉट में स्पष्ट दिख रहा हो।</li>
+                        <li><strong>URLs नोट करें:</strong> आपके बारे में पोस्ट किए गए किसी भी कॉन्टेंट का वेब एड्रेस
+                            (URL) कॉपी कर लें।</li>
+                        <li><strong>प्रोफाइल का स्क्रीनशॉट लें:</strong> धमकी देने वाले व्यक्ति की पूरी प्रोफाइल —
+                            जिसमें उनका यूज़रनेम, बायो और आपके बारे में कोई भी सार्वजनिक पोस्ट शामिल हो।</li>
+                        <li><strong>लिख कर रखें क्या हुआ:</strong> जब याद ताज़ा हो, तो तारीखें, क्या कहा गया, क्या भेजा
+                            गया — यह सब एक नोट या कागज़ पर लिख लें।</li>
+                        <li><strong>स्क्रीनशॉट किसी सुरक्षित जगह सेव करें:</strong> अपने प्राइवेट क्लाउड अकाउंट (Google
+                            Drive या iCloud) में सेव करें जहाँ दूसरे व्यक्ति की पहुँच न हो।</li>
+                    </ul>
+                    <div class="em-tip">✅ सबूतों की चेकलिस्ट और उन्हें सही तरह सेव करने के लिए हमारी <a
+                            href="evidence-vault.html">'सबूत सुरक्षित रखना' गाइड</a> पढ़ें।</div>
+                </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="em-step">
+                <div class="em-step-header">
+                    <div class="em-step-num">3</div>
+                    <div class="em-step-title">सभी सक्रिय लॉग-इन और सेशन रद्द करें</div>
+                    <div class="em-step-icon">🚪</div>
+                </div>
+                <div class="em-step-body">
+                    <p>अगर किसी ने आपका अकाउंट एक्सेस किया है, तो वे अभी भी लॉग-इन हो सकते हैं। उन्हें बाहर निकालें:</p>
+                    <ul>
+                        <li><strong>Google:</strong> myaccount.google.com → Security → "Your devices" → किसी भी अनजान
+                            डिवाइस को हटाएं → फिर "Recent security activity" की समीक्षा करें।</li>
+                        <li><strong>Instagram:</strong> Settings → Security → Login Activity → किसी भी अनजान सेशन पर टैप
+                            करें → "Log out"।</li>
+                        <li><strong>WhatsApp:</strong> Settings → Linked Devices → किसी भी अनजान डिवाइस को हटाएं।</li>
+                        <li><strong>Facebook:</strong> Settings → Security and Login → "Where you're logged in" → सभी
+                            अनजान सेशन से लॉग-आउट करें।</li>
+                        <li><strong>Snapchat:</strong> Profile → Settings → Privacy Controls → "Manage" (Sessions के
+                            आगे) → अनजान सेशन हटाएं।</li>
+                    </ul>
+                    <div class="em-warning">⚠️ सेशन रद्द करने के बाद, <strong>तुरंत अपना पासवर्ड बदल लें</strong> ताकि
+                        वे दोबारा लॉग-इन न कर सकें।</div>
+                </div>
+            </div>
+
+            <!-- STEP 4 -->
+            <div class="em-step">
+                <div class="em-step-header">
+                    <div class="em-step-num">4</div>
+                    <div class="em-step-title">हर अकाउंट पर 2FA चालू करें</div>
+                    <div class="em-step-icon">🛡️</div>
+                </div>
+                <div class="em-step-body">
+                    <p>टू-फ़ैक्टर ऑथेंटिकेशन (2FA) का मतलब है कि आपके पासवर्ड के होने के बावजूद, कोई भी आपके पास आने
+                        वाले कोड के बिना लॉग-इन नहीं कर सकता।</p>
+                    <ul>
+                        <li><strong>Google:</strong> myaccount.google.com → Security → 2-Step Verification → चालू करें।
+                        </li>
+                        <li><strong>Instagram:</strong> Profile → ☰ → Settings → Security → Two-Factor Authentication →
+                            चालू करें।</li>
+                        <li><strong>WhatsApp:</strong> Settings → Account → Two-step verification → चालू करें → 6 अंकों
+                            का पिन सेट करें।</li>
+                        <li><strong>Facebook:</strong> Settings → Security and Login → Two-Factor Authentication → Edit
+                            → चालू करें।</li>
+                        <li><strong>Snapchat:</strong> Profile → ⚙️ → Two-Factor Authentication → Continue → SMS या
+                            Authenticator App चुनें।</li>
+                    </ul>
+                    <div class="em-tip">✅ हो सके तो SMS के बजाय किसी ऑथेंटिकेटर ऐप (जैसे Google Authenticator या Authy)
+                        का उपयोग करें — क्योंकि SMS कोड को सिम स्वैप के ज़रिए इंटरसेप्ट किया जा सकता है।</div>
+                </div>
+            </div>
+
+            <!-- STEP 5 -->
+            <div class="em-step">
+                <div class="em-step-header">
+                    <div class="em-step-num">5</div>
+                    <div class="em-step-title">अगर यह सेक्सटॉर्शन है: पैसे न दें और बातचीत न करें</div>
+                    <div class="em-step-icon">⛔</div>
+                </div>
+                <div class="em-step-body">
+                    <div class="em-danger">🚨 <strong>पैसे देने से कुछ ठीक नहीं होता।</strong> हर अपराधी जो पैसे पाता
+                        है, वह और अधिक पैसे मांगता है। पैसे देने से यह साबित होता है कि आप डर गए हैं — और इससे ब्लैकमेल
+                        बढ़ता है।</div>
+                    <p>अगर कोई आपकी निजी तस्वीरों को शेयर करने की धमकी देकर पैसे या कुछ और करने की मांग कर रहा है:</p>
+                    <ul>
+                        <li><strong>पैसे न भेजें।</strong> "सिर्फ टेस्ट करने के लिए" छोटी रकम भी न भेजें।</li>
+                        <li><strong>और तस्वीरें या वीडियो न भेजें</strong> — यह उन्हें आप पर और अधिक हावी होने का मौका
+                            देगा।</li>
+                        <li><strong>उनसे कहीं भी न मिलें।</strong></li>
+                        <li>सबूत सुरक्षित करने के बाद (उनके मैसेज के स्क्रीनशॉट) <strong>उन्हें सभी प्लेटफॉर्म्स पर
+                                ब्लॉक कर दें</strong>।</li>
+                        <li><strong>cybercrime.gov.in पर रिपोर्ट करें</strong> — यह IT Act और IPC के तहत एक आपराधिक
+                            कृत्य है।</li>
+                        <li><strong>iCall (9152987821) से संपर्क करें</strong> — इस स्थिति के लिए मुफ़्त मानसिक
+                            स्वास्थ्य सहायता।</li>
+                    </ul>
+                    <div class="em-tip">✅ उनकी धमकियाँ शक्तिशाली लगती हैं क्योंकि वे आपको कमज़ोर महसूस कराना चाहते हैं।
+                        पुलिस और प्लेटफ़ॉर्म इन रिपोर्टों को गंभीरता से लेते हैं — खासकर जब आपके पास स्क्रीनशॉट हों।
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 6 -->
+            <div class="em-step">
+                <div class="em-step-header">
+                    <div class="em-step-num">6</div>
+                    <div class="em-step-title">URLs रिपोर्ट करें — कॉन्टेंट तुरंत हटवाएं</div>
+                    <div class="em-step-icon">🔗</div>
+                </div>
+                <div class="em-step-body">
+                    <p>प्लेटफ़ॉर्म बिना सहमति की अंतरंग तस्वीरों को जल्दी हटाने के लिए कानूनी रूप से बाध्य हैं। पहले
+                        कॉन्टेंट का URL कॉपी करें, फिर:</p>
+                    <ul>
+                        <li><strong>Instagram:</strong> पोस्ट पर तीन बिंदुओं (⋯) पर टैप करें → Report → It's
+                            inappropriate → Nudity or sexual activity। इसके अलावा <a
+                                href="https://help.instagram.com/165828726894770/?helpref=hc_fnav" target="_blank"
+                                rel="noopener">Instagram का नॉन-कंसेंशुअल इंटिमेसी फॉर्म</a> का भी उपयोग करें।</li>
+                        <li><strong>Facebook:</strong> तीन बिंदु → Report → Sexual content → Involuntary intimate
+                            imagery।</li>
+                        <li><strong>X/Twitter:</strong> तीन बिंदु → Report post → It's abusive or harmful →
+                            Non-consensual nudity।</li>
+                        <li><strong>Google (सर्च से हटाने के लिए):</strong> कॉन्टेंट को डी-इंडेक्स करने के लिए <a
+                                href="https://support.google.com/websearch/answer/13650142?hl=en&ref_topic=3285072&sjid=1264899982807224174-NC"
+                                target="_blank" rel="noopener">Google के रिमूवल रिक्वेस्ट टूल</a> का इस्तेमाल करें।</li>
+                        <li><strong>राष्ट्रीय साइबर क्राइम पोर्टल:</strong> <a href="https://cybercrime.gov.in"
+                                target="_blank" rel="noopener">cybercrime.gov.in</a> — सेक्सुअल कॉन्टेंट के लिए गुमनाम
+                            रूप से रिपोर्ट करें, नाम की आवश्यकता नहीं है।</li>
+                        <li><strong>Takedown Resource Kit:</strong> अन्य सभी प्रमुख प्लेटफॉर्म्स के सीधे रिपोर्टिंग
+                            फॉर्म ढूंढने के लिए <a href="http://ssen-krad.github.io/takedown-resource-kit"
+                                target="_blank" rel="noopener">Takedown Resource Kit</a> का उपयोग करें।</li>
+                    </ul>
+                    <div class="em-tip">✅ जो भी रिपोर्ट आप फाइल करें, उसका एकनॉलेजमेंट नंबर (Acknowledgement number)
+                        सुरक्षित रख लें — आपको फॉलो-अप के लिए इसकी आवश्यकता होगी।</div>
+                </div>
+            </div>
+
+            <!-- STEP 7 -->
+            <div class="em-step">
+                <div class="em-step-header">
+                    <div class="em-step-num">7</div>
+                    <div class="em-step-title">किसी एक भरोसेमंद व्यक्ति को बताएं</div>
+                    <div class="em-step-icon">🤝</div>
+                </div>
+                <div class="em-step-body">
+                    <p>आपको इस स्थिति का सामना अकेले नहीं करना है — और अकेले सब कुछ संभालने की कोशिश करने से सब कुछ और
+                        कठिन हो जाता है।</p>
+                    <ul>
+                        <li><strong>किसी एक ऐसे व्यक्ति को चुनें जिस पर आप भरोसा करते हैं</strong> — एक करीबी दोस्त,
+                            बहन, शिक्षक, या काउंसलर — और उन्हें बताएं कि क्या हो रहा है।</li>
+                        <li>आपको हर विवरण साझा करने की आवश्यकता नहीं है। बस इतना कहें: "मैं एक गंभीर ऑनलाइन उत्पीड़न का
+                            सामना कर रही हूँ और मुझे समर्थन की आवश्यकता है।"</li>
+                        <li>उनसे कहें कि जब तक आप इससे निपट रही हैं, वे <strong>इस बात को किसी और के साथ साझा न
+                                करें</strong>।</li>
+                        <li>यदि आप अपने जीवन में किसी को बताने के लिए तैयार नहीं हैं, तो <strong>महिला हेल्पलाइन: 181 पर
+                                कॉल करें</strong> — वे इसके लिए प्रशिक्षित हैं और जानकारी गोपनीय रखते हैं।</li>
+                        <li>यदि आप एक छात्र हैं, तो आपके <strong>कॉलेज काउंसलर या आंतरिक शिकायत समिति (ICC)</strong>
+                            गोपनीयता बनाए रखने के लिए बाध्य हैं।</li>
+                    </ul>
+                    <div class="em-tip">✅ अपराधी चाहता है कि आप अकेले पड़ जाएँ। किसी को भी बताना — भले ही सिर्फ एक
+                        व्यक्ति को — आपको उस अकेलेपन से बाहर निकालता है और आपको एक गवाह और समर्थक देता है।</div>
+                </div>
+            </div>
+
+            <!-- STEP 8 -->
+            <div class="em-step">
+                <div class="em-step-header">
+                    <div class="em-step-num">8</div>
+                    <div class="em-step-title">शिकायत दर्ज करें — cybercrime.gov.in</div>
+                    <div class="em-step-icon">📋</div>
+                </div>
+                <div class="em-step-body">
+                    <p>रिपोर्ट दर्ज करने से एक आधिकारिक रिकॉर्ड बनता है और प्लेटफ़ॉर्म पर दबाव पड़ता है। आप इसे अपने फोन
+                        से कर सकते हैं।</p>
+                    <ul>
+                        <li><a href="https://cybercrime.gov.in" target="_blank"
+                                rel="noopener"><strong>cybercrime.gov.in</strong></a> पर जाएं।</li>
+                        <li>अंतरंग तस्वीरों के दुरुपयोग के लिए: <strong>"Report Anonymous"</strong> पर क्लिक करें — नाम
+                            की आवश्यकता नहीं है।</li>
+                        <li>धमकी, पीछा करने (stalking) या ब्लैकमेल के लिए: <strong>"Report Other Cyber Crime"</strong>
+                            पर क्लिक करें और रजिस्टर/लॉगिन करें।</li>
+                        <li>सबूत के तौर पर अपने स्क्रीनशॉट अपलोड करें, विवरण भरें और सबमिट करें।</li>
+                        <li>अपना <strong>एक्नॉलेजमेंट नंबर (Acknowledgement number)</strong> नोट कर लें — इसे किसी
+                            सुरक्षित जगह सेव करें।</li>
+                    </ul>
+                    <div class="em-tip">✅ आप रिपोर्टिंग के बारे में तत्काल मार्गदर्शन के लिए <strong>1930</strong> —
+                        भारत की राष्ट्रीय साइबर क्राइम हेल्पलाइन — पर भी कॉल कर सकते हैं।</div>
+                </div>
+            </div>
+
+            <!-- EMOTIONAL SURVIVAL -->
+            <div class="em-emotional">
+                <h2>💜 भावनात्मक रूप से कैसे बचें — क्या उम्मीद करें</h2>
+                <p style="color:#C8C8D0;font-size:15px;margin-bottom:16px;">आप इस समय जो भी महसूस कर रही हैं, वह एक
+                    असामान्य स्थिति की सामान्य प्रतिक्रिया है। यहाँ बताया गया है कि क्या मदद करता है — और क्या नहीं।</p>
+                <ul>
+                    <li><strong>घबराना स्वाभाविक है।</strong> आपका शरीर एक वास्तविक खतरे पर प्रतिक्रिया दे रहा है। यह
+                        समय गुज़र जाएगा। एक-एक कदम पर ध्यान दें।</li>
+                    <li><strong>लीक हुए कॉन्टेंट को बार-बार सर्च न करें।</strong> हर बार जब आप इसे खोजते हैं, तो
+                        भावनात्मक नुकसान बढ़ता है। यदि आवश्यक हो तो एक भरोसेमंद व्यक्ति को इसे मॉनिटर करने दें।</li>
+                    <li><strong>अपराधी को आवेग में आकर कोई जवाब न दें</strong> — खुद का बचाव करने के लिए नहीं, भीख
+                        मांगने के लिए नहीं, और धमकी देने के लिए भी नहीं। आप जो भी लिखेंगे, उसका इस्तेमाल आपके खिलाफ या
+                        स्थिति को बिगाड़ने के लिए किया जा सकता है।</li>
+                    <li><strong>डिलीट करने से पहले रिकॉर्ड करें (Document before you delete)।</strong> सब कुछ डिलीट कर
+                        देने की इच्छा समझ में आती है, लेकिन यह आपके मामले (केस) के लिए हानिकारक है।</li>
+                    <li><strong>ऐसा कई लोगों के साथ हो चुका है</strong> — उन लोगों के साथ भी जो धमकी देने वाले व्यक्ति
+                        से कहीं अधिक शक्तिशाली, सार्वजनिक और संसाधन संपन्न हैं। इससे उबरा जा सकता है। लोग इस स्थिति से
+                        बाहर निकलते हैं।</li>
+                    <li><strong>यह आपकी गलती नहीं है।</strong> निजी जीवन जीने, किसी पर भरोसा करने या अपने शरीर के बारे
+                        में फैसले लेने के कारण यह स्थिति नहीं आई है। इसकी पूरी ज़िम्मेदारी उस व्यक्ति की है जिसने आपके
+                        भरोसे को तोड़ा है।</li>
+                </ul>
+                <div class="em-tip" style="margin-top:16px;">📞 <strong>iCall (TISS):</strong> 9152987821 — मुफ़्त
+                    मनोवैज्ञानिक परामर्श, सोम–शनि सुबह 8 बजे–रात 10 बजे। तकनीकी-सुविधा वाले दुर्व्यवहार के लिए
+                    प्रशिक्षित। पूरी तरह गोपनीय।</div>
+            </div>
+
+            <!-- RESOURCES -->
+            <div class="em-step" style="padding-bottom:0;">
+                <div class="em-step-header">
+                    <div class="em-step-num" style="background:#7C5CBF;">→</div>
+                    <div class="em-step-title">आपातकालीन संपर्क और संसाधन</div>
+                    <div class="em-step-icon">📞</div>
+                </div>
+                <div class="em-step-body">
+                    <div class="em-resources">
+                        <div class="em-resource-card">
+                            <h4>महिला हेल्पलाइन</h4>
+                            <p>भारत में कहीं भी धमकी, उत्पीड़न या हिंसा का सामना कर रही महिलाओं के लिए 24/7 आपातकालीन
+                                सहायता।</p>
+                            <a href="tel:181" class="em-contact">📞 181 (मुफ़्त, 24/7)</a>
+                        </div>
+                        <div class="em-resource-card">
+                            <h4>पुलिस / सभी आपात स्थितियां</h4>
+                            <p>तत्काल आपातकालीन प्रतिक्रिया — शारीरिक खतरों, पीछा करने या खतरे के लिए।</p>
+                            <a href="tel:112" class="em-contact">📞 100 / 112</a>
+                        </div>
+                        <div class="em-resource-card">
+                            <h4>साइबर क्राइम हेल्पलाइन</h4>
+                            <p>ऑनलाइन दुर्व्यवहार की रिपोर्टिंग पर मार्गदर्शन के लिए भारत की राष्ट्रीय साइबर क्राइम
+                                हेल्पलाइन।</p>
+                            <a href="tel:1930" class="em-contact">📞 1930</a>
+                        </div>
+                        <div class="em-resource-card">
+                            <h4>iCall — मानसिक स्वास्थ्य</h4>
+                            <p>उत्पीड़न या दुर्व्यवहार के आघात से निपटने वालों के लिए मुफ़्त परामर्श। सोम–शनि, सुबह 8
+                                बजे–रात 10 बजे।</p>
+                            <a href="tel:9152987821" class="em-contact">📞 9152987821</a>
+                        </div>
+                        <div class="em-resource-card">
+                            <h4>साइबरक्राइम पोर्टल</h4>
+                            <p>24/7 शिकायत दर्ज करें — तस्वीर/वीडियो के दुरुपयोग के लिए गुमनाम रूप से। आधिकारिक भारत
+                                सरकार पोर्टल।</p>
+                            <a href="https://cybercrime.gov.in" target="_blank" rel="noopener" class="em-contact">🌐
+                                cybercrime.gov.in</a>
+                        </div>
+                        <div class="em-resource-card">
+                            <h4>NCW शिकायत</h4>
+                            <p>राष्ट्रीय महिला आयोग — हिंसा और उत्पीड़न के लिए ऑनलाइन शिकायत प्रणाली।</p>
+                            <a href="https://ncwapps.nic.in/onlinecomplaintsv2/" target="_blank" rel="noopener"
+                                class="em-contact">ऑनलाइन शिकायत दर्ज करें →</a>
+                        </div>
+                        <div class="em-resource-card">
+                            <h4>Takedown Resource Kit</h4>
+                            <p>सभी प्रमुख प्लेटफार्मों के लिए सीधे रिपोर्टिंग और टेकडाउन फॉर्म एक ही स्थान पर खोजें।</p>
+                            <a href="http://ssen-krad.github.io/takedown-resource-kit" target="_blank" rel="noopener"
+                                class="em-contact">Access Kit →</a>
+                        </div>
+                    </div>
+                    <div style="height:24px;"></div>
+                </div>
+            </div>
+
+            <div style="text-align:center;margin-top:36px;padding-bottom:20px;">
+                <a href="your-rights.html" style="color:#74B9FF;font-size:15px;">← IT Act के तहत अपने कानूनी अधिकारों के
+                    बारे में पढ़ें</a>
+                &nbsp;·&nbsp;
+                <a href="evidence-vault.html" style="color:#74B9FF;font-size:15px;">सबूत सुरक्षित रखना गाइड →</a>
+            </div>
+
+        </div>
+    </main>
+
+        <footer id="em-footer">
+        <p>🔒 यह पेज किसी भी कुकी का उपयोग नहीं करता और आपके बारे में कोई डेटा एकत्र नहीं करता।</p>
+        <p style="margin-top:8px; line-height: 1.6;"><strong>अस्वीकरण (Disclaimer):</strong> यह वेबसाइट केवल एक सूचना संसाधन है और सामान्य डिजिटल सुरक्षा जानकारी प्रदान करती है। इसकी सामग्री कानूनी सलाह नहीं है। यदि आप तत्काल शारीरिक खतरे में हैं, तो तुरंत 100 या 112 पर कॉल करें।</p>
+        <p style="margin-top:8px;"><a href="index.html">← SafeStep होम</a></p>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How strangers find you online — reverse image search, photo metadata, username reuse, location leaks, and how to reduce your digital footprint. SafeStep guide.">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>Your Digital Footprint — SafeStep</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <button id="quick-exit" onclick="quickExit()">Quick Exit →</button>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo"><span class="logo-icon">🛡️</span> Safe<span>Step</span></a>
+                        <nav>
+                <ul>
+                    <li><a href="index.html">All Guides</a></li>
+                    <li><a href="emergency.html" style="color: #C0392B; font-weight: 700;">🆘 Emergency Help</a></li>
+                    <li><a href="risk-check.html">Risk Check ✨</a></li>
+                    <li><a href="tracker.html">My Checklist ✅</a></li>
+                </ul>
+            </nav>
+            <div class="lang-toggle">
+                <a href="digital-footprint.html" class="active">EN</a> | <a href="hi/digital-footprint.html">हिं</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <span class="page-eyebrow">🔍 How They Find You</span>
+                <h2>Your Digital Footprint</h2>
+                <p>Here's how strangers can connect your accounts, find your location, and identify you — even when you think you're private.</p>
+            </div>
+        </section>
+
+        <section class="accordion-section">
+            <div class="container">
+
+                <div class="tip-box" style="margin-bottom: 32px;">
+                    <strong>Why this matters:</strong> Most harassment, stalking, and targeted scams begin with the harasser finding information you didn't realise was public. Understanding how they do it helps you close the gaps.
+                </div>
+
+                <details class="accordion-item" id="reverse-image" open>
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🖼️</span>
+                        Reverse image search — how your photo identifies you
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>A <strong>reverse image search</strong> lets anyone upload your photo and find every other place that photo appears online — including your other social media accounts, news articles, or websites you've been mentioned in.</p>
+                        <h4>What someone can do with your photo:</h4>
+                        <ul>
+                            <li>Find your Instagram, LinkedIn, Facebook, or Twitter by uploading a photo from one platform</li>
+                            <li>Find your college yearbook page or news coverage</li>
+                            <li>Link your "anonymous" account to your real identity if you've used the same photo anywhere</li>
+                            <li>Find your employer, college, or location through photos from those places</li>
+                        </ul>
+                        <h4>How to check what a reverse image search finds on you:</h4>
+                        <ol class="step-list">
+                            <li>Go to <a href="https://images.google.com" target="_blank" rel="noopener noreferrer">images.google.com</a> on your phone or computer.</li>
+                            <li>Tap the camera icon → upload one of your profile photos.</li>
+                            <li>Also try <a href="https://tineye.com" target="_blank" rel="noopener noreferrer">TinEye.com</a> — it often finds results Google misses.</li>
+                            <li>Review all results. Any account or page you don't want linked to your identity is a vulnerability.</li>
+                        </ol>
+                        <h4>What to do about it:</h4>
+                        <ul>
+                            <li>Use different profile photos on different platforms if you want to separate your identities</li>
+                            <li>Set your Instagram profile photo to visible only to followers (not to the public)</li>
+                            <li>Use a slightly different crop or filter on each platform's photo to make cross-platform matching harder</li>
+                            <li>Request removal from sites that host your photo without permission (use Google's <a href="https://support.google.com/websearch/troubleshooter/9725322" target="_blank" rel="noopener noreferrer">image removal tool</a>)</li>
+                        </ul>
+                        <div class="tip-box">✅ <strong>Catfish check:</strong> If someone on a matrimonial or dating site seems suspicious, reverse image search their photo. If it appears on multiple profiles with different names — they're using a fake identity.</div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="photo-metadata">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">📍</span>
+                        Metadata in photos — your GPS location hidden in images
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>Every photo taken on a smartphone can contain hidden data called <strong>EXIF metadata</strong>. This data travels with the image file and can include your exact GPS coordinates at the time the photo was taken.</p>
+                        <h4>What EXIF data can reveal:</h4>
+                        <ul>
+                            <li>Exact latitude and longitude (accurate to within metres)</li>
+                            <li>Date and time the photo was taken</li>
+                            <li>Phone model and camera settings</li>
+                            <li>Sometimes — your device name or username</li>
+                        </ul>
+                        <h4>When is this dangerous?</h4>
+                        <ul>
+                            <li>If you send original photo files over WhatsApp, email, or Telegram (without compression)</li>
+                            <li>If you upload photos to platforms that don't strip metadata (some do, many don't)</li>
+                            <li>If a harasser receives your photo — they can use free tools to extract your home/office address from it</li>
+                        </ul>
+                        <h4>How to check and remove metadata:</h4>
+                        <ul>
+                            <li><strong>Android:</strong> Open a photo → Details → you'll see if location is recorded. Turn off location tagging: Camera app → Settings → Location tags → Off.</li>
+                            <li><strong>iPhone:</strong> Settings → Privacy → Location Services → Camera → Never (stops storing location in photos). To remove from existing photos: open photo → tap ℹ → Adjust → Remove location.</li>
+                            <li><strong>Free tool:</strong> <a href="https://www.verexif.com" target="_blank" rel="noopener noreferrer">VerEXIF.com</a> — upload any photo and see all metadata it contains. Also lets you remove it.</li>
+                        </ul>
+                        <div class="warning-box">⚠️ Most social media platforms (Instagram, Facebook, Twitter) strip metadata when you upload. But WhatsApp in "Document" mode, email attachments, and Telegram may send the original file with metadata intact.</div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="username-reuse">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">👤</span>
+                        Username reuse — how your accounts get linked
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>If you use the same username across multiple platforms (say, "priya_sharma92"), anyone can search that name and find all your accounts — including ones you consider private or anonymous.</p>
+                        <h4>The risk:</h4>
+                        <ul>
+                            <li>Your Instagram, Twitter, Reddit, Quora, and gaming accounts can all be connected by a single username search</li>
+                            <li>If one account is public and shows personal information, that information now extends to all your accounts</li>
+                            <li>An "anonymous" account with the same username as your real account is no longer anonymous</li>
+                        </ul>
+                        <h4>Tools harassers use:</h4>
+                        <ul>
+                            <li><strong>Sherlock</strong> and similar username-search tools can check 300+ platforms for a username in seconds</li>
+                            <li>Simple Google search: just typing a username in quotes finds most public profiles</li>
+                        </ul>
+                        <h4>What to do:</h4>
+                        <ul>
+                            <li>Check your own username: search <em>"your_username"</em> (in quotes) on Google and see what comes up</li>
+                            <li>Use different usernames on platforms you want to keep separate — especially anonymous forums or support communities</li>
+                            <li>Change usernames on accounts you want to make harder to connect</li>
+                        </ul>
+                        <div class="tip-box">✅ You don't need to have different usernames everywhere — just be conscious that wherever you use the same one, those accounts can be linked by anyone.</div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="location-leaks">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🗺️</span>
+                        Location leaks from stories and posts
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>Even without adding a location tag, your posts and stories can reveal where you are, where you live, and your daily routine — to anyone who pays attention.</p>
+                        <h4>How your location leaks:</h4>
+                        <ul>
+                            <li><strong>Location stickers in stories</strong> — obvious and visible to all followers, or the public if your account is public</li>
+                            <li><strong>Background details in photos</strong> — street signs, landmarks, building names, or recognisable locations in the background of selfies</li>
+                            <li><strong>Check-ins</strong> — posting "at [restaurant name]" tells people exactly where you are right now</li>
+                            <li><strong>Tagging your college, gym, or workplace</strong> creates a map of your regular locations over time</li>
+                            <li><strong>Time patterns</strong> — "morning coffee at [cafe]" posted every Monday tells someone exactly when and where to find you</li>
+                            <li><strong>Snapchat Snap Map</strong> — if enabled, your Snapchat friends (and potentially strangers) can see your real-time location on a map</li>
+                        </ul>
+                        <h4>Fix Snapchat Map immediately:</h4>
+                        <ol class="step-list">
+                            <li>Open Snapchat → tap your profile icon (top left).</li>
+                            <li>Tap the map icon → Settings (gear icon).</li>
+                            <li>Enable <strong>Ghost Mode</strong> — this makes your location invisible to everyone.</li>
+                        </ol>
+                        <div class="tip-box">✅ <strong>Rule of thumb:</strong> Post photos a few hours after leaving a place. Never post in real time when you're alone. Your followers don't need to know your exact location at every moment.</div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="exposed-contact">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">📧</span>
+                        Exposed email and phone number — finding the hidden connection
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>Your phone number and email address are the backbone of your online identity — and they may be more visible than you think.</p>
+                        <h4>Where your phone/email may be exposed:</h4>
+                        <ul>
+                            <li><strong>Instagram contact info:</strong> Settings → Account → Personal Information — check if your phone/email is visible to "Everyone"</li>
+                            <li><strong>Facebook:</strong> Profile → About → Contact and basic info — who can see your phone/email?</li>
+                            <li><strong>WhatsApp:</strong> Your number is visible to anyone in your contacts. Anyone who has your number can find you on WhatsApp.</li>
+                            <li><strong>Data breaches:</strong> If a website you used was hacked, your email and sometimes phone number may be in publicly available breach data</li>
+                            <li><strong>Old forum posts, Quora answers, or blog comments</strong> may contain your email</li>
+                        </ul>
+                        <h4>Check if your data has been breached:</h4>
+                        <ul>
+                            <li>Visit <a href="https://haveibeenpwned.com" target="_blank" rel="noopener noreferrer">haveibeenpwned.com</a> — enter your email address and it shows which data breaches your account appeared in</li>
+                            <li>If your email appears in a breach — change passwords for all accounts that use that email immediately</li>
+                        </ul>
+                        <h4>How to hide your contact info:</h4>
+                        <ul>
+                            <li>Instagram: Settings → Account → Personal Information → Phone → "Only me"</li>
+                            <li>Facebook: Settings → Privacy → "Who can see your friends list / phone number" → "Only me"</li>
+                            <li>WhatsApp: Settings → Privacy → Phone number → "My contacts" (minimum)</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="google-visibility">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🌐</span>
+                        Google search visibility — what shows up when someone searches your name
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>Before a harasser approaches you, they likely Google your name. Here's what they might find — and how to reduce it.</p>
+                        <h4>Search your own name right now:</h4>
+                        <ol class="step-list">
+                            <li>Open a private/incognito browser window (so your own browsing history doesn't influence the results).</li>
+                            <li>Search: <em>"Your Full Name"</em> (in quotes), then <em>"Your Full Name" city/college</em>.</li>
+                            <li>Also search your phone number and email address in quotes.</li>
+                            <li>Note everything that appears — images, profiles, articles, forum posts.</li>
+                        </ol>
+                        <h4>How to remove things from Google:</h4>
+                        <ul>
+                            <li><strong>Remove from the source:</strong> The most effective solution — delete the content from the website where it lives (your own posts, old forum accounts, etc.)</li>
+                            <li><strong>Request Google de-index:</strong> Use <a href="https://support.google.com/websearch/troubleshooter/9725322" target="_blank" rel="noopener noreferrer">Google's removal request tool</a> to request removal of personal information like your phone number, home address, or non-consensual intimate images from search results</li>
+                            <li><strong>Contact the site:</strong> For content you can't delete yourself, email the site's admin or use their contact/takedown form</li>
+                        </ul>
+                        <div class="tip-box">✅ Google now has a dedicated tool to remove personal information (phone, address, email) from search results. It's free and doesn't require a lawyer.</div>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>🔒 Your Privacy is Our Priority:</strong> We do not use cookies or track our visitors in any way.</p>
+            <p style="font-size: 13px; margin-top: 14px; line-height: 1.6;"><strong>Disclaimer:</strong> This website is an information resource and provides general digital safety information. The content does not constitute legal advice. If you are in immediate danger, please contact local law enforcement (100) or the Women's Helpline (181).</p>
+            <p style="margin-top: 14px;">© 2026 SafeStep — Digital Safety Kit for Women. <a href="index.html">← Back to Home</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

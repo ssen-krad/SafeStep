@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Evidence Vault — how to screenshot, preserve, and store evidence of online harassment properly. Visual checklist and step-by-step guide. SafeStep India.">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>Evidence Vault — SafeStep</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Evidence checklist styles */
+        .evidence-checklist {
+            background: var(--surface-color);
+            border: 2px solid var(--primary-color);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            margin: 24px 0;
+        }
+        .evidence-checklist h3 {
+            color: var(--primary-dark);
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .ev-check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 15px;
+        }
+        .ev-check-item:last-child { border-bottom: none; }
+        .ev-check-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        .ev-check-text strong { color: var(--primary-dark); display: block; margin-bottom: 3px; }
+        .ev-check-text small { color: var(--text-muted); font-size: 13px; line-height: 1.5; display: block; }
+
+        /* DON'T box */
+        .dont-box {
+            background: #FEF2F2;
+            border: 1.5px solid #FECACA;
+            border-radius: var(--radius-md);
+            padding: 20px 24px;
+            margin: 20px 0;
+        }
+        .dont-box h4 { color: #9B2C2C; margin-bottom: 12px; font-size: 16px; }
+        .dont-box ul { padding-left: 18px; margin: 0; }
+        .dont-box li { color: #7F1D1D; margin-bottom: 8px; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <button id="quick-exit" onclick="quickExit()">Quick Exit →</button>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo"><span class="logo-icon">🛡️</span> Safe<span>Step</span></a>
+                        <nav>
+                <ul>
+                    <li><a href="index.html">All Guides</a></li>
+                    <li><a href="emergency.html" style="color: #C0392B; font-weight: 700;">🆘 Emergency Help</a></li>
+                    <li><a href="risk-check.html">Risk Check ✨</a></li>
+                    <li><a href="tracker.html">My Checklist ✅</a></li>
+                </ul>
+            </nav>
+            <div class="lang-toggle">
+                <a href="evidence-vault.html" class="active">EN</a> | <a href="hi/evidence-vault.html">हिं</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <span class="page-eyebrow">📁 Evidence Vault</span>
+                <h2>How to preserve evidence of harassment</h2>
+                <p>Most victims lose critical evidence accidentally. Here's exactly what to capture, how to store it, and what never to delete.</p>
+            </div>
+        </section>
+
+        <section class="accordion-section">
+            <div class="container">
+
+                <div class="warning-box" style="margin-bottom: 32px;">
+                    <strong>⚠️ Do NOT delete anything yet.</strong> Even if the content is upsetting, embarrassing, or frightening — evidence you delete cannot be recovered. Document first, then decide what to do.
+                </div>
+
+                <details class="accordion-item" id="what-to-screenshot" open>
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">📸</span>
+                        What to screenshot — the complete "capture" checklist
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>Screenshot everything in this order. Speed matters — content can be deleted by the harasser at any time.</p>
+
+                        <div class="evidence-checklist">
+                            <h3>📋 Screenshot Checklist</h3>
+
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">✅</div>
+                                <div class="ev-check-text">
+                                    <strong>The threatening / harassing message(s)</strong>
+                                    <small>Make sure the sender's name/username AND the date/time stamp are visible in the same screenshot. Scroll up to capture the full conversation context.</small>
+                                </div>
+                            </div>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">✅</div>
+                                <div class="ev-check-text">
+                                    <strong>The harasser's profile page</strong>
+                                    <small>Screenshot their full profile — username, bio, profile photo, follower count, and any identifying information. This proves who sent the messages.</small>
+                                </div>
+                            </div>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">✅</div>
+                                <div class="ev-check-text">
+                                    <strong>Any posts or stories about you</strong>
+                                    <small>Screenshot the full post with the username, post date, and URL visible. For stories — screenshot immediately as they expire after 24 hours.</small>
+                                </div>
+                            </div>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">✅</div>
+                                <div class="ev-check-text">
+                                    <strong>The URL (web address) of any harmful content</strong>
+                                    <small>Open the post in a browser (not just the app), copy the full URL from the address bar, and paste it into a note. URLs are needed for platform takedown requests and cybercrime reports.</small>
+                                </div>
+                            </div>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">✅</div>
+                                <div class="ev-check-text">
+                                    <strong>Phone numbers and email addresses</strong>
+                                    <small>If the person contacted you by phone or email, screenshot those too. Note the exact number/address in a written document.</small>
+                                </div>
+                            </div>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">✅</div>
+                                <div class="ev-check-text">
+                                    <strong>Any payment demands (UPI IDs, account numbers)</strong>
+                                    <small>If someone is extorting money, screenshot any payment details they send — these are direct evidence and can be traced by police.</small>
+                                </div>
+                            </div>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">✅</div>
+                                <div class="ev-check-text">
+                                    <strong>Witnesses to the harassment</strong>
+                                    <small>If others have seen the content (tagged people, shared posts, group messages), screenshot that too — it proves the content was public.</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="how-to-screenshot">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">📱</span>
+                        How to screenshot properly — with timestamp visible
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>A screenshot without a date/time visible has less evidential value. Here's how to make every screenshot count.</p>
+                        <h4>Include the timestamp:</h4>
+                        <ul>
+                            <li>On WhatsApp messages: tap and hold a message → it shows the exact time. Screenshot that.</li>
+                            <li>On Instagram DMs: the timestamp shows above message groups — make sure it's visible in the frame.</li>
+                            <li>Your phone's clock appears in the status bar at the top — this should be visible in all screenshots.</li>
+                            <li>If the timestamp is not visible, take a second screenshot that shows the status bar clock alongside the content.</li>
+                        </ul>
+                        <h4>Use screen recording for dynamic content:</h4>
+                        <ul>
+                            <li>For Instagram/Snapchat stories (which expire), use your phone's built-in screen recording to capture a video</li>
+                            <li>Android: Pull down quick settings → Screen Recorder</li>
+                            <li>iPhone: Settings → Control Center → add "Screen Recording" → then swipe down and tap the record button</li>
+                        </ul>
+                        <h4>Archive web pages:</h4>
+                        <ul>
+                            <li>For content hosted on websites (not just apps), save a web archive: go to <a href="https://archive.today" target="_blank" rel="noopener noreferrer">archive.today</a> and paste the URL — it saves a timestamped copy of the page</li>
+                            <li>The Wayback Machine (<a href="https://web.archive.org/save" target="_blank" rel="noopener noreferrer">web.archive.org/save</a>) also works for most public URLs</li>
+                            <li>This is especially useful for Google search results showing your name or content about you</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="store-evidence">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">💾</span>
+                        How to store evidence safely
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>Evidence stored on your phone can be lost if your phone is taken, broken, or if someone forces you to delete it. Store copies in multiple places.</p>
+                        <h4>Safe storage options:</h4>
+                        <ul>
+                            <li><strong>Private cloud account the harasser doesn't know about:</strong> Create a new Gmail/Google account specifically for evidence — this is separate from your daily account. Upload all screenshots there immediately.</li>
+                            <li><strong>A trusted friend's phone:</strong> Send screenshots to one trusted person who can hold the evidence safely</li>
+                            <li><strong>Email to yourself:</strong> Email the screenshots to your private email account — this also creates a timestamped record</li>
+                            <li><strong>Printed copies:</strong> For very important evidence, print screenshots and keep them somewhere safe</li>
+                        </ul>
+                        <div class="dont-box">
+                            <h4>🚫 What NOT to do with evidence:</h4>
+                            <ul>
+                                <li>Don't store evidence only on a shared device — it may be accessed or deleted by the harasser</li>
+                                <li>Don't store it only on a cloud account the harasser has access to (shared Google Drive, family iCloud)</li>
+                                <li>Don't send evidence screenshots back to the harasser to "confront" them — this alerts them to what you have</li>
+                                <li>Don't post evidence publicly before filing a complaint — it may complicate your legal case</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="incident-log">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">📓</span>
+                        Document chronologically — your incident log
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>A written chronological record of events is often more useful than screenshots alone — it gives investigators and lawyers context about the pattern of harassment.</p>
+                        <h4>What to write in your incident log:</h4>
+
+                        <div class="evidence-checklist">
+                            <h3>📝 For each incident, record:</h3>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">📅</div>
+                                <div class="ev-check-text">
+                                    <strong>Date and time</strong>
+                                    <small>Be as specific as possible — "Tuesday 6 May 2026, approximately 11:30pm"</small>
+                                </div>
+                            </div>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">🌐</div>
+                                <div class="ev-check-text">
+                                    <strong>Platform / channel</strong>
+                                    <small>WhatsApp, Instagram DM, Facebook comment, email, phone call, etc.</small>
+                                </div>
+                            </div>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">👤</div>
+                                <div class="ev-check-text">
+                                    <strong>Sender details</strong>
+                                    <small>Username, phone number, email, or any other identifying information</small>
+                                </div>
+                            </div>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">📝</div>
+                                <div class="ev-check-text">
+                                    <strong>What happened — in your own words</strong>
+                                    <small>Describe what was sent, said, or done. Quote exact words where possible. Note your emotional response if relevant.</small>
+                                </div>
+                            </div>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">📸</div>
+                                <div class="ev-check-text">
+                                    <strong>Evidence reference</strong>
+                                    <small>Note which screenshot file corresponds to this incident (e.g., "Screenshot_20260506_113022.jpg")</small>
+                                </div>
+                            </div>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">👁️</div>
+                                <div class="ev-check-text">
+                                    <strong>Any witnesses</strong>
+                                    <small>Who else saw the message/post? Did anyone else receive similar messages?</small>
+                                </div>
+                            </div>
+                            <div class="ev-check-item">
+                                <div class="ev-check-icon">✅</div>
+                                <div class="ev-check-text">
+                                    <strong>Action taken</strong>
+                                    <small>Did you report it? Block? File a complaint? Note the report reference numbers from platforms and cybercrime.gov.in. Use the <a href="http://ssen-krad.github.io/takedown-resource-kit" target="_blank" rel="noopener">Takedown Resource Kit</a> to find the correct platform reporting links.</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tip-box" style="margin-top: 20px;">✅ <strong>Practical tip:</strong> Use a private note in Google Keep, Notes (iPhone), or a word document in your private cloud account. Start a new entry for every new incident. Don't wait to do it "later" — write it down while it's fresh.</div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="evidence-mistakes">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">⚠️</span>
+                        Common evidence mistakes — and how to avoid them
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <div class="dont-box">
+                            <h4>🚫 Mistakes that destroy cases:</h4>
+                            <ul>
+                                <li><strong>Deleting messages "to feel better"</strong> — completely understandable, but devastating to evidence. Block first, delete later (if at all).</li>
+                                <li><strong>Confronting the harasser before documenting</strong> — if they know you're building a case, they may delete their own evidence</li>
+                                <li><strong>Only saving screenshots to WhatsApp and not elsewhere</strong> — WhatsApp backups can be accessed by others or cleared</li>
+                                <li><strong>Waiting to report</strong> — content is often deleted within hours or days. Report and preserve simultaneously, not sequentially.</li>
+                                <li><strong>Not saving the URL</strong> — screenshots alone aren't enough for platform takedown requests; they need the exact URL</li>
+                                <li><strong>Editing or cropping screenshots</strong> — edited evidence can be challenged in court. Keep originals exactly as they are.</li>
+                            </ul>
+                        </div>
+                        <div class="tip-box">✅ The single most useful habit: every time you encounter harassment, take a screenshot immediately — before reading it fully, before deciding what to do. Capture first, process second.</div>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>🔒 Your Privacy is Our Priority:</strong> We do not use cookies or track our visitors in any way.</p>
+            <p style="font-size: 13px; margin-top: 14px; line-height: 1.6;"><strong>Disclaimer:</strong> This website is an information resource and provides general digital safety information. The content does not constitute legal advice. If you are in immediate danger, please contact local law enforcement (100) or the Women's Helpline (181).</p>
+            <p style="margin-top: 14px;">© 2026 SafeStep — Digital Safety Kit for Women. <a href="index.html">← Back to Home</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

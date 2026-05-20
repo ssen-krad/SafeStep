@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="My Safety Checklist — Track your digital safety actions across all 8 topics. Data saved privately on your device only.">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>My Safety Checklist — SafeStep</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <button id="quick-exit" onclick="quickExit()">Quick Exit →</button>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo"><span class="logo-icon">🛡️</span> Safe<span>Step</span></a>
+                        <nav>
+                <ul>
+                    <li><a href="index.html">All Guides</a></li>
+                    <li><a href="emergency.html" style="color: #C0392B; font-weight: 700;">🆘 Emergency Help</a></li>
+                    <li><a href="risk-check.html">Risk Check ✨</a></li>
+                    <li><a href="tracker.html">My Checklist ✅</a></li>
+                </ul>
+            </nav>
+            <div class="lang-toggle">
+                <a href="tracker.html">EN</a> | <a href="hi/tracker.html">हिं</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <span class="page-eyebrow">✅ My Safety Checklist</span>
+                <h2>Track Your Progress</h2>
+                <p>Tick off each step as you complete it. Your progress is saved only on this device — no one else can see it.</p>
+            </div>
+        </section>
+
+        <section class="tracker-section">
+            <div class="container">
+
+                <div class="tracker-progress-bar-wrap">
+                    <div class="tracker-progress-label">
+                        <span>Your progress: <strong><span id="tracker-count">0</span> of <span id="tracker-total">0</span></strong> steps completed</span>
+                        <span id="tracker-pct">0%</span>
+                    </div>
+                    <div class="tracker-progress-bar">
+                        <div id="tracker-fill"></div>
+                    </div>
+                </div>
+
+                <div class="tracker-list">
+
+                    <div class="tracker-group-title">🔍 Privacy Basics</div>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-perm-review" class="tracker-checkbox">
+                        Reviewed app permissions and removed unnecessary access
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-location-off" class="tracker-checkbox">
+                        Turned off "Always On" location for non-essential apps
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-camera-gps" class="tracker-checkbox">
+                        Disabled GPS location tagging in camera app
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-app-audit" class="tracker-checkbox">
+                        Completed full app audit and uninstalled unused apps
+                    </label>
+
+                    <div class="tracker-group-title">🔐 Account Security</div>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-strong-pw" class="tracker-checkbox">
+                        Changed weak passwords to strong ones (12+ characters)
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-2fa-google" class="tracker-checkbox">
+                        Turned on 2-step verification on Google / Gmail
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-2fa-social" class="tracker-checkbox">
+                        Turned on 2FA on Instagram, Facebook, and WhatsApp
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-recovery" class="tracker-checkbox">
+                        Checked that recovery email and phone number are mine alone
+                    </label>
+
+                    <div class="tracker-group-title">📲 Social Media Safety</div>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-insta-private" class="tracker-checkbox">
+                        Set Instagram account to Private
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-fb-friends" class="tracker-checkbox">
+                        Set Facebook posts to "Friends" only (not Public)
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-tag-review" class="tracker-checkbox">
+                        Enabled "Review tags before they appear on my profile"
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-wa-privacy" class="tracker-checkbox">
+                        Set WhatsApp profile, status and Last Seen to "My Contacts"
+                    </label>
+
+                    <div class="tracker-group-title">📱 Device Security</div>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-screen-lock" class="tracker-checkbox">
+                        Set a 6-digit PIN or fingerprint screen lock
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-encryption" class="tracker-checkbox">
+                        Verified that my phone is encrypted
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-repair-plan" class="tracker-checkbox">
+                        Know what to do before giving phone for repair (SIM, accounts, SD card)
+                    </label>
+
+                    <div class="tracker-group-title">🚩 Relationship Red Flags</div>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-rf-signs" class="tracker-checkbox">
+                        Read and understood signs of digital coercive control
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-airtag-check" class="tracker-checkbox">
+                        Checked bag and belongings for unknown Bluetooth trackers
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-shared-review" class="tracker-checkbox">
+                        Reviewed and assessed risks of any shared accounts
+                    </label>
+
+                    <div class="tracker-group-title">💬 Safe Messaging</div>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-signal-install" class="tracker-checkbox">
+                        Downloaded Signal for sensitive conversations
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-disappear-msgs" class="tracker-checkbox">
+                        Turned on disappearing messages for sensitive WhatsApp chats
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-wa-2step" class="tracker-checkbox">
+                        Enabled WhatsApp two-step verification (6-digit PIN)
+                    </label>
+
+                    <div class="tracker-group-title">🌱 Child Safety</div>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-family-link" class="tracker-checkbox">
+                        Set up Google Family Link or iPhone Screen Time for child's device
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-grooming-talk" class="tracker-checkbox">
+                        Had an age-appropriate online safety conversation with my child
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-childline" class="tracker-checkbox">
+                        Saved Childline number (1098) in my phone contacts
+                    </label>
+
+                    <div class="tracker-group-title">⚖️ Your Rights</div>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-rights-read" class="tracker-checkbox">
+                        Read the key IT Act sections that protect me
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-helpline-saved" class="tracker-checkbox">
+                        Saved Women's Helpline (181) and Police (100) in my contacts
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-cybercrime-portal" class="tracker-checkbox">
+                        Know how to file a complaint at cybercrime.gov.in
+                    </label>
+
+                    <div class="tracker-group-title">🆘 Emergency Preparedness</div>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-emergency-read" class="tracker-checkbox">
+                        Read the Emergency Help page — know the steps before you need them
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-helplines-saved" class="tracker-checkbox">
+                        Saved 181 (Women's Helpline), 100 (Police), and 1930 (Cyber Crime) in contacts
+                    </label>
+
+                    <div class="tracker-group-title">🇮🇳 India-Specific Threats</div>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-aadhaar-locked" class="tracker-checkbox">
+                        Locked Aadhaar biometric at uidai.gov.in
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-truecaller-unlisted" class="tracker-checkbox">
+                        Unlisted my number from Truecaller (truecaller.com/unlisting)
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-upi-rule" class="tracker-checkbox">
+                        Know the UPI rule: never enter PIN to "receive" money
+                    </label>
+
+                    <div class="tracker-group-title">👣 Digital Footprint</div>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-reverse-image" class="tracker-checkbox">
+                        Ran a reverse image search on my profile photo
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-google-self" class="tracker-checkbox">
+                        Googled my own name in a private browser window
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-gps-off" class="tracker-checkbox">
+                        Turned off GPS location tagging in camera app
+                    </label>
+
+                    <div class="tracker-group-title">🎭 Deepfake Defense</div>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-deepfake-read" class="tracker-checkbox">
+                        Read the Deepfake Defense guide — know what to do if targeted
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-private-insta" class="tracker-checkbox">
+                        Set Instagram to private to limit access to my photos
+                    </label>
+
+                    <div class="tracker-group-title">🎓 Student Safety</div>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-airdrop-contacts" class="tracker-checkbox">
+                        Set AirDrop to "Contacts Only" (iPhone) or checked Bluetooth settings
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-snapmap-ghost" class="tracker-checkbox">
+                        Enabled Ghost Mode on Snapchat Map
+                    </label>
+
+                    <div class="tracker-group-title">📁 Evidence Vault</div>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-evidence-read" class="tracker-checkbox">
+                        Read the Evidence Vault guide — know what to capture and how
+                    </label>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-private-cloud" class="tracker-checkbox">
+                        Set up a private cloud account for evidence storage (separate from daily account)
+                    </label>
+
+                    <div class="tracker-group-title">🔎 Risk Check</div>
+                    <label class="tracker-item">
+                        <input type="checkbox" id="t-quiz-done" class="tracker-checkbox">
+                        Completed the Privacy Risk Quiz and reviewed my action list
+                    </label>
+
+                    <button class="tracker-reset" id="tracker-reset">Reset all progress</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>🔒 Your Privacy is Our Priority:</strong> Your checklist progress is saved only in your browser on this device. We do not track or store any data.</p>
+            <p style="font-size: 13px; margin-top: 14px; line-height: 1.6;"><strong>Disclaimer:</strong> This website is an information resource and provides general digital safety information. The content does not constitute legal advice. If you are in immediate danger, please contact local law enforcement (100) or the Women's Helpline (181).</p>
+            <p style="margin-top: 14px;">© 2026 SafeStep — Digital Safety Kit for Women. <a href="index.html">← Back to Home</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Update percentage display
+        document.addEventListener('DOMContentLoaded', function() {
+            const totalEl = document.getElementById('tracker-total');
+            const pctEl = document.getElementById('tracker-pct');
+            const fillEl = document.getElementById('tracker-fill');
+            const countEl = document.getElementById('tracker-count');
+            const checkboxes = document.querySelectorAll('.tracker-checkbox');
+
+            function updatePct() {
+                const done = document.querySelectorAll('.tracker-checkbox:checked').length;
+                const total = checkboxes.length;
+                const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+                if (pctEl) pctEl.textContent = pct + '%';
+            }
+
+            checkboxes.forEach(function(cb) {
+                cb.addEventListener('change', updatePct);
+            });
+
+            updatePct();
+        });
+    </script>
+</body>
+</html>

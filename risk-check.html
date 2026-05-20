@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How exposed am I online? Take the free privacy risk quiz — get your Low/Medium/High risk score and a personalised action checklist. No data collected. SafeStep India.">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>Privacy Risk Check — SafeStep</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Quiz container */
+        .quiz-section { padding: 50px 0 80px; }
+        .quiz-wrap {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        /* Progress bar */
+        .quiz-progress-wrap {
+            margin-bottom: 32px;
+        }
+        .quiz-progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .quiz-progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 50px;
+            overflow: hidden;
+        }
+        #quiz-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50px;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* Question card */
+        .question-card {
+            background: var(--surface-color);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 36px 32px;
+            box-shadow: var(--shadow-sm);
+            display: none;
+        }
+        .question-card.active { display: block; animation: fadeIn 0.3s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        .q-number {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .q-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        .q-subtext {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        /* Answer buttons */
+        .q-answers {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        .q-btn {
+            padding: 16px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: var(--surface-color);
+            cursor: pointer;
+            font-family: var(--body-font);
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-color);
+            transition: all var(--transition);
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .q-btn:hover {
+            border-color: var(--primary-color);
+            background: var(--primary-light);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        .q-btn.yes { }
+        .q-btn.no { }
+
+        /* Results */
+        #quiz-result {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        .result-card {
+            background: var(--surface-color);
+            border-radius: var(--radius-lg);
+            padding: 40px 32px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 32px;
+        }
+        .result-icon { font-size: 64px; margin-bottom: 16px; line-height: 1; }
+        .result-label {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .result-score {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .result-summary {
+            font-size: 16px;
+            color: var(--text-color);
+            max-width: 500px;
+            margin: 0 auto 28px;
+            line-height: 1.7;
+        }
+        .result-low .result-label { color: #38A169; }
+        .result-low { border-top: 6px solid #38A169; }
+        .result-medium .result-label { color: #D97706; }
+        .result-medium { border-top: 6px solid #D97706; }
+        .result-high .result-label { color: #C0392B; }
+        .result-high { border-top: 6px solid #C0392B; }
+
+        /* Action list */
+        .result-actions {
+            background: var(--surface-color);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 28px 32px;
+            margin-bottom: 24px;
+        }
+        .result-actions h3 {
+            font-size: 18px;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .action-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+        }
+        .action-item:last-child { border-bottom: none; }
+        .action-icon { font-size: 20px; flex-shrink: 0; }
+        .action-text strong { color: var(--text-color); display: block; margin-bottom: 3px; font-size: 15px; }
+        .action-text a { color: var(--primary-color); font-weight: 600; font-size: 13px; }
+
+        .quiz-restart-btn {
+            display: block;
+            margin: 0 auto;
+            background: none;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 12px 28px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-family: var(--body-font);
+            font-size: 15px;
+            font-weight: 600;
+            transition: all var(--transition);
+        }
+        .quiz-restart-btn:hover { background: var(--primary-light); }
+
+        @media (max-width: 500px) {
+            .q-answers { grid-template-columns: 1fr; }
+            .question-card { padding: 24px 20px; }
+            .q-text { font-size: 18px; }
+            .result-card { padding: 28px 20px; }
+            .result-actions { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="quick-exit" onclick="quickExit()">Quick Exit →</button>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo"><span class="logo-icon">🛡️</span> Safe<span>Step</span></a>
+                        <nav>
+                <ul>
+                    <li><a href="index.html">All Guides</a></li>
+                    <li><a href="emergency.html" style="color: #C0392B; font-weight: 700;">🆘 Emergency Help</a></li>
+                    <li><a href="risk-check.html">Risk Check ✨</a></li>
+                    <li><a href="tracker.html">My Checklist ✅</a></li>
+                </ul>
+            </nav>
+            <div class="lang-toggle">
+                <a href="risk-check.html" class="active">EN</a> | <a href="hi/risk-check.html">हिं</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <span class="page-eyebrow">🔍 Interactive Quiz</span>
+                <h2>How Exposed Am I Online?</h2>
+                <p>12 quick questions. Get your privacy risk score and a personalised action list. No data sent anywhere — everything stays on your device.</p>
+            </div>
+        </section>
+
+        <section class="quiz-section">
+            <div class="container">
+                <div class="quiz-wrap">
+
+                    <div class="quiz-progress-wrap">
+                        <div class="quiz-progress-label">
+                            <span id="q-progress-text">Question 1 of 12</span>
+                            <span id="q-progress-pct">0%</span>
+                        </div>
+                        <div class="quiz-progress-bar"><div id="quiz-fill"></div></div>
+                    </div>
+
+                    <!-- Questions -->
+                    <div id="quiz-questions">
+
+                        <div class="question-card active" data-q="0">
+                            <div class="q-number">Question 1 of 12</div>
+                            <div class="q-text">Is your Instagram account public?</div>
+                            <div class="q-subtext">A public account means anyone — including people who don't follow you — can see all your photos, stories, and follower list.</div>
+                            <div class="q-answers">
+                                <button class="q-btn yes" onclick="answer(0,'yes')">😬 Yes, it's public</button>
+                                <button class="q-btn no" onclick="answer(0,'no')">✅ No, it's private</button>
+                            </div>
+                        </div>
+
+                        <div class="question-card" data-q="1">
+                            <div class="q-number">Question 2 of 12</div>
+                            <div class="q-text">Do you use the same username on multiple platforms?</div>
+                            <div class="q-subtext">Using the same handle on Instagram, Twitter, Reddit, and other platforms makes it easy to link all your accounts.</div>
+                            <div class="q-answers">
+                                <button class="q-btn yes" onclick="answer(1,'yes')">😬 Yes, same username</button>
+                                <button class="q-btn no" onclick="answer(1,'no')">✅ No, different usernames</button>
+                            </div>
+                        </div>
+
+                        <div class="question-card" data-q="2">
+                            <div class="q-number">Question 3 of 12</div>
+                            <div class="q-text">Is your phone number visible on your Facebook or Instagram profile?</div>
+                            <div class="q-subtext">Many people add their number during signup and forget it's visible to others.</div>
+                            <div class="q-answers">
+                                <button class="q-btn yes" onclick="answer(2,'yes')">😬 Yes / I'm not sure</button>
+                                <button class="q-btn no" onclick="answer(2,'no')">✅ No, it's hidden</button>
+                            </div>
+                        </div>
+
+                        <div class="question-card" data-q="3">
+                            <div class="q-number">Question 4 of 12</div>
+                            <div class="q-text">Do you have 2FA (two-step verification) turned on for Google and Instagram?</div>
+                            <div class="q-subtext">2FA adds a second verification step so that even if someone knows your password, they can't log in.</div>
+                            <div class="q-answers">
+                                <button class="q-btn yes" onclick="answer(3,'no')">✅ Yes, both are on</button>
+                                <button class="q-btn no" onclick="answer(3,'yes')">😬 No / Only one</button>
+                            </div>
+                        </div>
+
+                        <div class="question-card" data-q="4">
+                            <div class="q-number">Question 5 of 12</div>
+                            <div class="q-text">Do you add location tags to photos or stories regularly?</div>
+                            <div class="q-subtext">Location tags in posts can reveal your home, workplace, school, or daily routine to anyone who sees them.</div>
+                            <div class="q-answers">
+                                <button class="q-btn yes" onclick="answer(4,'yes')">😬 Yes, often</button>
+                                <button class="q-btn no" onclick="answer(4,'no')">✅ Rarely or never</button>
+                            </div>
+                        </div>
+
+                        <div class="question-card" data-q="5">
+                            <div class="q-number">Question 6 of 12</div>
+                            <div class="q-text">Is your WhatsApp profile photo visible to "Everyone"?</div>
+                            <div class="q-subtext">WhatsApp profile photos set to "Everyone" can be seen by anyone who has your number — including strangers who got it from a group.</div>
+                            <div class="q-answers">
+                                <button class="q-btn yes" onclick="answer(5,'yes')">😬 Yes / Not sure</button>
+                                <button class="q-btn no" onclick="answer(5,'no')">✅ No, contacts only</button>
+                            </div>
+                        </div>
+
+                        <div class="question-card" data-q="6">
+                            <div class="q-number">Question 7 of 12</div>
+                            <div class="q-text">Is your phone protected with a 6-digit PIN or stronger password?</div>
+                            <div class="q-subtext">A weak or no screen lock means anyone who picks up your phone has access to everything.</div>
+                            <div class="q-answers">
+                                <button class="q-btn yes" onclick="answer(6,'no')">✅ Yes, 6-digit PIN or stronger</button>
+                                <button class="q-btn no" onclick="answer(6,'yes')">😬 Pattern / 4-digit / No lock</button>
+                            </div>
+                        </div>
+
+                        <div class="question-card" data-q="7">
+                            <div class="q-number">Question 8 of 12</div>
+                            <div class="q-text">Have you ever shared an OTP with anyone over call or message?</div>
+                            <div class="q-subtext">Sharing OTPs is the most common way accounts are taken over in India. Banks and apps will never ask for your OTP.</div>
+                            <div class="q-answers">
+                                <button class="q-btn yes" onclick="answer(7,'yes')">😬 Yes, I have</button>
+                                <button class="q-btn no" onclick="answer(7,'no')">✅ Never</button>
+                            </div>
+                        </div>
+
+                        <div class="question-card" data-q="8">
+                            <div class="q-number">Question 9 of 12</div>
+                            <div class="q-text">Does your cloud backup (Google Photos / iCloud) auto-sync to an account someone else has access to?</div>
+                            <div class="q-subtext">Shared Google/iCloud accounts mean all your photos and files are visible to the account co-owner.</div>
+                            <div class="q-answers">
+                                <button class="q-btn yes" onclick="answer(8,'yes')">😬 Yes / Not sure</button>
+                                <button class="q-btn no" onclick="answer(8,'no')">✅ No, it's my own private account</button>
+                            </div>
+                        </div>
+
+                        <div class="question-card" data-q="9">
+                            <div class="q-number">Question 10 of 12</div>
+                            <div class="q-text">Have you checked Google search results for your own name recently?</div>
+                            <div class="q-subtext">Doing this in a private/incognito window shows you what strangers can find about you when they search your name.</div>
+                            <div class="q-answers">
+                                <button class="q-btn yes" onclick="answer(9,'no')">✅ Yes, and I've reviewed it</button>
+                                <button class="q-btn no" onclick="answer(9,'yes')">😬 No / Not in a long time</button>
+                            </div>
+                        </div>
+
+                        <div class="question-card" data-q="10">
+                            <div class="q-number">Question 11 of 12</div>
+                            <div class="q-text">Does your phone have location tagging enabled for the camera app?</div>
+                            <div class="q-subtext">If yes, every photo stores your exact GPS coordinates in hidden metadata — which can be extracted if the photo file is shared.</div>
+                            <div class="q-answers">
+                                <button class="q-btn yes" onclick="answer(10,'yes')">😬 Yes / I'm not sure</button>
+                                <button class="q-btn no" onclick="answer(10,'no')">✅ No, it's turned off</button>
+                            </div>
+                        </div>
+
+                        <div class="question-card" data-q="11">
+                            <div class="q-number">Question 12 of 12</div>
+                            <div class="q-text">Have you reviewed app permissions in the last 6 months?</div>
+                            <div class="q-subtext">Many apps request more permissions than they need — including access to your contacts, microphone, camera, and location.</div>
+                            <div class="q-answers">
+                                <button class="q-btn yes" onclick="answer(11,'no')">✅ Yes, recently reviewed</button>
+                                <button class="q-btn no" onclick="answer(11,'yes')">😬 No / Never checked</button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Results -->
+                    <div id="quiz-result">
+                        <div class="result-card" id="result-card">
+                            <div class="result-icon" id="result-icon"></div>
+                            <div class="result-label" id="result-label"></div>
+                            <div class="result-score" id="result-score"></div>
+                            <div class="result-summary" id="result-summary"></div>
+                        </div>
+
+                        <div class="result-actions" id="result-actions">
+                            <h3>✅ Your personalised action list</h3>
+                            <div id="action-list"></div>
+                        </div>
+
+                        <div style="text-align:center;margin-bottom:32px;">
+                            <button class="quiz-restart-btn" onclick="restartQuiz()">🔄 Retake quiz</button>
+                        </div>
+
+                        <div class="tip-box">
+                            <strong>✅ Next step:</strong> Use our <a href="tracker.html">Safety Checklist</a> to track which protections you've completed. Every item you tick makes you safer.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>🔒 Your Privacy is Our Priority:</strong> This quiz runs entirely in your browser. No answers are sent to any server. No data is stored about you.</p>
+            <p style="font-size: 13px; margin-top: 14px; line-height: 1.6;"><strong>Disclaimer:</strong> This website is an information resource and provides general digital safety information. The content does not constitute legal advice. If you are in immediate danger, please contact local law enforcement (100) or the Women's Helpline (181).</p>
+            <p style="margin-top: 14px;">© 2026 SafeStep — Digital Safety Kit for Women. <a href="index.html">← Back to Home</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Quiz logic
+        const TOTAL_Q = 12;
+        let current = 0;
+        let riskPoints = 0; // higher = more risk
+        let yesAnswers = []; // indices of risky answers
+
+        const ACTIONS = [
+            { idx: 0,  icon: '📲', text: 'Make your Instagram account Private', guide: 'social-media-safety.html#visibility', label: 'Instagram Privacy guide' },
+            { idx: 1,  icon: '👤', text: 'Use different usernames on different platforms', guide: 'digital-footprint.html#username-reuse', label: 'Digital Footprint guide' },
+            { idx: 2,  icon: '📞', text: 'Hide your phone number on Facebook and Instagram', guide: 'digital-footprint.html#exposed-contact', label: 'How to hide contact info' },
+            { idx: 3,  icon: '🔐', text: 'Turn on 2FA for Google and Instagram', guide: 'account-security.html#2fa', label: 'How to enable 2FA' },
+            { idx: 4,  icon: '📍', text: 'Stop adding location tags to posts and stories', guide: 'social-media-safety.html#location-posts', label: 'Location safety guide' },
+            { idx: 5,  icon: '💬', text: 'Set WhatsApp profile photo to "My Contacts"', guide: 'social-media-safety.html#visibility', label: 'WhatsApp privacy settings' },
+            { idx: 6,  icon: '🔒', text: 'Set a 6-digit PIN or fingerprint screen lock', guide: 'device-security.html#screen-lock', label: 'Screen lock guide' },
+            { idx: 7,  icon: '🔢', text: 'Read our OTP fraud guide — never share OTPs again', guide: 'india-threats.html#otp-fraud', label: 'OTP fraud guide' },
+            { idx: 8,  icon: '☁️', text: 'Check your cloud backup account — make sure it\'s private', guide: 'student-safety.html#cloud-photo-leaks', label: 'Cloud safety guide' },
+            { idx: 9,  icon: '🌐', text: 'Google your own name in a private window and review the results', guide: 'digital-footprint.html#google-visibility', label: 'Reduce Google visibility' },
+            { idx: 10, icon: '📷', text: 'Turn off GPS location tagging in your camera app', guide: 'digital-footprint.html#photo-metadata', label: 'Photo metadata guide' },
+            { idx: 11, icon: '⚙️', text: 'Review and restrict app permissions on your phone', guide: 'privacy-basics.html', label: 'App permissions guide' },
+        ];
+
+        function answer(qIndex, risk) {
+            if (risk === 'yes') {
+                riskPoints++;
+                yesAnswers.push(qIndex);
+            }
+            current++;
+            updateProgress();
+            if (current < TOTAL_Q) {
+                showQuestion(current);
+            } else {
+                showResult();
+            }
+        }
+
+        function showQuestion(idx) {
+            document.querySelectorAll('.question-card').forEach(c => c.classList.remove('active'));
+            document.querySelector('[data-q="' + idx + '"]').classList.add('active');
+        }
+
+        function updateProgress() {
+            const pct = Math.round((current / TOTAL_Q) * 100);
+            document.getElementById('quiz-fill').style.width = pct + '%';
+            document.getElementById('q-progress-text').textContent = current < TOTAL_Q
+                ? 'Question ' + (current + 1) + ' of ' + TOTAL_Q
+                : 'Complete!';
+            document.getElementById('q-progress-pct').textContent = pct + '%';
+        }
+
+        function showResult() {
+            document.getElementById('quiz-questions').style.display = 'none';
+            const resultEl = document.getElementById('quiz-result');
+            resultEl.style.display = 'block';
+
+            const card = document.getElementById('result-card');
+            const icon = document.getElementById('result-icon');
+            const label = document.getElementById('result-label');
+            const score = document.getElementById('result-score');
+            const summary = document.getElementById('result-summary');
+
+            const risky = riskPoints;
+            const safe = TOTAL_Q - risky;
+
+            score.textContent = safe + ' of 12 protective habits in place · ' + risky + ' areas to improve';
+
+            if (risky === 0) {
+                card.className = 'result-card result-low';
+                icon.textContent = '🛡️';
+                label.textContent = 'Low Risk — Great work!';
+                summary.textContent = 'You have strong digital safety habits. Keep reviewing your settings periodically as apps and platforms change their defaults.';
+            } else if (risky <= 4) {
+                card.className = 'result-card result-medium';
+                icon.textContent = '⚠️';
+                label.textContent = 'Medium Risk — Some gaps to fix';
+                summary.textContent = 'You\'re doing well in some areas but there are a few gaps that could expose you. Work through the action list below — most take under 5 minutes.';
+            } else {
+                card.className = 'result-card result-high';
+                icon.textContent = '🚨';
+                label.textContent = 'High Risk — Action needed';
+                summary.textContent = 'Several important protections are not in place. The good news: almost all of these can be fixed today with the steps below. Start with the first three — they make the biggest difference.';
+            }
+
+            // Build action list
+            const actionList = document.getElementById('action-list');
+            actionList.innerHTML = '';
+            if (yesAnswers.length === 0) {
+                actionList.innerHTML = '<p style="color:var(--success-color);font-weight:600;">🎉 No immediate actions needed — you\'re well protected! Review our guides to stay up to date.</p>';
+            } else {
+                yesAnswers.forEach(idx => {
+                    const a = ACTIONS[idx];
+                    const div = document.createElement('div');
+                    div.className = 'action-item';
+                    div.innerHTML = '<div class="action-icon">' + a.icon + '</div><div class="action-text"><strong>' + a.text + '</strong><a href="' + a.guide + '">→ ' + a.label + '</a></div>';
+                    actionList.appendChild(div);
+                });
+            }
+        }
+
+        function restartQuiz() {
+            current = 0;
+            riskPoints = 0;
+            yesAnswers = [];
+            document.getElementById('quiz-questions').style.display = 'block';
+            document.getElementById('quiz-result').style.display = 'none';
+            document.querySelectorAll('.question-card').forEach(c => c.classList.remove('active'));
+            document.querySelector('[data-q="0"]').classList.add('active');
+            updateProgress();
+        }
+    </script>
+</body>
+</html>

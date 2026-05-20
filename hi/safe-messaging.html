@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="सुरक्षित मैसेजिंग — एंड-टू-एंड एन्क्रिप्शन, Signal vs WhatsApp vs SMS तुलना, और गायब होने वाले मैसेज।">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <title>सुरक्षित मैसेजिंग — SafeStep</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <button id="quick-exit" onclick="quickExit()">तुरंत बाहर निकलें →</button>
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo"><span class="logo-icon">🛡️</span> Safe<span>Step</span></a>
+                        <nav>
+                <ul>
+                    <li><a href="index.html">सभी गाइड</a></li>
+                    <li><a href="../emergency.html" style="color: #C0392B; font-weight: 700;">🆘 Emergency Help</a></li>
+                    <li><a href="../risk-check.html">Risk Check ✨</a></li>
+                    <li><a href="tracker.html">मेरी चेकलिस्ट ✅</a></li>
+                </ul>
+            </nav>
+            <div class="lang-toggle"><a href="../safe-messaging.html">EN</a> | <a href="safe-messaging.html" class="active">हिं</a></div>
+        </div>
+    </header>
+    <main>
+        <section class="page-header">
+            <div class="container">
+
+                <h2>सुरक्षित मैसेजिंग</h2>
+                <p>सभी मैसेजिंग ऐप्स समान रूप से निजी नहीं हैं। "एन्क्रिप्शन" का वास्तव में क्या मतलब है और कौन सा ऐप आपको सबसे अच्छी सुरक्षा देता है — यहाँ जानें।</p>
+            </div>
+        </section>
+        <section class="accordion-section">
+            <div class="container">
+
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🔐</span>
+                        एंड-टू-एंड एन्क्रिप्शन क्या है? (सरल भाषा में)
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>कल्पना करें आप एक पत्र लिखती हैं, एक बक्से में बंद करती हैं, और केवल जिसे भेज रही हैं उसके पास चाबी है। डाक सेवा (ऐप कंपनी) भी अंदर नहीं देख सकती। यही है <strong>एंड-टू-एंड एन्क्रिप्शन (E2EE)</strong>।</p>
+                        <ul>
+                            <li>आपका मैसेज भेजते ही स्क्रैम्बल ("एन्क्रिप्टेड") हो जाता है</li>
+                            <li>इंटरनेट पर एन्क्रिप्टेड यात्रा करता है — बीच में कोई नहीं पढ़ सकता</li>
+                            <li>केवल प्राप्तकर्ता के डिवाइस पर खुलता है ("डिक्रिप्ट")</li>
+                            <li>ऐप कंपनी (WhatsApp, Signal) भी नहीं पढ़ सकती</li>
+                        </ul>
+                        <div class="warning-box">
+                            <strong>⚠️ साधारण SMS एन्क्रिप्टेड नहीं होते।</strong> आपका फोन कैरियर, सरकार, और सही टूल वाला कोई भी आपके SMS पढ़ सकता है।
+                        </div>
+                    </div>
+                </details>
+
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">📊</span>
+                        Signal vs WhatsApp vs साधारण SMS — कौन सबसे सुरक्षित?
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr><th>विशेषता</th><th>Signal</th><th>WhatsApp</th><th>साधारण SMS</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>एंड-टू-एंड एन्क्रिप्टेड?</td><td class="check">✅ हाँ (हमेशा)</td><td class="check">✅ हाँ (डिफ़ॉल्ट)</td><td class="cross">❌ नहीं</td></tr>
+                                <tr><td>कंपनी मैसेज पढ़ सकती है?</td><td class="check">✅ नहीं (open-source)</td><td class="partial">⚠️ नहीं कहती, पर Meta के पास है</td><td class="cross">❌ कैरियर पढ़ सकता है</td></tr>
+                                <tr><td>मेटाडेटा एकत्र करता है?</td><td class="check">✅ न्यूनतम</td><td class="cross">❌ हाँ — किससे, कब, कितनी बार</td><td class="cross">❌ पूरे लॉग</td></tr>
+                                <tr><td>गायब होने वाले मैसेज?</td><td class="check">✅ हाँ</td><td class="check">✅ हाँ</td><td class="cross">❌ नहीं</td></tr>
+                                <tr><td>Open-source (जाँचने योग्य)?</td><td class="check">✅ हाँ</td><td class="cross">❌ नहीं</td><td class="cross">❌ नहीं</td></tr>
+                            </tbody>
+                        </table>
+                        <div class="tip-box">
+                            <strong>✅ सिफारिश:</strong> संवेदनशील बातचीत के लिए <strong>Signal</strong> उपयोग करें। रोज़मर्रा के लिए WhatsApp SMS से बहुत बेहतर है।
+                        </div>
+                        <p><a href="https://signal.org/download/" target="_blank" rel="noopener noreferrer">Signal मुफ़्त डाउनलोड करें →</a></p>
+                    </div>
+                </details>
+
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">⏳</span>
+                        गायब होने वाले मैसेज — कब और कैसे उपयोग करें
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>गायब होने वाले मैसेज एक निश्चित समय (24 घंटे, 7 दिन) के बाद अपने आप डिलीट हो जाते हैं।</p>
+                        <h4>कैसे चालू करें:</h4>
+                        <ul>
+                            <li><strong>WhatsApp:</strong> चैट खोलें → संपर्क का नाम टैप करें → Disappearing Messages → अवधि चुनें</li>
+                            <li><strong>Signal:</strong> चैट खोलें → संपर्क का नाम → Disappearing Messages → टाइमर सेट करें</li>
+                        </ul>
+                        <div class="warning-box">
+                            <strong>⚠️ महत्वपूर्ण सीमाएं:</strong> गायब होने वाले मैसेज दूसरे व्यक्ति को स्क्रीनशॉट लेने से नहीं रोकते। Signal स्क्रीनशॉट की सूचना देता है, WhatsApp नहीं।
+                        </div>
+                    </div>
+                </details>
+
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">📸</span>
+                        अगर कोई आपकी चैट का स्क्रीनशॉट ले तो?
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>एक बार मैसेज भेजने के बाद आप यह पूरी तरह नियंत्रित नहीं कर सकतीं कि प्राप्तकर्ता उसके साथ क्या करता है।</p>
+                        <h4>आपके अधिकार:</h4>
+                        <ul>
+                            <li>अगर कोई आपके निजी मैसेज को शर्मिंदा या परेशान करने के लिए सार्वजनिक करता है, तो यह <strong>IPC धारा 509</strong> के तहत शिकायत योग्य है।</li>
+                            <li>बिना सहमति के अंतरंग फोटो/मैसेज शेयर करना <strong>IT Act धारा 66E और 67A</strong> के तहत दंडनीय है।</li>
+                        </ul>
+                        <h4>अगर ऐसा हो तो:</h4>
+                        <ul>
+                            <li>सबूत के रूप में स्क्रीनशॉट लें (तारीख दिखे)</li>
+                            <li>प्लेटफ़ॉर्म पर तुरंत रिपोर्ट करें</li>
+                            <li><a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a> पर शिकायत दर्ज करें</li>
+                        </ul>
+                        <div class="tip-box">
+                            <strong>✅ बिना सहमति छवि हटाने के लिए:</strong> <a href="https://github.com/ssen-krad/takedown-resource-kit" target="_blank" rel="noopener noreferrer">Takedown Resource Kit</a> देखें।
+                        </div>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="container">
+            <p><strong>🔒 आपकी गोपनीयता हमारी प्राथमिकता है:</strong> हम कोई कुकीज़ या ट्रैकर उपयोग नहीं करते हैं।</p>
+            <p style="font-size: 13px; margin-top: 14px; line-height: 1.6;"><strong>अस्वीकरण (Disclaimer):</strong> यह वेबसाइट केवल एक सूचना संसाधन है और सामान्य डिजिटल सुरक्षा जानकारी प्रदान करती है। इसकी सामग्री कानूनी सलाह नहीं है। यदि आप तत्काल खतरे में हैं, तो कृपया स्थानीय पुलिस (100) या महिला हेल्पलाइन (181) से संपर्क करें।</p>
+            <p style="margin-top: 14px;">© 2026 SafeStep — Digital Safety Kit for Women. <a href="index.html">← होम पर वापस जाएं</a></p>
+        </div>
+    </footer>
+    <script src="../script.js"></script>
+</body>
+</html>

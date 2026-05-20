@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="मैं ऑनलाइन कितना सुरक्षित हूं? नि:शुल्क गोपनीयता जोखिम प्रश्नोत्तरी (Privacy Risk Quiz) लें — अपना निम्न/मध्यम/उच्च (Low/Medium/High) जोखिम स्कोर और एक व्यक्तिगत एक्शन चेकलिस्ट प्राप्त करें। कोई डेटा एकत्र नहीं किया जाता। SafeStep भारत।">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <title>प्राइवेसी रिस्क चेक (Privacy Risk Check) — SafeStep</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Quiz container */
+        .quiz-section { padding: 50px 0 80px; }
+        .quiz-wrap {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        /* Progress bar */
+        .quiz-progress-wrap {
+            margin-bottom: 32px;
+        }
+        .quiz-progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .quiz-progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 50px;
+            overflow: hidden;
+        }
+        #quiz-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50px;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* Question card */
+        .question-card {
+            background: var(--surface-color);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 36px 32px;
+            box-shadow: var(--shadow-sm);
+            display: none;
+        }
+        .question-card.active { display: block; animation: fadeIn 0.3s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        .q-number {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .q-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        .q-subtext {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        /* Answer buttons */
+        .q-answers {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        .q-btn {
+            padding: 16px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: var(--surface-color);
+            cursor: pointer;
+            font-family: var(--body-font);
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-color);
+            transition: all var(--transition);
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .q-btn:hover {
+            border-color: var(--primary-color);
+            background: var(--primary-light);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        .q-btn.yes { }
+        .q-btn.no { }
+
+        /* Results */
+        #quiz-result {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        .result-card {
+            background: var(--surface-color);
+            border-radius: var(--radius-lg);
+            padding: 40px 32px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 32px;
+        }
+        .result-icon { font-size: 64px; margin-bottom: 16px; line-height: 1; }
+        .result-label {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .result-score {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .result-summary {
+            font-size: 16px;
+            color: var(--text-color);
+            max-width: 500px;
+            margin: 0 auto 28px;
+            line-height: 1.7;
+        }
+        .result-low .result-label { color: #38A169; }
+        .result-low { border-top: 6px solid #38A169; }
+        .result-medium .result-label { color: #D97706; }
+        .result-medium { border-top: 6px solid #D97706; }
+        .result-high .result-label { color: #C0392B; }
+        .result-high { border-top: 6px solid #C0392B; }
+
+        /* Action list */
+        .result-actions {
+            background: var(--surface-color);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 28px 32px;
+            margin-bottom: 24px;
+        }
+        .result-actions h3 {
+            font-size: 18px;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .action-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+        }
+        .action-item:last-child { border-bottom: none; }
+        .action-icon { font-size: 20px; flex-shrink: 0; }
+        .action-text strong { color: var(--text-color); display: block; margin-bottom: 3px; font-size: 15px; }
+        .action-text a { color: var(--primary-color); font-weight: 600; font-size: 13px; }
+
+        .quiz-restart-btn {
+            display: block;
+            margin: 0 auto;
+            background: none;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 12px 28px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-family: var(--body-font);
+            font-size: 15px;
+            font-weight: 600;
+            transition: all var(--transition);
+        }
+        .quiz-restart-btn:hover { background: var(--primary-light); }
+
+        @media (max-width: 500px) {
+            .q-answers { grid-template-columns: 1fr; }
+            .question-card { padding: 24px 20px; }
+            .q-text { font-size: 18px; }
+            .result-card { padding: 28px 20px; }
+            .result-actions { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="quick-exit" onclick="quickExit()">तुरंत बाहर निकलें →</button>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo"><span class="logo-icon">🛡️</span> Safe<span>Step</span></a>
+                        <nav>
+                <ul>
+                    <li><a href="index.html">सभी गाइड</a></li>
+                    <li><a href="emergency.html" style="color: #C0392B; font-weight: 700;">🆘 आपातकालीन सहायता</a></li>
+                    <li><a href="risk-check.html" class="active">रिस्क चेक ✨</a></li>
+                    <li><a href="tracker.html">मेरी चेकलिस्ट ✅</a></li>
+                </ul>
+            </nav>
+            <div class="lang-toggle">
+                <a href="../risk-check.html">EN</a> | <a href="risk-check.html" class="active">हिं</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <span class="page-eyebrow">🔍 इंटरएक्टिव क्विज़</span>
+                <h2>मैं ऑनलाइन कितना एक्सपोज़्ड (Exposed) हूँ?</h2>
+                <p>12 छोटे प्रश्न। अपना गोपनीयता जोखिम (privacy risk) स्कोर और एक व्यक्तिगत एक्शन सूची (action list) प्राप्त करें। कोई डेटा कहीं नहीं भेजा जाता — सब कुछ आपके डिवाइस पर ही रहता है।</p>
+            </div>
+        </section>
+
+        <section class="quiz-section">
+            <div class="container">
+                <div class="quiz-wrap">
+
+                    <div class="quiz-progress-wrap">
+                        <div class="quiz-progress-label">
+                            <span id="q-progress-text">12 में से प्रश्न 1</span>
+                            <span id="q-progress-pct">0%</span>
+                        </div>
+                        <div class="quiz-progress-bar"><div id="quiz-fill"></div></div>
+                    </div>
+
+                    <!-- Questions -->
+                    <div id="quiz-questions">
+
+                        <div class="question-card active" data-q="0">
+                            <div class="q-number">12 में से प्रश्न 1</div>
+                            <div class="q-text">क्या आपका Instagram अकाउंट सार्वजनिक (Public) है?</div>
+                            <div class="q-subtext">सार्वजनिक अकाउंट का मतलब है कि कोई भी — जिनमें वे लोग भी शामिल हैं जो आपको फ़ॉलो नहीं करते — आपकी सभी तस्वीरें, स्टोरीज़ और फ़ॉलोअर लिस्ट देख सकता है।</div>
+                            <div class="q-answers">
+                                <button class="q-btn yes" onclick="answer(0,'yes')">😬 हाँ, यह सार्वजनिक (Public) है</button>
+                                <button class="q-btn no" onclick="answer(0,'no')">✅ नहीं, यह निजी (Private) है</button>
+                            </div>
+                        </div>
+
+                        <div class="question-card" data-q="1">
+                            <div class="q-number">12 में से प्रश्न 2</div>
+                            <div class="q-text">क्या आप कई प्लेटफॉर्म्स पर एक ही यूज़रनेम का उपयोग करते हैं?</div>
+                            <div class="q-subtext">Instagram, Twitter, Reddit और अन्य प्लेटफॉर्म्स पर एक ही हैंडल का उपयोग करना आपके सभी अकाउंट्स को लिंक करना आसान बनाता है।</div>
+                            <div class="q-answers">
+                                <button class="q-btn yes" onclick="answer(1,'yes')">😬 हाँ, एक ही यूज़रनेम</button>
+                                <button class="q-btn no" onclick="answer(1,'no')">✅ नहीं, अलग-अलग यूज़रनेम</button>
+                            </div>
+                        </div>
+
+                        <div class="question-card" data-q="2">
+                            <div class="q-number">12 में से प्रश्न 3</div>
+                            <div class="q-text">क्या आपका फोन नंबर आपकी Facebook या Instagram प्रोफ़ाइल पर दिखाई देता है?</div>
+                            <div class="q-subtext">कई लोग साइनअप के दौरान अपना नंबर जोड़ते हैं और भूल जाते हैं कि यह दूसरों को दिखाई देता है।</div>
+                            <div class="q-answers">
+                                <button class="q-btn yes" onclick="answer(2,'yes')">😬 हाँ / मुझे पक्का पता नहीं</button>
+                                <button class="q-btn no" onclick="answer(2,'no')">✅ नहीं, यह छिपा हुआ है</button>
+                            </div>
+                        </div>
+
+                        <div class="question-card" data-q="3">
+                            <div class="q-number">12 में से प्रश्न 4</div>
+                            <div class="q-text">क्या आपने Google और Instagram के लिए 2FA (टू-स्टेप वेरिफिकेशन) चालू किया है?</div>
+                            <div class="q-subtext">2FA एक दूसरा वेरिफिकेशन चरण (step) जोड़ता है ताकि कोई आपका पासवर्ड जानने के बाद भी लॉग इन न कर सके।</div>
+                            <div class="q-answers">
+                                <button class="q-btn yes" onclick="answer(3,'no')">✅ हाँ, दोनों चालू हैं</button>
+                                <button class="q-btn no" onclick="answer(3,'yes')">😬 नहीं / केवल एक</button>
+                            </div>
+                        </div>
+
+                        <div class="question-card" data-q="4">
+                            <div class="q-number">12 में से प्रश्न 5</div>
+                            <div class="q-text">क्या आप नियमित रूप से पोस्ट या स्टोरीज़ में लोकेशन टैग (location tags) जोड़ते हैं?</div>
+                            <div class="q-subtext">पोस्ट में लोकेशन टैग आपके घर, कार्यस्थल, स्कूल या दिनचर्या (daily routine) को उसे देखने वाले किसी भी व्यक्ति के सामने प्रकट कर सकते हैं।</div>
+                            <div class="q-answers">
+                                <button class="q-btn yes" onclick="answer(4,'yes')">😬 हाँ, अक्सर</button>
+                                <button class="q-btn no" onclick="answer(4,'no')">✅ शायद ही कभी या कभी नहीं</button>
+                            </div>
+                        </div>
+
+                        <div class="question-card" data-q="5">
+                            <div class="q-number">12 में से प्रश्न 6</div>
+                            <div class="q-text">क्या आपकी WhatsApp प्रोफ़ाइल फ़ोटो "सभी" (Everyone) को दिखाई देती है?</div>
+                            <div class="q-subtext">"Everyone" पर सेट की गई WhatsApp प्रोफ़ाइल फ़ोटो कोई भी व्यक्ति देख सकता है जिसके पास आपका नंबर है — जिनमें वे अजनबी भी शामिल हैं जिन्हें यह किसी ग्रुप से मिला है।</div>
+                            <div class="q-answers">
+                                <button class="q-btn yes" onclick="answer(5,'yes')">😬 हाँ / पक्का पता नहीं</button>
+                                <button class="q-btn no" onclick="answer(5,'no')">✅ नहीं, केवल मेरे संपर्क (My Contacts)</button>
+                            </div>
+                        </div>
+
+                        <div class="question-card" data-q="6">
+                            <div class="q-number">12 में से प्रश्न 7</div>
+                            <div class="q-text">क्या आपका फ़ोन 6-अंकीय (6-digit) पिन या उससे मज़बूत पासवर्ड से सुरक्षित है?</div>
+                            <div class="q-subtext">कमज़ोर या बिना स्क्रीन लॉक का मतलब है कि जो कोई भी आपका फ़ोन उठाता है, उसके पास सब कुछ तक पहुँच (access) है।</div>
+                            <div class="q-answers">
+                                <button class="q-btn yes" onclick="answer(6,'no')">✅ हाँ, 6-अंकीय पिन या उससे मज़बूत</button>
+                                <button class="q-btn no" onclick="answer(6,'yes')">😬 पैटर्न / 4-अंकीय / कोई लॉक नहीं</button>
+                            </div>
+                        </div>
+
+                        <div class="question-card" data-q="7">
+                            <div class="q-number">12 में से प्रश्न 8</div>
+                            <div class="q-text">क्या आपने कभी कॉल या संदेश पर किसी के साथ OTP साझा किया है?</div>
+                            <div class="q-subtext">OTP साझा करना भारत में अकाउंट हैक होने का सबसे आम तरीका है। बैंक और ऐप कभी भी आपका OTP नहीं मांगेंगे।</div>
+                            <div class="q-answers">
+                                <button class="q-btn yes" onclick="answer(7,'yes')">😬 हाँ, मैंने किया है</button>
+                                <button class="q-btn no" onclick="answer(7,'no')">✅ कभी नहीं</button>
+                            </div>
+                        </div>
+
+                        <div class="question-card" data-q="8">
+                            <div class="q-number">12 में से प्रश्न 9</div>
+                            <div class="q-text">क्या आपका क्लाउड बैकअप (Google Photos / iCloud) स्वचालित रूप से ऐसे अकाउंट से सिंक होता है जिस तक किसी और की पहुंच हो?</div>
+                            <div class="q-subtext">साझा (Shared) Google/iCloud अकाउंट्स का मतलब है कि आपकी सभी तस्वीरें और फाइलें अकाउंट के सह-मालिक (co-owner) को दिखाई देती हैं।</div>
+                            <div class="q-answers">
+                                <button class="q-btn yes" onclick="answer(8,'yes')">😬 हाँ / पक्का पता नहीं</button>
+                                <button class="q-btn no" onclick="answer(8,'no')">✅ नहीं, यह मेरा अपना निजी अकाउंट है</button>
+                            </div>
+                        </div>
+
+                        <div class="question-card" data-q="9">
+                            <div class="q-number">12 में से प्रश्न 10</div>
+                            <div class="q-text">क्या आपने हाल ही में अपना नाम Google सर्च परिणामों में जांचा है?</div>
+                            <div class="q-subtext">निजी/इनकॉग्निटो (private/incognito) विंडो में ऐसा करने से आपको पता चलता है कि जब अजनबी आपका नाम खोजते हैं तो उन्हें आपके बारे में क्या मिल सकता है।</div>
+                            <div class="q-answers">
+                                <button class="q-btn yes" onclick="answer(9,'no')">✅ हाँ, और मैंने इसकी समीक्षा की है</button>
+                                <button class="q-btn no" onclick="answer(9,'yes')">😬 नहीं / लंबे समय से नहीं</button>
+                            </div>
+                        </div>
+
+                        <div class="question-card" data-q="10">
+                            <div class="q-number">12 में से प्रश्न 11</div>
+                            <div class="q-text">क्या आपके फ़ोन में कैमरा ऐप के लिए लोकेशन टैगिंग (location tagging) चालू (enabled) है?</div>
+                            <div class="q-subtext">यदि हाँ, तो प्रत्येक फ़ोटो आपके सटीक GPS निर्देशांक (coordinates) को छिपे हुए मेटाडेटा में संग्रहीत करती है — जिसे फ़ोटो फ़ाइल साझा किए जाने पर निकाला जा सकता है।</div>
+                            <div class="q-answers">
+                                <button class="q-btn yes" onclick="answer(10,'yes')">😬 हाँ / मुझे पक्का पता नहीं</button>
+                                <button class="q-btn no" onclick="answer(10,'no')">✅ नहीं, यह बंद (Turned off) है</button>
+                            </div>
+                        </div>
+
+                        <div class="question-card" data-q="11">
+                            <div class="q-number">12 में से प्रश्न 12</div>
+                            <div class="q-text">क्या आपने पिछले 6 महीनों में ऐप अनुमतियों (app permissions) की समीक्षा की है?</div>
+                            <div class="q-subtext">कई ऐप अपनी ज़रूरत से ज़्यादा अनुमतियाँ माँगते हैं — जिसमें आपके संपर्क (contacts), माइक्रोफ़ोन, कैमरा और लोकेशन तक पहुँच शामिल है।</div>
+                            <div class="q-answers">
+                                <button class="q-btn yes" onclick="answer(11,'no')">✅ हाँ, हाल ही में समीक्षा की गई</button>
+                                <button class="q-btn no" onclick="answer(11,'yes')">😬 नहीं / कभी जांच नहीं की</button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Results -->
+                    <div id="quiz-result">
+                        <div class="result-card" id="result-card">
+                            <div class="result-icon" id="result-icon"></div>
+                            <div class="result-label" id="result-label"></div>
+                            <div class="result-score" id="result-score"></div>
+                            <div class="result-summary" id="result-summary"></div>
+                        </div>
+
+                        <div class="result-actions" id="result-actions">
+                            <h3>✅ आपकी व्यक्तिगत एक्शन सूची (Action list)</h3>
+                            <div id="action-list"></div>
+                        </div>
+
+                        <div style="text-align:center;margin-bottom:32px;">
+                            <button class="quiz-restart-btn" onclick="restartQuiz()">🔄 फिर से क्विज़ लें</button>
+                        </div>
+
+                        <div class="tip-box">
+                            <strong>✅ अगला कदम:</strong> हमारी <a href="tracker.html">सुरक्षा चेकलिस्ट</a> का उपयोग यह ट्रैक करने के लिए करें कि आपने कौन सी सुरक्षा पूरी कर ली है। आपके द्वारा टिक की गई प्रत्येक चीज़ आपको सुरक्षित बनाती है।
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>🔒 आपकी गोपनीयता हमारी प्राथमिकता है:</strong> यह क्विज़ पूरी तरह से आपके ब्राउज़र में चलता है। कोई भी उत्तर किसी सर्वर पर नहीं भेजा जाता है। आपके बारे में कोई डेटा संग्रहीत (stored) नहीं किया जाता है।</p>
+            <p style="font-size: 13px; margin-top: 14px; line-height: 1.6;"><strong>अस्वीकरण (Disclaimer):</strong> यह वेबसाइट केवल एक सूचना संसाधन है और सामान्य डिजिटल सुरक्षा जानकारी प्रदान करती है। इसकी सामग्री कानूनी सलाह नहीं है। यदि आप तत्काल खतरे में हैं, तो कृपया स्थानीय पुलिस (100) या महिला हेल्पलाइन (181) से संपर्क करें।</p>
+            <p style="margin-top: 14px;">© 2026 SafeStep — Digital Safety Kit for Women. <a href="index.html">← होम पर वापस जाएं</a></p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+        // Quiz logic
+        const TOTAL_Q = 12;
+        let current = 0;
+        let riskPoints = 0; // higher = more risk
+        let yesAnswers = []; // indices of risky answers
+
+        const ACTIONS = [
+            { idx: 0,  icon: '📲', text: 'अपना Instagram अकाउंट निजी (Private) बनाएं', guide: 'social-media-safety.html#visibility', label: 'Instagram प्राइवेसी गाइड' },
+            { idx: 1,  icon: '👤', text: 'विभिन्न प्लेटफार्मों पर अलग-अलग यूज़रनेम का प्रयोग करें', guide: 'digital-footprint.html#username-reuse', label: 'डिजिटल फुटप्रिंट गाइड' },
+            { idx: 2,  icon: '📞', text: 'Facebook और Instagram पर अपना फोन नंबर छिपाएं', guide: 'digital-footprint.html#exposed-contact', label: 'संपर्क जानकारी कैसे छिपाएं' },
+            { idx: 3,  icon: '🔐', text: 'Google और Instagram के लिए 2FA चालू करें', guide: 'account-security.html#2fa', label: '2FA कैसे इनेबल करें' },
+            { idx: 4,  icon: '📍', text: 'पोस्ट और स्टोरीज़ में लोकेशन टैग जोड़ना बंद करें', guide: 'social-media-safety.html#location-posts', label: 'लोकेशन सुरक्षा गाइड' },
+            { idx: 5,  icon: '💬', text: 'WhatsApp प्रोफ़ाइल फ़ोटो को "My Contacts" पर सेट करें', guide: 'social-media-safety.html#visibility', label: 'WhatsApp प्राइवेसी सेटिंग्स' },
+            { idx: 6,  icon: '🔒', text: '6-अंकीय पिन या फिंगरप्रिंट स्क्रीन लॉक सेट करें', guide: 'device-security.html#screen-lock', label: 'स्क्रीन लॉक गाइड' },
+            { idx: 7,  icon: '🔢', text: 'हमारी OTP धोखाधड़ी गाइड पढ़ें — OTP कभी साझा न करें', guide: 'india-threats.html#otp-fraud', label: 'OTP धोखाधड़ी गाइड' },
+            { idx: 8,  icon: '☁️', text: 'अपना क्लाउड बैकअप अकाउंट जांचें — सुनिश्चित करें कि यह निजी है', guide: 'student-safety.html#cloud-photo-leaks', label: 'क्लाउड सुरक्षा गाइड' },
+            { idx: 9,  icon: '🌐', text: 'एक प्राइवेट विंडो में Google पर अपना नाम खोजें और परिणामों की समीक्षा करें', guide: 'digital-footprint.html#google-visibility', label: 'Google विजिबिलिटी कम करें' },
+            { idx: 10, icon: '📷', text: 'अपने कैमरा ऐप में GPS लोकेशन टैगिंग बंद करें', guide: 'digital-footprint.html#photo-metadata', label: 'फ़ोटो मेटाडेटा गाइड' },
+            { idx: 11, icon: '⚙️', text: 'अपने फ़ोन पर ऐप अनुमतियों (app permissions) की समीक्षा करें और उन्हें प्रतिबंधित करें', guide: 'privacy-basics.html', label: 'ऐप अनुमतियाँ गाइड' },
+        ];
+
+        function answer(qIndex, risk) {
+            if (risk === 'yes') {
+                riskPoints++;
+                yesAnswers.push(qIndex);
+            }
+            current++;
+            updateProgress();
+            if (current < TOTAL_Q) {
+                showQuestion(current);
+            } else {
+                showResult();
+            }
+        }
+
+        function showQuestion(idx) {
+            document.querySelectorAll('.question-card').forEach(c => c.classList.remove('active'));
+            document.querySelector('[data-q="' + idx + '"]').classList.add('active');
+        }
+
+        function updateProgress() {
+            const pct = Math.round((current / TOTAL_Q) * 100);
+            document.getElementById('quiz-fill').style.width = pct + '%';
+            document.getElementById('q-progress-text').textContent = current < TOTAL_Q
+                ? '12 में से प्रश्न ' + (current + 1)
+                : 'पूरा हुआ!';
+            document.getElementById('q-progress-pct').textContent = pct + '%';
+        }
+
+        function showResult() {
+            document.getElementById('quiz-questions').style.display = 'none';
+            const resultEl = document.getElementById('quiz-result');
+            resultEl.style.display = 'block';
+
+            const card = document.getElementById('result-card');
+            const icon = document.getElementById('result-icon');
+            const label = document.getElementById('result-label');
+            const score = document.getElementById('result-score');
+            const summary = document.getElementById('result-summary');
+
+            const risky = riskPoints;
+            const safe = TOTAL_Q - risky;
+
+            score.textContent = safe + ' जगहें सुरक्षित हैं · ' + risky + ' क्षेत्रों में सुधार की आवश्यकता है';
+
+            if (risky === 0) {
+                card.className = 'result-card result-low';
+                icon.textContent = '🛡️';
+                label.textContent = 'कम जोखिम (Low Risk) — बहुत बढ़िया!';
+                summary.textContent = 'आपकी डिजिटल सुरक्षा की आदतें मज़बूत हैं। समय-समय पर अपनी सेटिंग्स की समीक्षा करते रहें क्योंकि ऐप्स और प्लेटफ़ॉर्म अपने डिफ़ॉल्ट (defaults) बदलते रहते हैं।';
+            } else if (risky <= 4) {
+                card.className = 'result-card result-medium';
+                icon.textContent = '⚠️';
+                label.textContent = 'मध्यम जोखिम (Medium Risk) — कुछ कमियों को दूर करना होगा';
+                summary.textContent = 'आप कुछ क्षेत्रों में अच्छा कर रहे हैं, लेकिन कुछ कमियां हैं जो आपको खतरे में डाल सकती हैं। नीचे दी गई एक्शन सूची (action list) के अनुसार काम करें — ज़्यादातर में 5 मिनट से भी कम समय लगता है।';
+            } else {
+                card.className = 'result-card result-high';
+                icon.textContent = '🚨';
+                label.textContent = 'उच्च जोखिम (High Risk) — कार्रवाई आवश्यक है';
+                summary.textContent = 'कई महत्वपूर्ण सुरक्षा उपाय लागू नहीं हैं। अच्छी खबर: नीचे दिए गए चरणों के साथ इनमें से लगभग सभी को आज ही ठीक किया जा सकता है। पहले तीन से शुरू करें — वे सबसे बड़ा अंतर लाते हैं।';
+            }
+
+            // Build action list
+            const actionList = document.getElementById('action-list');
+            actionList.innerHTML = '';
+            if (yesAnswers.length === 0) {
+                actionList.innerHTML = '<p style="color:var(--success-color);font-weight:600;">🎉 किसी तत्काल कार्रवाई की आवश्यकता नहीं है — आप अच्छी तरह से सुरक्षित हैं! अपडेट रहने के लिए हमारी गाइड की समीक्षा करें।</p>';
+            } else {
+                yesAnswers.forEach(idx => {
+                    const a = ACTIONS[idx];
+                    const div = document.createElement('div');
+                    div.className = 'action-item';
+                    div.innerHTML = '<div class="action-icon">' + a.icon + '</div><div class="action-text"><strong>' + a.text + '</strong><a href="' + a.guide + '">→ ' + a.label + '</a></div>';
+                    actionList.appendChild(div);
+                });
+            }
+        }
+
+        function restartQuiz() {
+            current = 0;
+            riskPoints = 0;
+            yesAnswers = [];
+            document.getElementById('quiz-questions').style.display = 'block';
+            document.getElementById('quiz-result').style.display = 'none';
+            document.querySelectorAll('.question-card').forEach(c => c.classList.remove('active'));
+            document.querySelector('[data-q="0"]').classList.add('active');
+            updateProgress();
+        }
+    </script>
+</body>
+</html>

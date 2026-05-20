@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Device Security — Lock your phone properly, understand encryption, and protect your data before repairs or handing your phone to anyone.">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>Device Security — SafeStep</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <button id="quick-exit" onclick="quickExit()">Quick Exit →</button>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo"><span class="logo-icon">🛡️</span> Safe<span>Step</span></a>
+                        <nav>
+                <ul>
+                    <li><a href="index.html">All Guides</a></li>
+                    <li><a href="emergency.html" style="color: #C0392B; font-weight: 700;">🆘 Emergency Help</a></li>
+                    <li><a href="risk-check.html">Risk Check ✨</a></li>
+                    <li><a href="tracker.html">My Checklist ✅</a></li>
+                </ul>
+            </nav>
+            <div class="lang-toggle">
+                <a href="device-security.html">EN</a> | <a href="hi/device-security.html">हिं</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+
+                <h2>Device Security</h2>
+                <p>Your phone contains your entire life. Make sure it's protected — even when it leaves your hands.</p>
+            </div>
+        </section>
+
+        <section class="accordion-section">
+            <div class="container">
+
+                <details class="accordion-item" id="screen-lock">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🔒</span>
+                        Setting a proper screen lock
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>A screen lock is the door to your phone. Without one, anyone who picks up your phone has full access to everything — your messages, photos, bank apps, everything.</p>
+                        <h4>Types of screen locks (from weakest to strongest):</h4>
+                        <ul>
+                            <li><strong>Swipe only</strong> — No protection at all. Anyone can open your phone.</li>
+                            <li><strong>Pattern</strong> — Moderate. Smudges on the screen can reveal the pattern. Avoid.</li>
+                            <li><strong>4-digit PIN</strong> — Better, but short. Use if pattern is your only other option.</li>
+                            <li><strong>6-digit PIN</strong> — Good. Hard to guess, easy to remember.</li>
+                            <li><strong>Fingerprint or Face ID</strong> — Very convenient and strong. But be aware: someone can force you to unlock with your finger while you sleep or under pressure.</li>
+                            <li><strong>Strong password</strong> — Strongest option. Combine with fingerprint for convenience.</li>
+                        </ul>
+                        <div class="tip-box">
+                            <strong>✅ Action step:</strong> <em>Settings → Security (or Face ID &amp; Passcode on iPhone) → Screen Lock</em>. Set a 6-digit PIN at minimum. Enable fingerprint as a convenience layer on top.
+                        </div>
+                        <div class="warning-box">
+                            <strong>⚠️ Never share your PIN</strong> with a partner, parent, or anyone else. If they know it, they have unrestricted access to everything on your phone.
+                        </div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="encryption">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🛡️</span>
+                        What is phone encryption and how to check yours
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p><strong>Encryption</strong> scrambles all the data on your phone so that it becomes unreadable to anyone who doesn't have your PIN or password. Even if someone physically removes your phone's memory chip, they can't read your photos, messages, or files.</p>
+                        <h4>Is your phone already encrypted?</h4>
+                        <ul>
+                            <li><strong>iPhone:</strong> All iPhones are encrypted automatically when you set a passcode. Nothing extra needed.</li>
+                            <li><strong>Android (new phones):</strong> Most Android phones sold after 2016 are encrypted by default. To check: <em>Settings → Security → Encryption &amp; credentials</em>. It should say "Encrypted".</li>
+                            <li><strong>Older Android phones:</strong> You may need to enable it manually: <em>Settings → Security → Encrypt phone</em>. Warning: this can take 1–2 hours and your phone must be charged above 80%.</li>
+                        </ul>
+                        <div class="tip-box">
+                            <strong>✅ Important:</strong> Encryption only works when your phone is locked. This is why having a strong screen lock is essential — encryption + screen lock together make your data very difficult to access.
+                        </div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="repair">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🔧</span>
+                        What to do before giving your phone for repair
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>Phone repair shops are a common source of privacy violations. Technicians may copy your photos, read your messages, or even install monitoring software. Here's how to protect yourself.</p>
+                        <ol class="step-list">
+                            <li><strong>Back up your data first:</strong> Use Google Drive or your computer to back up your photos, contacts, and documents before handing over the phone.</li>
+                            <li><strong>Log out of all accounts:</strong> Sign out of Gmail, Instagram, WhatsApp, banking apps, and any other sensitive accounts before handing over the phone.</li>
+                            <li><strong>Remove your SIM card</strong> before giving the phone for repair. Your SIM is linked to your phone number and bank OTPs.</li>
+                            <li><strong>Remove your memory card (SD card)</strong> if your phone has one. This is where photos are usually stored.</li>
+                            <li><strong>Note your IMEI number</strong> before giving it away: dial <em>*#06#</em> on any phone to see the IMEI. Keep this in case the phone is returned damaged or tampered with.</li>
+                            <li><strong>Stay nearby</strong> if possible — don't leave the phone overnight at a shop unless absolutely necessary.</li>
+                        </ol>
+                        <div class="tip-box">
+                            <strong>✅ After getting your phone back:</strong> Check installed apps (look for anything new), check your Google account's "Recent activity" for any unusual sign-ins, and change your passwords if you're unsure.
+                        </div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="selling">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">📦</span>
+                        How to safely delete data before selling or gifting a phone
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>Simply deleting your photos or doing a regular factory reset is NOT enough — deleted data can be recovered using free tools. Here's how to do it properly.</p>
+                        <h4>Steps to safely wipe your Android phone:</h4>
+                        <ol class="step-list">
+                            <li>Back up all data you want to keep to Google Drive or a computer.</li>
+                            <li>Remove your SIM card and SD card.</li>
+                            <li>Sign out of your Google account: <em>Settings → Accounts → Google → Remove account</em>.</li>
+                            <li>Disable Factory Reset Protection (FRP): <em>Settings → Accounts → Remove all accounts</em>.</li>
+                            <li>Go to <em>Settings → General Management → Reset → Factory data reset → Reset</em>.</li>
+                            <li>After reset, <strong>encrypt the phone again</strong> before the reset completes — this overwrites any residual data.</li>
+                        </ol>
+                        <h4>For iPhone:</h4>
+                        <ol class="step-list">
+                            <li>Back up to iCloud or your computer.</li>
+                            <li>Sign out of iCloud: <em>Settings → [Your name] → Sign Out</em>. This disables Activation Lock.</li>
+                            <li>Go to <em>Settings → General → Transfer or Reset iPhone → Erase All Content and Settings</em>.</li>
+                        </ol>
+                        <div class="warning-box">
+                            <strong>⚠️ Never sell or gift a phone that still has your SIM, accounts, or personal data on it.</strong> Even well-meaning recipients may accidentally access your private information.
+                        </div>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>🔒 Your Privacy is Our Priority:</strong> We do not use cookies or track our visitors in any way.</p>
+            <p style="font-size: 13px; margin-top: 14px; line-height: 1.6;"><strong>Disclaimer:</strong> This website is an information resource and provides general digital safety information. The content does not constitute legal advice. If you are in immediate danger, please contact local law enforcement (100) or the Women's Helpline (181).</p>
+            <p style="margin-top: 14px;">© 2026 SafeStep — Digital Safety Kit for Women. <a href="index.html">← Back to Home</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Deepfake defense toolkit — detect AI morphing, watermark your photos, report deepfakes, know your legal rights, and recover emotionally. SafeStep India guide.">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>Deepfake Defense — SafeStep</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <button id="quick-exit" onclick="quickExit()">Quick Exit →</button>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo"><span class="logo-icon">🛡️</span> Safe<span>Step</span></a>
+                        <nav>
+                <ul>
+                    <li><a href="index.html">All Guides</a></li>
+                    <li><a href="emergency.html" style="color: #C0392B; font-weight: 700;">🆘 Emergency Help</a></li>
+                    <li><a href="risk-check.html">Risk Check ✨</a></li>
+                    <li><a href="tracker.html">My Checklist ✅</a></li>
+                </ul>
+            </nav>
+            <div class="lang-toggle">
+                <a href="deepfake-defense.html" class="active">EN</a> | <a href="hi/deepfake-defense.html">हिं</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <span class="page-eyebrow">🎭 Deepfake Defense Toolkit</span>
+                <h2>If your image has been faked or morphed</h2>
+                <p>AI-generated images do not mean "nobody will believe you." You have more power than they want you to think.</p>
+            </div>
+        </section>
+
+        <section class="accordion-section">
+            <div class="container">
+
+                <div class="red-flag-box" style="margin-bottom: 32px;">
+                    🚨 <strong>If you are currently being threatened with deepfakes/morphed images:</strong> Go to our <a href="emergency.html">Emergency Help page</a> first for immediate steps. Come back here for the full toolkit.
+                </div>
+
+                <details class="accordion-item" id="what-is-deepfake" open>
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🤖</span>
+                        What are deepfakes and morphed images?
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p><strong>Morphing</strong> is the older technique — someone takes your real photo and digitally edits it to place your face on an explicit or embarrassing image. It's been possible with basic software for years.</p>
+                        <p><strong>Deepfakes</strong> use AI to create very realistic fake videos or images. The AI is trained on photos of your face (even just a few public photos are enough) and generates new images or videos where your face appears in situations you were never in.</p>
+                        <h4>How easy is it to create one?</h4>
+                        <ul>
+                            <li>Basic morphing tools are freely available and require minimal skill</li>
+                            <li>Deepfake apps like "FaceSwap" tools are widely shared in Telegram groups</li>
+                            <li>Someone with 10–20 photos of your face and a free tool can create convincing fakes in minutes</li>
+                        </ul>
+                        <h4>The most important thing to understand:</h4>
+                        <div class="tip-box">✅ <strong>Fake images are not evidence of what you did.</strong> They are evidence of what the creator did. Police, cybercrime cells, and courts are increasingly familiar with these tools. A deepfake can be technically identified as fabricated. "It looks real" does not mean "anyone will believe it" — especially when you have your original photos and a clear denial.</div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="detect-deepfake">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🔬</span>
+                        How to detect AI morphing and deepfakes
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>You may not need to identify this yourself — investigators can do it. But knowing the signs can help you respond confidently.</p>
+                        <h4>Visual signs of morphing or AI generation:</h4>
+                        <ul>
+                            <li><strong>Inconsistent lighting</strong> — the face may be lit differently from the body or background</li>
+                            <li><strong>Blurring around the hairline</strong> — where the face meets the hair is often the weakest point in face-swap edits</li>
+                            <li><strong>Unnatural eye movement</strong> — in deepfake videos, blinking may be unnatural or the eyes may not track correctly</li>
+                            <li><strong>Teeth and ears</strong> — AI often struggles with teeth details and ear shapes</li>
+                            <li><strong>Skin texture inconsistency</strong> — the face may look unnaturally smooth compared to the rest of the image</li>
+                            <li><strong>Background artifacts</strong> — objects near the face may look warped or smeared</li>
+                        </ul>
+                        <h4>Tools you can use:</h4>
+                        <ul>
+                            <li><a href="https://deepware.ai" target="_blank" rel="noopener noreferrer">Deepware.ai</a> — free deepfake video scanner</li>
+                            <li><a href="https://illuminarty.ai" target="_blank" rel="noopener noreferrer">Illuminarty.ai</a> — detects AI-generated images</li>
+                            <li>Microsoft's <a href="https://www.microsoft.com/en-us/ai/ai-for-health" target="_blank" rel="noopener noreferrer">Video Authenticator</a> — for video deepfakes</li>
+                        </ul>
+                        <div class="tip-box">✅ For legal purposes, a forensic digital expert can formally certify that an image is fabricated. This is admissible in Indian courts. Ask your cybercrime officer about this.</div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="watermark-photos">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🔏</span>
+                        How to watermark your photos for protection
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>Watermarking your photos before sharing can help prove the original is yours — and deter misuse.</p>
+                        <h4>Visible watermark (deters casual misuse):</h4>
+                        <ul>
+                            <li>Add your name or "@handle" as semi-transparent text to photos you share publicly</li>
+                            <li>Android/iPhone: Use free apps like <strong>PhotoMarks</strong>, <strong>iWatermark</strong>, or the built-in Snapseed text tool</li>
+                            <li>Position the watermark over a part of the image that's hard to crop out</li>
+                        </ul>
+                        <h4>Invisible metadata watermark (for legal evidence):</h4>
+                        <ul>
+                            <li>Keep the original, unedited version of every photo on your phone or a private cloud — with the original timestamp intact</li>
+                            <li>The original EXIF metadata (date, device, location) on your photo proves you took it first</li>
+                            <li>Never post the highest-resolution version of a photo publicly — save the best quality original for yourself</li>
+                        </ul>
+                        <div class="tip-box">✅ <strong>Best practice:</strong> For any photo you're concerned about sharing, send a lower-resolution version to platforms and keep the full-quality original only on your private device. The quality difference can help establish provenance if needed.</div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="deepfake-response">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🆘</span>
+                        What to do if you've been deepfaked — step by step
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <ol class="step-list">
+                            <li><strong>Do not pay or comply with demands.</strong> Paying confirms to the attacker that you will pay, and they will demand more.</li>
+                            <li><strong>Preserve evidence first:</strong> Screenshot the fake content, the threat messages, and the sender's profile. Note the URL. Do not delete anything yet.</li>
+                            <li><strong>Report to the platform:</strong> Instagram, Facebook, X/Twitter, and YouTube all have reporting categories for non-consensual intimate imagery — deepfakes and morphed images are included. Report directly on the platform for the fastest removal. Use the <a href="http://ssen-krad.github.io/takedown-resource-kit" target="_blank" rel="noopener">Takedown Resource Kit</a> to easily find the direct reporting links for each platform.</li>
+                            <li><strong>File at cybercrime.gov.in:</strong> Go to the National Cyber Crime Reporting Portal and file under "Report Anonymous" for sexual content, or "Report Other Cybercrime" for threats and blackmail.</li>
+                            <li><strong>Tell one trusted person</strong> — isolation is the attacker's goal. Breaking it is your first act of resistance.</li>
+                            <li><strong>Contact iCall (9152987821)</strong> for confidential psychological support.</li>
+                        </ol>
+                        <div class="tip-box">✅ You do not need to face this alone and you do not need to have a lawyer before filing a police report. Any police station can register an FIR for cybercrime — they will then route it to the cyber cell.</div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="deepfake-legal">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">⚖️</span>
+                        Your legal rights in India — deepfakes and morphing
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>Indian law covers deepfakes and morphed images under several provisions:</p>
+                        <ul>
+                            <li><strong>IT Act Section 66E (Violation of Privacy):</strong> Capturing, publishing, or transmitting private images — including AI-generated ones — without consent. Up to 3 years imprisonment and ₹2 lakh fine.</li>
+                            <li><strong>IT Act Section 67A (Publishing Sexually Explicit Material):</strong> Creating or sharing explicit content involving a real person without consent, including AI-generated images. Up to 5 years and ₹10 lakh fine for first offence.</li>
+                            <li><strong>IPC Section 499/500 (Defamation):</strong> If the fake content damages your reputation, you can file a civil defamation suit in addition to the criminal complaint.</li>
+                            <li><strong>IPC Section 507 (Criminal Intimidation by Anonymous Communication):</strong> If threats were made anonymously, this adds additional charges against the perpetrator.</li>
+                        </ul>
+                        <div class="tip-box">✅ In 2023, the Indian government explicitly directed platforms to remove deepfake content within 24 hours of a complaint under IT Rules 2021. Platforms that don't comply lose their "safe harbour" protection and can be held liable.</div>
+                        <div class="warning-box">⚠️ <strong>Disclaimer:</strong> This is a simplified summary for awareness. Consult a lawyer or <a href="your-rights.html">see our Your Rights page</a> for organisations that provide free legal aid in cybercrime cases.</div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="deepfake-emotional">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">💜</span>
+                        Emotional support — "nobody will believe me"
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>The most powerful weapon a deepfake attacker has is the fear that people will believe the fake. Let's address that directly.</p>
+                        <h4>The truth about how people respond to deepfakes:</h4>
+                        <ul>
+                            <li><strong>People who know you will almost always believe you</strong> when you say it's fake — because they know your character and context</li>
+                            <li><strong>Strangers who see the content</strong> are often more sceptical of explicit content than you expect — especially given how common fake content is</li>
+                            <li><strong>Law enforcement and courts</strong> are increasingly trained on AI-generated content and can verify authenticity through forensic analysis</li>
+                        </ul>
+                        <h4>Practical emotional steps:</h4>
+                        <ul>
+                            <li><strong>Don't search compulsively</strong> for the fake content — each time you find it, the psychological harm compounds</li>
+                            <li><strong>Tell one trusted person first</strong> — their response will usually help ground you in the reality that people who know you will support you</li>
+                            <li><strong>Write down what happened</strong> in a private journal or note — it helps organise your thoughts and creates a chronological record</li>
+                            <li><strong>Limit how much time you spend on this</strong> each day — set a "this is my evidence gathering/reporting time" and then step away for your mental health</li>
+                        </ul>
+                        <div class="tip-box">📞 <strong>iCall (TISS):</strong> 9152987821 — Free, confidential counselling. Mon–Sat 8am–10pm. They have counsellors specifically trained in technology-facilitated sexual abuse.</div>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>🔒 Your Privacy is Our Priority:</strong> We do not use cookies or track our visitors in any way.</p>
+            <p style="font-size: 13px; margin-top: 14px; line-height: 1.6;"><strong>Disclaimer:</strong> This website is an information resource and provides general digital safety information. The content does not constitute legal advice. If you are in immediate danger, please contact local law enforcement (100) or the Women's Helpline (181).</p>
+            <p style="margin-top: 14px;">© 2026 SafeStep — Digital Safety Kit for Women. <a href="index.html">← Back to Home</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

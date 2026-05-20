@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="गोपनीयता की बुनियाद — ऐप अनुमतियाँ, लोकेशन शेयरिंग, और डेटा संग्रह। सरल भाषा में महिलाओं के लिए गाइड।">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <title>गोपनीयता की बुनियाद — SafeStep</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <button id="quick-exit" onclick="quickExit()">तुरंत बाहर निकलें →</button>
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo"><span class="logo-icon">🛡️</span> Safe<span>Step</span></a>
+                        <nav>
+                <ul>
+                    <li><a href="index.html">सभी गाइड</a></li>
+                    <li><a href="../emergency.html" style="color: #C0392B; font-weight: 700;">🆘 Emergency Help</a></li>
+                    <li><a href="../risk-check.html">Risk Check ✨</a></li>
+                    <li><a href="tracker.html">मेरी चेकलिस्ट ✅</a></li>
+                </ul>
+            </nav>
+            <div class="lang-toggle"><a href="../privacy-basics.html">EN</a> | <a href="privacy-basics.html" class="active">हिं</a></div>
+        </div>
+    </header>
+    <main>
+        <section class="page-header">
+            <div class="container">
+
+                <h2>गोपनीयता की बुनियाद</h2>
+                <p>ऐप्स आपके बारे में जितना आप सोचते हैं उससे कहीं ज़्यादा जानते हैं। यहाँ बताया गया है कि नियंत्रण कैसे वापस लें।</p>
+            </div>
+        </section>
+        <section class="accordion-section">
+            <div class="container">
+
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">📋</span>
+                        ऐप अनुमतियाँ (Permissions) का वास्तव में क्या मतलब है?
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>जब कोई ऐप "कैमरा / संपर्क / लोकेशन की अनुमति दें?" पूछता है — यह एक <strong>अनुमति अनुरोध</strong> है। नियंत्रण आपके हाथ में है। आप "नहीं" कह सकती हैं।</p>
+                        <h4>सामान्य अनुमतियाँ और उनका मतलब:</h4>
+                        <ul>
+                            <li><strong>📍 लोकेशन</strong> — ऐप देख सकता है आप दुनिया में कहाँ हैं। एक शॉपिंग ऐप को इसकी ज़रूरत नहीं। मैप ऐप को है।</li>
+                            <li><strong>📷 कैमरा</strong> — ऐप आपके फोन से फोटो/वीडियो ले सकता है। केवल कैमरा और वीडियो-कॉल ऐप्स को दें।</li>
+                            <li><strong>🎤 माइक्रोफ़ोन</strong> — ऐप आपके माइक से सुन सकता है। वॉइस असिस्टेंट और कॉल ऐप्स को चाहिए। गेम को नहीं।</li>
+                            <li><strong>📒 संपर्क (Contacts)</strong> — ऐप आपके सभी सेव नंबर पढ़ सकता है। अधिकांश ऐप्स को इसकी ज़रूरत नहीं।</li>
+                            <li><strong>📂 फ़ाइलें / स्टोरेज</strong> — ऐप आपके फोन पर फ़ाइलें पढ़ और सेव कर सकता है।</li>
+                            <li><strong>📱 फोन / कॉल लॉग्स</strong> — ऐप देख सकता है आप किसे कॉल करती हैं। यह बहुत संवेदनशील है।</li>
+                        </ul>
+                        <div class="tip-box">
+                            <strong>✅ अभी करें:</strong> <em>Settings → Apps → [App का नाम] → Permissions</em> खोलें। हर ऐप की अनुमतियाँ जाँचें। जो ज़रूरी न लगे, हटा दें।
+                        </div>
+                        <div class="warning-box">
+                            <strong>⚠️ नियम:</strong> अगर कोई ऐप ऐसी अनुमति माँग रहा है जिसका उसके काम से कोई संबंध नहीं — यह खतरे का संकेत है। मना करें।
+                        </div>
+                    </div>
+                </details>
+
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">📍</span>
+                        लोकेशन शेयरिंग — आपको कौन देख सकता है?
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>आपका फोन लगातार आपकी लोकेशन ट्रैक करता है — और कई ऐप्स बिना आपको बताए यह जानकारी साझा करते हैं।</p>
+                        <h4>लोकेशन शेयर होने के तरीके:</h4>
+                        <ul>
+                            <li><strong>फोटो में GPS डेटा (EXIF):</strong> जब आप फोटो खींचती हैं, आपका फोन उसमें आपके सटीक GPS निर्देशांक छुपा देता है। अगर वह फोटो किसी को भेजी, तो वह आपका पता जान सकता है। इसे बंद करें: Camera Settings → Location Tags → Off।</li>
+                            <li><strong>WhatsApp Live Location:</strong> लाइव लोकेशन शेयर करने का मतलब है दूसरा व्यक्ति आपको रियल टाइम में चलते देख सकता है। केवल पूर्ण विश्वसनीय व्यक्ति को शेयर करें।</li>
+                            <li><strong>Google Family / Find My (Apple):</strong> अगर किसी ने ये ऐप्स आपके फोन पर सेट किए हैं, तो वे हर समय आपकी लोकेशन देख सकते हैं।</li>
+                        </ul>
+                        <div class="tip-box">
+                            <strong>✅ अभी करें:</strong> <em>Settings → Location</em> खोलें। गैर-ज़रूरी ऐप्स को "Only while using" या "Denied" करें। कभी "Always" न रखें जब तक नेविगेशन के लिए ज़रूरी न हो।
+                        </div>
+                    </div>
+                </details>
+
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🗂️</span>
+                        ऐप्स आपके बारे में क्या डेटा इकट्ठा करते हैं?
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>अधिकांश मुफ़्त ऐप्स आपका डेटा इकट्ठा करके विज्ञापनदाताओं को बेचकर पैसा कमाते हैं।</p>
+                        <ul>
+                            <li><strong>आप क्या खोजती हैं</strong> — हर सर्च क्वेरी</li>
+                            <li><strong>आप क्या खरीदती हैं</strong> — खरीदारी, ब्राउज़ की गई वस्तुएं</li>
+                            <li><strong>आप कहाँ जाती हैं</strong> — घर, काम, मंदिर, अस्पताल</li>
+                            <li><strong>आप किससे बात करती हैं</strong> — संपर्क, कॉल की अवधि</li>
+                            <li><strong>आपके डिवाइस की जानकारी</strong> — फोन मॉडल, बैटरी, पास के WiFi नेटवर्क</li>
+                        </ul>
+                        <h4>आप क्या कर सकती हैं?</h4>
+                        <ul>
+                            <li>संवेदनशील खोज के लिए DuckDuckGo या Firefox Focus ब्राउज़र उपयोग करें</li>
+                            <li>Facebook या Google से लॉगिन करने से बचें — इससे सारा डेटा आपस में जुड़ जाता है</li>
+                            <li>Android: <em>Settings → Privacy → Ads → Opt out of Ads Personalisation</em></li>
+                            <li>iPhone: <em>Settings → Privacy → Tracking → Allow Apps to Request to Track → बंद</em></li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🔎</span>
+                        अपने इंस्टॉल ऐप्स की जाँच कैसे करें
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>एक त्वरित ऐप ऑडिट में 10 मिनट लगते हैं और आपकी गोपनीयता बहुत बेहतर हो सकती है।</p>
+                        <ol class="step-list">
+                            <li><strong>Settings → Apps</strong> खोलें।</li>
+                            <li>हर ऐप पर नज़र डालें। सोचें: "क्या मैं इसे उपयोग करती हूँ? क्या मैंने इसे इंस्टॉल किया था?"</li>
+                            <li>जो ऐप उपयोग नहीं होता, <strong>अनइंस्टॉल करें</strong> — बंद ऐप्स भी बैकग्राउंड में डेटा लेते हैं।</li>
+                            <li>हर बाकी ऐप के लिए <strong>Permissions</strong> जाँचें। जो ज़रूरी न हो, हटाएं।</li>
+                            <li>ऐसे ऐप्स देखें जो आपने इंस्टॉल नहीं किए। ये किसी और ने लगाए हो सकते हैं — <a href="relationship-red-flags.html">खतरे के संकेत</a> पेज देखें।</li>
+                        </ol>
+                        <div class="tip-box">
+                            <strong>✅ हर 3 महीने में यह ऑडिट दोहराएं।</strong> ऐप्स अपडेट होकर नई अनुमतियाँ ले सकते हैं।
+                        </div>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="container">
+            <p><strong>🔒 आपकी गोपनीयता हमारी प्राथमिकता है:</strong> हम कोई कुकी या ट्रैकर उपयोग नहीं करते।</p>
+            <p style="font-size: 13px; margin-top: 14px; line-height: 1.6;"><strong>अस्वीकरण (Disclaimer):</strong> यह वेबसाइट केवल एक सूचना संसाधन है और सामान्य डिजिटल सुरक्षा जानकारी प्रदान करती है। इसकी सामग्री कानूनी सलाह नहीं है। यदि आप तत्काल खतरे में हैं, तो कृपया स्थानीय पुलिस (100) या महिला हेल्पलाइन (181) से संपर्क करें।</p>
+            <p style="margin-top: 14px;">© 2026 SafeStep — Digital Safety Kit for Women. <a href="index.html">← होम पर वापस जाएं</a></p>
+        </div>
+    </footer>
+    <script src="../script.js"></script>
+</body>
+</html>

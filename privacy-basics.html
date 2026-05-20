@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Privacy Basics — Learn what app permissions really mean, who can see your location, and what data apps collect about you. Plain-language guide for women in India.">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>Privacy Basics — SafeStep</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <button id="quick-exit" onclick="quickExit()">Quick Exit →</button>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo"><span class="logo-icon">🛡️</span> Safe<span>Step</span></a>
+                        <nav>
+                <ul>
+                    <li><a href="index.html">All Guides</a></li>
+                    <li><a href="emergency.html" style="color: #C0392B; font-weight: 700;">🆘 Emergency Help</a></li>
+                    <li><a href="risk-check.html">Risk Check ✨</a></li>
+                    <li><a href="tracker.html">My Checklist ✅</a></li>
+                </ul>
+            </nav>
+            <div class="lang-toggle">
+                <a href="privacy-basics.html">EN</a> | <a href="hi/privacy-basics.html" class="active">हिं</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+
+                <h2>Privacy Basics</h2>
+                <p>Apps know a lot more about you than you might think. Here's how to take back control — step by step.</p>
+            </div>
+        </section>
+
+        <section class="accordion-section">
+            <div class="container">
+
+                <details class="accordion-item" id="permissions">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">📋</span>
+                        What do app permissions really mean?
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>When you install an app and it asks "Allow access to your camera / contacts / location?" — that is a <strong>permission request</strong>. You are the one in control. You can say no.</p>
+                        <h4>Common permissions and what they mean:</h4>
+                        <ul>
+                            <li><strong>📍 Location</strong> — The app can see exactly where you are in the world. A shopping app does not need this. A maps app does.</li>
+                            <li><strong>📷 Camera</strong> — The app can take photos or videos using your phone. Grant this only to camera and video-call apps.</li>
+                            <li><strong>🎤 Microphone</strong> — The app can listen through your phone's mic. Voice assistants and call apps need this. A game usually does not.</li>
+                            <li><strong>📒 Contacts</strong> — The app can read all the names and numbers saved on your phone. Most apps do not need this.</li>
+                            <li><strong>📂 Files / Storage</strong> — The app can read and save files on your phone. Photo editors and document apps may need this.</li>
+                            <li><strong>📱 Phone / Call Logs</strong> — The app can see who you call and read your SMS history. This is very sensitive — rarely needed.</li>
+                        </ul>
+                        <div class="tip-box">
+                            <strong>✅ Action step:</strong> Open your phone's <em>Settings → Apps → [App name] → Permissions</em>. Review what each app has access to. Revoke anything that feels unnecessary.
+                        </div>
+                        <div class="warning-box">
+                            <strong>⚠️ Rule of thumb:</strong> If an app is asking for a permission that has nothing to do with what it does, that is a red flag. Deny it.
+                        </div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="location">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">📍</span>
+                        Location sharing — who can see where you are?
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>Your phone tracks your location constantly — and many apps share that information without you realising it.</p>
+                        <h4>Ways your location can be shared:</h4>
+                        <ul>
+                            <li><strong>Photos (EXIF data):</strong> When you take a photo, your phone secretly embeds your exact GPS coordinates in the image file. If you send that photo, the recipient can find your exact address. Turn this off in Camera Settings → Location Tags → Off.</li>
+                            <li><strong>Google Maps / Apple Maps:</strong> Your location history may be recorded. Check Settings → Location History and turn it off if you don't need it.</li>
+                            <li><strong>Instagram / Facebook / Snapchat:</strong> Posts can include location data. Never add a location tag to photos taken at your home.</li>
+                            <li><strong>WhatsApp Live Location:</strong> Sharing your live location means the other person can watch you move in real time. Only share with people you fully trust.</li>
+                            <li><strong>Google Family / Find My (Apple):</strong> If someone set up these apps on your phone, they may be able to see your location at all times.</li>
+                        </ul>
+                        <div class="tip-box">
+                            <strong>✅ Action step:</strong> Go to <em>Settings → Location</em> on your phone. Set all non-essential apps to "Only while using the app" or "Denied". Never set to "Always" unless you specifically need it (e.g., navigation).
+                        </div>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="data-collection">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🗂️</span>
+                        What data do apps collect about you?
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>Most free apps make money by collecting your data and selling it to advertisers. Here is the kind of information they gather:</p>
+                        <ul>
+                            <li><strong>What you search for</strong> — every search query you type</li>
+                            <li><strong>What you buy</strong> — purchases, price ranges, brands you browse</li>
+                            <li><strong>Where you go</strong> — your daily movement patterns, home, work, temple, hospital</li>
+                            <li><strong>Who you talk to</strong> — contacts, call duration, message frequency</li>
+                            <li><strong>How long you use the app</strong> — which posts you stop and read, what you skip</li>
+                            <li><strong>Your device details</strong> — phone model, battery level, nearby WiFi networks</li>
+                        </ul>
+                        <div class="warning-box">
+                            <strong>⚠️ Important:</strong> No app can legally collect your data in India without your consent — but most apps hide consent inside a very long "Terms &amp; Conditions" document that nobody reads.
+                        </div>
+                        <h4>What can you do?</h4>
+                        <ul>
+                            <li>Use a <strong>private browser</strong> like Firefox Focus or DuckDuckGo for sensitive searches</li>
+                            <li>Avoid logging into apps with your Facebook or Google account — this links all your data together</li>
+                            <li>On Android: <em>Settings → Privacy → Ads → Opt out of Ads Personalisation</em></li>
+                            <li>On iPhone: <em>Settings → Privacy → Tracking → Allow Apps to Request to Track → Off</em></li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="accordion-item" id="audit">
+                    <summary class="accordion-header">
+                        <span class="accordion-icon">🔎</span>
+                        How to audit your installed apps
+                        <span class="accordion-toggle">+</span>
+                    </summary>
+                    <div class="accordion-content">
+                        <p>A quick app audit takes 10 minutes and can dramatically improve your privacy. Here's how:</p>
+                        <ol class="step-list">
+                            <li>Open <strong>Settings → Apps</strong> (or Application Manager) on your phone.</li>
+                            <li>Scroll through every installed app. Ask yourself: <em>"Do I use this? Do I recognise it?"</em></li>
+                            <li>For any app you don't use, <strong>uninstall it</strong>. Unused apps still collect data in the background.</li>
+                            <li>For every remaining app, tap it and go to <strong>Permissions</strong>. Remove any permissions the app does not need for its core function.</li>
+                            <li>Check which apps have <strong>Background Data</strong> or <strong>Background App Refresh</strong> enabled — turn this off for apps that don't need to update constantly.</li>
+                            <li>Look for apps you did not install yourself. These could be installed by someone else — see the <a href="relationship-red-flags.html">Relationship Red Flags</a> page for more.</li>
+                        </ol>
+                        <div class="tip-box">
+                            <strong>✅ Repeat this audit every 3 months.</strong> Apps update themselves and sometimes gain new permissions automatically.
+                        </div>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>🔒 Your Privacy is Our Priority:</strong> We do not use cookies or track our visitors in any way.</p>
+            <p style="font-size: 13px; margin-top: 14px; line-height: 1.6;"><strong>Disclaimer:</strong> This website is an information resource and provides general digital safety information. The content does not constitute legal advice. If you are in immediate danger, please contact local law enforcement (100) or the Women's Helpline (181).</p>
+            <p style="margin-top: 14px;">© 2026 SafeStep — Digital Safety Kit for Women. <a href="index.html">← Back to Home</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
